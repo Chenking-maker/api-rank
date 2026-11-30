@@ -1306,7 +1306,7 @@
         "url": "https://nanke.pro/sign-up?aff=rUKT",
         "domain": "nanke.pro",
         "name": "楠科南科API",
-        "description": "楠科（Nanke API）主打「稳定直连、实时在线」：一个 OpenAI 兼容接口 https://nanke.pro/v1 即可接入 Claude、GPT、Gemini、DeepSeek、Qwen、GLM、Kimi、豆包、MiniMax、Grok 以及 Llama、Mistral、混元、文心等 150+ 在线模型，换模型只需改一个参数。个人注册充值就能享受平台规模采购带来的企业价，按量透明计费、余额不过期，用量与请求日志可查，平均响应低于 200ms，官网页实时展示服务状态。既适合酒馆/角色扮演（SillyTavern 选 OpenAI 兼容、长上下文优先），也适合开发者与团队（OpenAI SDK、LangChain、各类 Agent 框架开箱兼容，迁移通常只改 base_url 与 api_key），并支持多令牌、配额与请求日志管理。",
+        "description": "楠科（Nanke API）主打「稳定直连、实时在线」：一个 OpenAI 兼容接口 https://nanke.pro/v1 即可接入 Claude、GPT、Gemini、DeepSeek、Qwen、GLM、Kimi、豆包、MiniMax、Grok 以及 Llama、Mistral、混元、文心等 204 个在线模型，换模型只需改一个参数。个人注册充值就能享受平台规模采购带来的企业价，按量透明计费、余额不过期，用量与请求日志可查，平均响应低于 200ms，官网页实时展示服务状态。既适合酒馆/角色扮演（SillyTavern 选 OpenAI 兼容、长上下文优先），也适合开发者与团队（OpenAI SDK、LangChain、各类 Agent 框架开箱兼容，迁移通常只改 base_url 与 api_key），并支持多令牌、配额与请求日志管理。",
         "models": [
             "claude",
             "gpt",
@@ -1323,24 +1323,25 @@
             "multi",
             "cheap",
             "fast",
-            "docs"
+            "docs",
+            "free"
         ],
         "price": "low",
-        "free_amount": "",
+        "free_amount": "12 个免费模型 + 注册赠额",
         "score": 9.59,
         "response_time": 0.2,
         "alive": true,
         "last_check": "2026-11-28",
         "check_count": 0,
         "display_tags": [
-            "150+模型",
+            "204 个模型",
             "余额不过期",
             "企业采购价"
         ],
         "display_metrics": [
             {
                 "label": "模型",
-                "value": "150+",
+                "value": "204",
                 "cls": "green"
             },
             {
