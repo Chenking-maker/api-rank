@@ -6070,19 +6070,21 @@
         "url": "https://api.linktoagi.com/sign-up?aff=ydHk",
         "domain": "linktoagi.com",
         "name": "LinkAGI",
-        "description": "GPT/Codex一手号源池，同时提供Claude、Gemini等模型。支持OpenAI兼容接口、Responses API、流式输出、工具调用和图片生成。支持Codex、Claude Code、Gemini CLI。按量计费，支付宝/微信支付。",
+        "description": "面向开发者的 AI API 中转服务，提供 GPT/Codex、Claude、Gemini、Grok、DeepSeek、GLM 等模型分组，按量计费。Codex Sale 0.08、Plus 0.15、Pro 0.25、Pro+ 0.35；支持支付宝/微信，最低充值 1 元。新用户按活动要求注册、加群并留言后可申请 5 元 API 体验额度，人工发放。",
         "models": [
             "claude",
             "gpt",
             "gemini",
-            "deepseek"
+            "deepseek",
+            "grok",
+            "codex",
+            "domestic"
         ],
         "features": [
-            "一手号源",
             "OpenAI兼容",
             "Codex支持",
             "按量计费",
-            "图片生成"
+            "模型分组"
         ],
         "price": "medium",
         "alive": true,
@@ -6092,19 +6094,19 @@
         "last_check": "2026-07-29",
         "last_response_time": 0.38,
         "display_tags": [
-            "一手号源",
             "Codex",
-            "OpenAI兼容"
+            "OpenAI兼容",
+            "5元活动体验"
         ],
         "display_metrics": [
             {
-                "label": "GPT",
-                "value": "5.6 Luna/Terra/Sol",
+                "label": "Codex",
+                "value": "0.08倍率起",
                 "trend": "up"
             },
             {
-                "label": "接口",
-                "value": "OpenAI兼容",
+                "label": "试用",
+                "value": "5元活动额度",
                 "trend": "up"
             },
             {
@@ -6113,7 +6115,7 @@
                 "trend": "up"
             }
         ],
-        "free_amount": "注册送¥0.2测试额度"
+        "free_amount": "5元API活动额度（注册、加群并留言后人工发放，非注册自动赠送）"
     },
     {
         "url": "https://chain888.vip/register?aff=2VWU8D79ZSF4",
