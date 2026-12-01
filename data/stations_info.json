@@ -1306,7 +1306,7 @@
         "url": "https://nanke.pro/sign-up?aff=rUKT",
         "domain": "nanke.pro",
         "name": "楠科南科API",
-        "description": "楠科（Nanke API）主打「稳定直连、实时在线」：一个 OpenAI 兼容接口 https://nanke.pro/v1 即可接入 Claude、GPT、Gemini、DeepSeek、Qwen、GLM、Kimi、豆包、MiniMax、Grok 以及 Llama、Mistral、混元、文心等 150+ 在线模型，换模型只需改一个参数。个人注册充值就能享受平台规模采购带来的企业价，按量透明计费、余额不过期，用量与请求日志可查，平均响应低于 200ms，官网页实时展示服务状态。既适合酒馆/角色扮演（SillyTavern 选 OpenAI 兼容、长上下文优先），也适合开发者与团队（OpenAI SDK、LangChain、各类 Agent 框架开箱兼容，迁移通常只改 base_url 与 api_key），并支持多令牌、配额与请求日志管理。",
+        "description": "楠科（Nanke API）主打「稳定直连、实时在线」：一个 OpenAI 兼容接口 https://nanke.pro/v1 即可接入 Claude、GPT、Gemini、DeepSeek、Qwen、GLM、Kimi、豆包、MiniMax、Grok 以及 Llama、Mistral、混元、文心等 204 个在架模型，换模型只需改一个参数。注册即可调用 12 个 :free 免费模型，无需绑定银行卡就能先跑通完整调用链，是上手门槛最低的一档试用方式；充值后个人也能享受平台规模采购带来的企业价，按量透明计费、余额不过期，用量与请求日志可查，平均响应低于 200ms。既适合酒馆/角色扮演（SillyTavern 选 OpenAI 兼容、长上下文优先），也适合开发者与团队（OpenAI SDK、LangChain、各类 Agent 框架开箱兼容，迁移通常只改 base_url 与 api_key），并支持多令牌、配额与请求日志管理。",
         "models": [
             "claude",
             "gpt",
@@ -1323,29 +1323,30 @@
             "multi",
             "cheap",
             "fast",
-            "docs"
+            "docs",
+            "free"
         ],
         "price": "low",
-        "free_amount": "",
+        "free_amount": "12 个免费模型（:free，注册即用）+ 注册赠额",
         "score": 9.59,
         "response_time": 0.2,
         "alive": true,
         "last_check": "2026-11-28",
         "check_count": 0,
         "display_tags": [
-            "150+模型",
-            "余额不过期",
-            "企业采购价"
+            "204个在架",
+            "12个免费模型",
+            "余额不过期"
         ],
         "display_metrics": [
             {
                 "label": "模型",
-                "value": "150+",
+                "value": "204",
                 "cls": "green"
             },
             {
-                "label": "响应",
-                "value": "<200ms",
+                "label": "免费档",
+                "value": "12个",
                 "cls": "accent"
             },
             {
@@ -3627,6 +3628,61 @@
             }
         ],
         "likes": 0
+    },
+    {
+        "url": "https://api.linianai.com/sign-up?aff=S4V6",
+        "domain": "api.linianai.com",
+        "name": "狸念API",
+        "description": "狸念API 是 OpenAI 兼容的多模型中转网关，一个 Base URL（https://api.linianai.com/v1）加一套余额即可调用 72 款已上架模型：Claude、GPT、Gemini、DeepSeek、GLM、Kimi、Grok、MiMo、Qwen 以及 AI 生图/视频，Claude Code、Cursor、ChatBox 等工具填好地址与密钥即可使用。价格按人民币明码标价，整体约为官方价 1-3 折、1:7.3 无溢价，支付宝/微信充值且最低 1 元；按实际用量计费，上游失败请求不扣费，账单逐笔可查。分组覆盖经济档、国模稳定组/官方 Key、GPT 稳定 Pro/极速/纯血企业/官方 Key、Claude 纯血 AWS/Vertex/Max 与 Grok 飞宇线，可按预算选路；注册送 ¥1 测试额度、邀请双方各得 ¥1，余额不过期，企业可另谈专属分组。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "deepseek",
+            "glm",
+            "kimi",
+            "grok",
+            "qwen",
+            "minimax",
+            "image"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "stable",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "注册送 ¥1",
+        "score": 9.19,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-01",
+        "check_count": 0,
+        "display_tags": [
+            "72款模型",
+            "官方价1-3折",
+            "失败不扣费"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "72款",
+                "cls": "green"
+            },
+            {
+                "label": "价格",
+                "value": "官方1-3折",
+                "cls": "accent"
+            },
+            {
+                "label": "充值",
+                "value": "1:7.3·1元起",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-01"
     },
     {
         "url": "https://savebill.store/chat?ref=611",
@@ -6070,7 +6126,7 @@
         "url": "https://api.linktoagi.com/sign-up?aff=ydHk",
         "domain": "linktoagi.com",
         "name": "LinkAGI",
-        "description": "GPT/Codex一手号源池，同时提供Claude、Gemini等模型。支持OpenAI兼容接口、Responses API、流式输出、工具调用和图片生成。支持Codex、Claude Code、Gemini CLI。按量计费，支付宝/微信支付。",
+        "description": "LinkAGI 是 GPT/Codex 一手号源池，同时提供 Claude、Gemini 等模型，支持 OpenAI 兼容接口、Responses API、流式输出、工具调用与图片生成，可直连 Codex、Claude Code、Gemini CLI。分组倍率按需选择并公开：Codex Sale 0.08x、Plus 0.15x、Pro 0.25x、Pro+ 0.35x，从轻量试跑到高强度编程都有对应预算档；按量计费，人民币最低充值 1 元，支持支付宝/微信。站内福利为活动性质的 5 元 API 额度——注册后加群并留言由人工发放，并非注册自动到账，参与前建议先确认活动是否仍在进行。",
         "models": [
             "claude",
             "gpt",
@@ -6092,28 +6148,28 @@
         "last_check": "2026-07-29",
         "last_response_time": 0.38,
         "display_tags": [
+            "Codex 0.08x",
             "一手号源",
-            "Codex",
-            "OpenAI兼容"
+            "1元起充"
         ],
         "display_metrics": [
             {
-                "label": "GPT",
-                "value": "5.6 Luna/Terra/Sol",
-                "trend": "up"
+                "label": "Codex",
+                "value": "Sale 0.08x",
+                "cls": "green"
             },
             {
-                "label": "接口",
-                "value": "OpenAI兼容",
-                "trend": "up"
+                "label": "Plus/Pro",
+                "value": "0.15x/0.25x",
+                "cls": "accent"
             },
             {
-                "label": "支付",
-                "value": "支付宝/微信",
-                "trend": "up"
+                "label": "福利",
+                "value": "加群领5元",
+                "cls": ""
             }
         ],
-        "free_amount": "注册送¥0.2测试额度"
+        "free_amount": "加群留言领 5 元 API 活动额度（人工发放）"
     },
     {
         "url": "https://chain888.vip/register?aff=2VWU8D79ZSF4",
