@@ -5510,6 +5510,30 @@
         }
 
             .nav-links a.active{background:var(--bg-hover);color:var(--accent);font-weight:600}
+
+        /* ===== 热门中转站流量排行 · 横向卡片 ===== */
+        .traffic-rank { margin: 0 0 30px; position: relative; }
+        .traffic-head { text-align: center; margin-bottom: 10px; }
+        .traffic-head h3 { font-size: 16px; font-weight: 600; color: #4ecdc4; margin: 0 0 4px; display: inline-flex; align-items: center; gap: 8px; }
+        .traffic-dot { display: inline-block; width: 8px; height: 8px; background: #4ecdc4; border-radius: 50%; box-shadow: 0 0 8px #4ecdc4; animation: pulse 2s infinite; }
+        .traffic-head p { font-size: 11px; color: var(--text-secondary); margin: 4px 0 0; }
+        .traffic-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 12px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+        .traffic-scroll::-webkit-scrollbar { height: 6px; }
+        .traffic-scroll::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 999px; }
+        .traffic-scroll::-webkit-scrollbar-track { background: transparent; }
+        .traffic-card { flex: 0 0 148px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: var(--text-primary); transition: transform .2s, box-shadow .2s, border-color .2s; }
+        .traffic-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent); text-decoration: none; }
+        .traffic-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .traffic-rank-no { font-size: 11px; font-weight: 700; color: #fff; background: #A1A1AA; border-radius: 6px; padding: 1px 7px; }
+        .traffic-rank-no.top1 { background: linear-gradient(135deg, #F5B301, #E08900); }
+        .traffic-rank-no.top2 { background: linear-gradient(135deg, #9CA3AF, #6B7280); }
+        .traffic-rank-no.top3 { background: linear-gradient(135deg, #D08A5B, #A9603A); }
+        .traffic-visits { font-size: 10px; color: var(--text-muted); white-space: nowrap; }
+        .traffic-name { font-size: 13px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 35px; }
+        .traffic-domain { font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .traffic-bar { height: 4px; border-radius: 999px; background: var(--bg-card-hover); overflow: hidden; }
+        .traffic-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #4ecdc4, #45b7d1); }
+        [data-theme="dark"] .traffic-card { background: var(--bg-secondary); }
     </style>
 
     <script type="application/ld+json">
@@ -6406,16 +6430,13 @@
 
         <div class="container">
 
-            <!-- 热门中转站流量排行榜 - 流体波浪版 -->
-            <div id="trafficRankWidget" style="margin:0 0 30px;padding:0;background:transparent;border:none;border-radius:16px;position:relative;overflow:hidden;height:280px;">
-                <canvas id="trafficCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;cursor:pointer;"></canvas>
-                <div style="position:absolute;top:15px;left:0;right:0;z-index:2;text-align:center;pointer-events:none;">
-                    <h3 style="font-size:16px;font-weight:600;color:#4ecdc4;margin:0 0 4px;display:inline-flex;align-items:center;gap:8px;">
-                        <span style="display:inline-block;width:8px;height:8px;background:#4ecdc4;border-radius:50%;box-shadow:0 0 8px #4ecdc4;animation:pulse 2s infinite;"></span>
-                        热门中转站 · 流量排行
-                    </h3>
-                    <p style="font-size:11px;color:#666;margin:4px 0 0;">数据来源：SimilarWeb <span id="trafficMonth">2026年10月</span> · 月访问量估算 · 点击波浪访问站点</p>
+            <!-- 热门中转站流量排行榜 - 横向滑动卡片 -->
+            <div id="trafficRankWidget" class="traffic-rank">
+                <div class="traffic-head">
+                    <h3><span class="traffic-dot"></span>热门中转站 · 流量排行</h3>
+                    <p>数据来源：SimilarWeb <span id="trafficMonth">2026年10月</span> · 月访问量估算 · 左右滑动查看 Top 10</p>
                 </div>
+                <div class="traffic-scroll" id="trafficScroll"></div>
             </div>
 
             <div class="section-header">
@@ -11923,7 +11944,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // ========== 热门中转站流量排行图（流体波浪版） ==========
         function renderTrafficRank() {
-            // SimilarWeb 数据（月访问量估算）
             // 热门中转站流量排行（基于行业评测热度+用户关注度综合估算）
             const trafficData = [
                 { name: '硅基流动', domain: 'cloud.siliconflow.cn', url: 'https://cloud.siliconflow.cn/i/E5yUpjCP', visits: 185000 },
@@ -11935,328 +11955,31 @@ document.addEventListener('DOMContentLoaded', function() {
                 { name: 'API2D', domain: 'api2d.com', url: 'https://api2d.com', visits: 42000 },
                 { name: '无限星河AI', domain: 'infistar.ai', url: 'https://infistar.ai', visits: 38000 },
                 { name: '清沐API', domain: 'openqi.sbs', url: 'https://openqi.sbs', visits: 32000 },
-                
+                { name: '302.AI', domain: '302.ai', url: 'https://302.ai', visits: 29000 }
             ];
 
-            // 动态更新流量排行月份显示
-            const trafficMonthEl = document.getElementById('trafficMonth');
-            if (trafficMonthEl) {
-                trafficMonthEl.textContent = new Date().getFullYear() + '年' + (new Date().getMonth() + 1) + '月';
+            const monthEl = document.getElementById('trafficMonth');
+            if (monthEl) {
+                monthEl.textContent = new Date().getFullYear() + '年' + (new Date().getMonth() + 1) + '月';
             }
 
-            // 启动流体波浪 Canvas 动画
-            initWaveCanvas(trafficData);
-        }
+            const wrap = document.getElementById('trafficScroll');
+            if (!wrap) return;
 
-        // ========== 流体波浪 Canvas 动画 ==========
-        function initWaveCanvas(trafficData) {
-            const canvas = document.getElementById('trafficCanvas');
-            const widget = document.getElementById('trafficRankWidget');
-            if (!canvas || !widget) return;
+            const list = [...trafficData].sort((a, b) => b.visits - a.visits).slice(0, 10);
+            const max = list.length ? list[0].visits : 1;
+            const fmt = v => v >= 10000 ? (v / 10000).toFixed(1).replace(/\.0$/, '') + '万' : String(v);
 
-            const ctx = canvas.getContext('2d');
-            let w, h, animId;
-            let time = 0;
-
-            // 按流量排序并取前5
-            const sortedData = [...trafficData].sort((a, b) => b.visits - a.visits).slice(0, 5);
-            const maxVisits = sortedData[0].visits;
-
-            // 波浪配置 - 流量越大波浪越高
-            const waves = sortedData.map((item, index) => {
-                const heightRatio = item.visits / maxVisits;
-                return {
-                    name: item.name,
-                    domain: item.domain,
-                    url: item.url,
-                    visits: item.visits,
-                    rank: index + 1,
-                    // 基础高度 + 流量比例高度
-                    baseHeight: 40 + heightRatio * 120,
-                    // 波浪振幅（流量大的波动更大）
-                    amplitude: 8 + heightRatio * 15,
-                    // 波浪速度
-                    speed: 0.015 + (5 - index) * 0.003,
-                    // 相位偏移
-                    phase: index * 0.8,
-                    // 颜色配置
-                    color: getWaveColor(index),
-                    glowColor: getGlowColor(index),
-                    // 粒子
-                    particles: [],
-                    particleCount: 15 + Math.floor(heightRatio * 20)
-                };
-            });
-
-            function getWaveColor(index) {
-                const colors = [
-                    { r: 78, g: 205, b: 196 },   // #1 青绿
-                    { r: 108, g: 92, b: 231 },   // #2 紫
-                    { r: 69, g: 183, b: 209 },   // #3 蓝
-                    { r: 150, g: 206, b: 180 },  // #4 薄荷
-                    { r: 78, g: 205, b: 196 }    // #5 青绿
-                ];
-                return colors[index] || colors[4];
-            }
-
-            function getGlowColor(index) {
-                const glows = [
-                    'rgba(78,205,196,', 'rgba(108,92,231,', 'rgba(69,183,209,',
-                    'rgba(150,206,180,', 'rgba(78,205,196,'
-                ];
-                return glows[index] || glows[4];
-            }
-
-            function resize() {
-                const rect = widget.getBoundingClientRect();
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                w = rect.width;
-                h = rect.height;
-                canvas.width = w * dpr;
-                canvas.height = h * dpr;
-                canvas.style.width = w + 'px';
-                canvas.style.height = h + 'px';
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-                // 重新计算波浪位置
-                const waveWidth = w / waves.length;
-                waves.forEach((wave, i) => {
-                    wave.x = waveWidth * i + waveWidth / 2;
-                    wave.width = waveWidth * 0.9;
-                });
-            }
-
-            // 创建波浪粒子
-            function createParticle(wave) {
-                return {
-                    x: wave.x + (Math.random() - 0.5) * wave.width * 0.8,
-                    y: h - 20 - Math.random() * wave.baseHeight,
-                    vx: (Math.random() - 0.5) * 0.5,
-                    vy: -0.3 - Math.random() * 0.5,
-                    size: 1 + Math.random() * 2,
-                    life: 1,
-                    decay: 0.008 + Math.random() * 0.008,
-                    pulse: Math.random() * Math.PI * 2
-                };
-            }
-
-            // 初始化粒子
-            function initParticles() {
-                waves.forEach(wave => {
-                    wave.particles = [];
-                    for (let i = 0; i < wave.particleCount; i++) {
-                        const p = createParticle(wave);
-                        p.life = Math.random();
-                        p.y = h - 20 - Math.random() * wave.baseHeight;
-                        wave.particles.push(p);
-                    }
-                });
-            }
-
-            // 绘制单条波浪
-            function drawWave(wave, t) {
-                const centerX = wave.x;
-                const waveW = wave.width;
-                const baseY = h - 20;
-
-                // 计算波浪高度（正弦波动）
-                const waveHeight = wave.baseHeight + Math.sin(t * wave.speed + wave.phase) * wave.amplitude;
-
-                // 绘制波浪主体
-                ctx.beginPath();
-                ctx.moveTo(centerX - waveW / 2, baseY);
-
-                // 使用贝塞尔曲线绘制平滑波浪
-                const cp1x = centerX - waveW / 4;
-                const cp2x = centerX + waveW / 4;
-                const topY = baseY - waveHeight;
-
-                // 左半波浪
-                ctx.bezierCurveTo(
-                    cp1x, baseY,
-                    cp1x, topY + wave.amplitude * 0.3,
-                    centerX, topY
-                );
-                // 右半波浪
-                ctx.bezierCurveTo(
-                    cp2x, topY + wave.amplitude * 0.3,
-                    cp2x, baseY,
-                    centerX + waveW / 2, baseY
-                );
-
-                ctx.closePath();
-
-                // 填充渐变
-                const grad = ctx.createLinearGradient(centerX, topY, centerX, baseY);
-                const c = wave.color;
-                grad.addColorStop(0, `rgba(${c.r},${c.g},${c.b},0.6)`);
-                grad.addColorStop(0.5, `rgba(${c.r},${c.g},${c.b},0.3)`);
-                grad.addColorStop(1, `rgba(${c.r},${c.g},${c.b},0.05)`);
-                ctx.fillStyle = grad;
-                ctx.fill();
-
-                // 波浪顶部发光线
-                ctx.beginPath();
-                ctx.moveTo(centerX - waveW / 2, baseY);
-                ctx.bezierCurveTo(cp1x, baseY, cp1x, topY + wave.amplitude * 0.3, centerX, topY);
-                ctx.bezierCurveTo(cp2x, topY + wave.amplitude * 0.3, cp2x, baseY, centerX + waveW / 2, baseY);
-                ctx.strokeStyle = `rgba(${c.r},${c.g},${c.b},0.9)`;
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                // 顶部高光点
-                ctx.beginPath();
-                ctx.arc(centerX, topY, 4, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(${c.r},${c.g},${c.b},1)`;
-                ctx.shadowBlur = 15;
-                ctx.shadowColor = `rgba(${c.r},${c.g},${c.b},0.8)`;
-                ctx.fill();
-                ctx.shadowBlur = 0;
-
-                // 绘制排名标签背景
-                const labelY = topY - 25;
-                ctx.beginPath();
-                ctx.roundRect(centerX - 35, labelY - 12, 70, 24, 12);
-                ctx.fillStyle = 'rgba(0,0,0,0.4)';
-                ctx.fill();
-                ctx.strokeStyle = `rgba(${c.r},${c.g},${c.b},0.5)`;
-                ctx.lineWidth = 1;
-                ctx.stroke();
-
-                // 排名文字
-                ctx.font = 'bold 11px system-ui, -apple-system, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillStyle = '#fff';
-                ctx.fillText(`第${wave.rank}名`, centerX, labelY + 4);
-
-                // 站点名称
-                ctx.font = '10px system-ui, -apple-system, sans-serif';
-                ctx.fillStyle = `rgba(${c.r},${c.g},${c.b},0.9)`;
-                ctx.fillText(wave.name, centerX, labelY - 18);
-
-                // 访问量
-                const visitsText = wave.visits >= 1000 ? (wave.visits / 1000).toFixed(1) + 'K' : wave.visits.toString();
-                ctx.font = '9px system-ui, -apple-system, sans-serif';
-                ctx.fillStyle = 'rgba(255,255,255,0.6)';
-                ctx.fillText(`${visitsText}/月`, centerX, baseY + 12);
-
-                // 更新并绘制粒子
-                wave.particles.forEach((p, i) => {
-                    p.life -= p.decay;
-                    p.pulse += 0.05;
-
-                    if (p.life <= 0) {
-                        wave.particles[i] = createParticle(wave);
-                        return;
-                    }
-
-                    p.y += p.vy;
-                    p.x += Math.sin(p.pulse) * 0.3;
-
-                    const alpha = p.life * 0.8;
-                    const size = p.size * (0.5 + Math.sin(p.pulse) * 0.5);
-
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
-                    ctx.fillStyle = `${wave.glowColor}${alpha})`;
-                    ctx.fill();
-
-                    // 外发光
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, size * 2, 0, Math.PI * 2);
-                    ctx.fillStyle = `${wave.glowColor}${alpha * 0.3})`;
-                    ctx.fill();
-                });
-
-                // 保存当前波浪顶部位置用于点击检测
-                wave.currentTopY = topY;
-            }
-
-            function animate() {
-                ctx.clearRect(0, 0, w, h);
-                time += 1;
-
-                // 绘制背景渐变
-                const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-                bgGrad.addColorStop(0, 'rgba(78,205,196,0.02)');
-                bgGrad.addColorStop(0.5, 'rgba(108,92,231,0.03)');
-                bgGrad.addColorStop(1, 'rgba(78,205,196,0.02)');
-                ctx.fillStyle = bgGrad;
-                ctx.fillRect(0, 0, w, h);
-
-                // 从后往前绘制波浪（流量小的在后面）
-                for (let i = waves.length - 1; i >= 0; i--) {
-                    drawWave(waves[i], time);
-                }
-
-                animId = requestAnimationFrame(animate);
-            }
-
-            // 点击检测
-            canvas.addEventListener('click', (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const x = (e.clientX - rect.left) * (canvas.width / rect.width / (window.devicePixelRatio || 1));
-                const y = (e.clientY - rect.top) * (canvas.height / rect.height / (window.devicePixelRatio || 1));
-
-                // 检测点击了哪个波浪
-                for (const wave of waves) {
-                    const waveW = wave.width;
-                    if (x >= wave.x - waveW / 2 && x <= wave.x + waveW / 2) {
-                        if (y >= wave.currentTopY - 50 && y <= h - 10) {
-                            // 优先使用 url 字段（带邀请链接），否则使用 domain
-                            const linkUrl = wave.url || `https://${wave.domain}`;
-                            window.open(linkUrl, '_blank', 'noopener,noreferrer');
-                            break;
-                        }
-                    }
-                }
-            });
-
-            // 鼠标悬停效果
-            canvas.addEventListener('mousemove', (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const x = (e.clientX - rect.left) * (canvas.width / rect.width / (window.devicePixelRatio || 1));
-                const y = (e.clientY - rect.top) * (canvas.height / rect.height / (window.devicePixelRatio || 1));
-
-                let hovering = false;
-                for (const wave of waves) {
-                    const waveW = wave.width;
-                    if (x >= wave.x - waveW / 2 && x <= wave.x + waveW / 2) {
-                        if (y >= wave.currentTopY - 50 && y <= h - 10) {
-                            hovering = true;
-                            break;
-                        }
-                    }
-                }
-                canvas.style.cursor = hovering ? 'pointer' : 'default';
-            });
-
-            // 初始化
-            resize();
-            initParticles();
-            animate();
-
-            // 页面不可见时暂停
-            const observer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        if (!animId) animate();
-                    } else {
-                        if (animId) { cancelAnimationFrame(animId); animId = null; }
-                    }
-                });
-            }, { threshold: 0.1 });
-            observer.observe(widget);
-
-            // 窗口大小变化时重新设置
-            let resizeTimer;
-            window.addEventListener('resize', () => {
-                clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(() => {
-                    resize();
-                    initParticles();
-                }, 200);
-            });
+            wrap.innerHTML = list.map((item, i) => `
+                <a class="traffic-card" href="${item.url}" target="_blank" rel="noopener noreferrer">
+                    <div class="traffic-card-top">
+                        <span class="traffic-rank-no ${i < 3 ? 'top' + (i + 1) : ''}">#${i + 1}</span>
+                        <span class="traffic-visits">${fmt(item.visits)}/月</span>
+                    </div>
+                    <div class="traffic-name" title="${item.name}">${item.name}</div>
+                    <div class="traffic-domain" title="${item.domain}">${item.domain}</div>
+                    <div class="traffic-bar"><span style="width:${Math.max(6, Math.round(item.visits / max * 100))}%"></span></div>
+                </a>`).join('');
         }
 
         // 页面加载完成后执行

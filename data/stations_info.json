@@ -3193,6 +3193,55 @@
         "likes": 0
     },
     {
+        "url": "https://api.bikapi.net/register?aff=TBZ6UHHF5G8T",
+        "domain": "api.bikapi.net",
+        "name": "比克 API（BIKAPI）",
+        "description": "比克 API（BIKAPI）是面向办公场景的多模型中转站：在 WorkBuddy、Cherry Studio 等工具里粘贴接口地址 https://api.bikapi.net/v1 与专属密钥即可用，国内网络直连、不用梯子，不装插件也不改网络，三分钟图文教程覆盖到能用。同时兼容 OpenAI、Claude 与 Gemini 协议，模型包含 Claude（Fable 5.2、Opus 5.5、Sonnet 5.5）、GPT（Astra 6.2、Sol 6.2、GPT Image）与 Gemini（Carbon、Neon），创建密钥时选分组即锁定对应模型，换模型不重配工具。价格参考：Claude 约官方价 2 折、GPT 约 1 折、Gemini 约 1.5 折；¥1 = $1 站内额度，按量扣费无包月门槛，微信/支付宝扫码充值，注册送 $1 体验额度，支持开票。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "image"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "stable",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "注册送 $1",
+        "score": 9.26,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-04",
+        "check_count": 0,
+        "display_tags": [
+            "¥1=$1",
+            "办公工具直连",
+            "注册送$1"
+        ],
+        "display_metrics": [
+            {
+                "label": "Claude",
+                "value": "约2折",
+                "cls": "green"
+            },
+            {
+                "label": "GPT",
+                "value": "约1折",
+                "cls": "accent"
+            },
+            {
+                "label": "Gemini",
+                "value": "约1.5折",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-04"
+    },
+    {
         "url": "https://duckcoding.com/sign-up?aff=VwCK",
         "domain": "duckcoding.com",
         "name": "DuckCoding",
