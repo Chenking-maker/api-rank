@@ -5517,23 +5517,33 @@
         .traffic-head h3 { font-size: 16px; font-weight: 600; color: #4ecdc4; margin: 0 0 4px; display: inline-flex; align-items: center; gap: 8px; }
         .traffic-dot { display: inline-block; width: 8px; height: 8px; background: #4ecdc4; border-radius: 50%; box-shadow: 0 0 8px #4ecdc4; animation: pulse 2s infinite; }
         .traffic-head p { font-size: 11px; color: var(--text-secondary); margin: 4px 0 0; }
-        .traffic-scroll { display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 12px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+        .traffic-scroll { display: flex; gap: 12px; overflow-x: auto; padding: 8px 2px 14px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
         .traffic-scroll::-webkit-scrollbar { height: 6px; }
         .traffic-scroll::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 999px; }
         .traffic-scroll::-webkit-scrollbar-track { background: transparent; }
-        .traffic-card { flex: 0 0 148px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: var(--text-primary); transition: transform .2s, box-shadow .2s, border-color .2s; }
-        .traffic-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent); text-decoration: none; }
-        .traffic-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-        .traffic-rank-no { font-size: 11px; font-weight: 700; color: #fff; background: #A1A1AA; border-radius: 6px; padding: 1px 7px; }
+        .traffic-card { position: relative; flex: 0 0 calc((100% - 24px) / 3); min-width: 0; min-height: 172px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; text-decoration: none; color: var(--text-primary); overflow: hidden; transition: transform .2s, box-shadow .2s, border-color .2s; }
+        .traffic-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #4ecdc4, #45b7d1); opacity: .75; }
+        .traffic-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent); text-decoration: none; }
+        .traffic-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .traffic-rank-no { font-size: 12px; font-weight: 700; color: #fff; background: #A1A1AA; border-radius: 7px; padding: 3px 10px; letter-spacing: .3px; }
         .traffic-rank-no.top1 { background: linear-gradient(135deg, #F5B301, #E08900); }
         .traffic-rank-no.top2 { background: linear-gradient(135deg, #9CA3AF, #6B7280); }
         .traffic-rank-no.top3 { background: linear-gradient(135deg, #D08A5B, #A9603A); }
-        .traffic-visits { font-size: 10px; color: var(--text-muted); white-space: nowrap; }
-        .traffic-name { font-size: 13px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 35px; }
-        .traffic-domain { font-size: 11px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .traffic-bar { height: 4px; border-radius: 999px; background: var(--bg-card-hover); overflow: hidden; }
+        .traffic-visits { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+        .traffic-visits strong { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-right: 2px; }
+        .traffic-name { font-size: 17px; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .traffic-domain { font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: -4px; }
+        .traffic-bar { height: 6px; border-radius: 999px; background: var(--bg-card-hover); overflow: hidden; }
         .traffic-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #4ecdc4, #45b7d1); }
+        .traffic-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; font-size: 12px; font-weight: 600; color: var(--accent); }
         [data-theme="dark"] .traffic-card { background: var(--bg-secondary); }
+        @media (max-width: 900px) {
+            .traffic-card { flex: 0 0 calc((100% - 12px) / 2); min-height: 158px; }
+        }
+        @media (max-width: 560px) {
+            .traffic-card { flex: 0 0 82%; min-height: 150px; padding: 16px; }
+            .traffic-name { font-size: 16px; }
+        }
     </style>
 
     <script type="application/ld+json">
@@ -11952,9 +11962,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 { name: '派客代码 (PackyCode)', domain: 'packyapi.com', url: 'https://www.packyapi.com/register?aff=zrXb', visits: 65000 },
                 { name: '豆包API(火山引擎)', domain: 'volcengine.com', url: 'https://www.volcengine.com', visits: 58000 },
                 { name: 'Right Code', domain: 'rightapi.ai', url: 'https://rightapi.ai/register?aff=56503380', visits: 45000 },
-                { name: 'API2D', domain: 'api2d.com', url: 'https://api2d.com', visits: 42000 },
-                { name: '无限星河AI', domain: 'infistar.ai', url: 'https://infistar.ai', visits: 38000 },
-                { name: '清沐API', domain: 'openqi.sbs', url: 'https://openqi.sbs', visits: 32000 },
+                { name: 'API2D', domain: 'api2d.com', url: 'https://api2d.com/r/241389', visits: 42000 },
+                { name: '无限星河AI', domain: 'infistar.ai', url: 'https://infistar.ai/register?aff=E5A9B3X8&ref_source=link', visits: 38000 },
+                { name: '清沐API', domain: 'openqi.sbs', url: 'https://openqi.sbs/register?aff=ENKWT9RMZV97', visits: 32000 },
                 { name: '302.AI', domain: '302.ai', url: 'https://302.ai', visits: 29000 }
             ];
 
@@ -11973,12 +11983,13 @@ document.addEventListener('DOMContentLoaded', function() {
             wrap.innerHTML = list.map((item, i) => `
                 <a class="traffic-card" href="${item.url}" target="_blank" rel="noopener noreferrer">
                     <div class="traffic-card-top">
-                        <span class="traffic-rank-no ${i < 3 ? 'top' + (i + 1) : ''}">#${i + 1}</span>
-                        <span class="traffic-visits">${fmt(item.visits)}/月</span>
+                        <span class="traffic-rank-no ${i < 3 ? 'top' + (i + 1) : ''}">TOP ${i + 1}</span>
+                        <span class="traffic-visits"><strong>${fmt(item.visits)}</strong>/月</span>
                     </div>
                     <div class="traffic-name" title="${item.name}">${item.name}</div>
                     <div class="traffic-domain" title="${item.domain}">${item.domain}</div>
                     <div class="traffic-bar"><span style="width:${Math.max(6, Math.round(item.visits / max * 100))}%"></span></div>
+                    <div class="traffic-foot"><span>访问站点</span><span>→</span></div>
                 </a>`).join('');
         }
 
