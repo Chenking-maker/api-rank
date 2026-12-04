@@ -8542,5 +8542,33 @@
         "display_metrics": [],
         "likes": 0,
         "dead_reason": "域名无法解析 (net::ERR_NAME_NOT_RESOLVED)"
-    }
+    },
+  {
+    "url": "https://www.nexotoken.net/",
+    "domain": "www.nexotoken.net",
+    "name": "NexoToken",
+    "description": "运营方自荐的多模型API平台，提供OpenAI及Anthropic兼容协议、按量及会员方案；模型、分组与计费参数见公开/api/pricing。质量评分及性能待维护者独立核验。",
+    "models": [
+      "claude",
+      "gpt",
+      "gemini",
+      "deepseek"
+    ],
+    "features": [],
+    "price": "unknown",
+    "free_amount": "符合防刷条件的新用户30积分试用，等于0.3平台额度美元，7天有效；不是美元现金。",
+    "score": 0,
+    "response_time": 0,
+    "alive": true,
+    "last_check": "2026-12-04",
+    "check_count": 0,
+    "display_tags": [
+      "运营方自荐",
+      "公开报价",
+      "待评测"
+    ],
+    "display_metrics": [],
+    "likes": 0,
+    "added": "2026-12-04"
+  }
 ]
