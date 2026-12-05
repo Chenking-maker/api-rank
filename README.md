@@ -1,7 +1,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/国内访问-GitHub_Pages-blue?style=for-the-badge&logo=github" alt="Domestic"/>
   <img src="https://img.shields.io/badge/国际访问-Vercel-blue?style=for-the-badge&logo=vercel" alt="International"/>
-  <img src="https://img.shields.io/badge/收录平台-186+-green?style=for-the-badge" alt="Platforms"/>
+  <img src="https://img.shields.io/badge/收录平台-188+-green?style=for-the-badge" alt="Platforms"/>
   <img src="https://img.shields.io/badge/更新频率-每日-orange?style=for-the-badge" alt="Update Frequency"/>
   <img src="https://img.shields.io/badge/开源-YES-success?style=for-the-badge" alt="Open Source"/>
 </p>
@@ -131,7 +131,7 @@
 ```
 api-rank/
 ├── index.html              # 首页（Top 50 + 动态加载 + 广告位轮播 + 快速选站器 + 随机盲选 + 最新收录）
-├── all-stations.html       # 全部站点页面（186+，无数量限制）
+├── all-stations.html       # 全部站点页面（188+，无数量限制）
 ├── about.html              # 关于本站（介绍 + 使用指南 + 收藏提示）
 ├── tools.html              # 🔥 实用工具（自研AI工具 + 精选服务导航）
 ├── img-prompt.html         # 图片反推提示词工具（多格式输出 + 历史记录）
@@ -143,7 +143,7 @@ api-rank/
 ├── assets/
 │   └── notice.js           # 全站顶部提醒横幅（换域名/收藏提示）
 ├── data/
-│   ├── stations_info.json  # 主站点数据（186个，含added收录日期）
+│   ├── stations_info.json  # 主站点数据（188个，含added收录日期）
 │   ├── dead_sites.json     # 失效站点记录
 │   └── pending_stations.json # 待审核站点
 ├── api/                    # Cloudflare Workers 后端
@@ -217,8 +217,8 @@ wrangler deploy  # 部署Workers
 
 | 指标 | 数值 |
 |------|------|
-| 收录平台 | 186+ |
-| 有效站点 | 141 |
+| 收录平台 | 188+ |
+| 有效站点 | 143 |
 | 失效站点 | 26（动态交叉验证） |
 | 支持模型类型 | 7+（含绘画/视频） |
 | 评分范围 | 8.15 - 9.94 |
@@ -289,6 +289,11 @@ AI API中转站是聚合多家AI大模型API（如Claude、GPT、Gemini、DeepSe
 ---
 
 ## 📝 更新日志
+
+### v1.7.7 (2026-12-05)
+- ✅ 新增「HaryAI」（9.37，#53）：OpenAI + Anthropic 双协议网关、DeepSeek 45 折 / Seedance 2.5 88 折 / 图片 5 折起、$10 起充、注册验证邮箱送 $0.35
+- ✅ 新增「NexoToken」（9.33，#59）：OpenAI 兼容自研多模型网关、一把 Key 多分组授权、按量 + 会员积分、新用户 30 积分（约 $0.3，7 天有效）
+- ✅ 收录总数 186 → 188，有效站点 141 → 143；全站按 score 降序重排
 
 ### v1.7.6 (2026-12-04)
 - ✅ 新增「比克 API（BIKAPI）」（9.26，#68）：OpenAI/Claude/Gemini 三协议、办公工具直连、¥1=$1、注册送 $1

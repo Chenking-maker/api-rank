@@ -2496,6 +2496,54 @@
         "likes": 0
     },
     {
+        "url": "https://haryai.com/zh",
+        "domain": "haryai.com",
+        "name": "HaryAI",
+        "description": "HaryAI 由美国 JustOG, Inc. 运营，是 OpenAI + Anthropic 双协议兼容的多模型 API 网关：对话走 /v1/chat/completions，Claude Messages 走 https://api.haryai.com，Codex、Claude Code、Claude Desktop 均可直接接入。对话侧提供 DeepSeek V4.1 Flash、DeepSeek V4 Pro 与 MiniMax M4；视频侧提供 Seedance 2.5 / 2.5 Flash 及 Unlock 解禁版；图片侧提供 Seedream 5.5、Nano Banana 2.1 / 2。定价为 DeepSeek 官方价 45 折、Seedance 2.5 官方价 88 折（Unlock 94 折）、图片 5 折起，逐模型价格公开；按量扣费 $10 起充，另有 DeepSeek Coding Plan $20/月起。注册并验证邮箱送 $0.35 余额，Stripe 美元结账。",
+        "models": [
+            "deepseek",
+            "minimax",
+            "image",
+            "video"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "注册验证邮箱送$0.35",
+        "score": 9.37,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-05",
+        "check_count": 0,
+        "display_tags": [
+            "DeepSeek 45折",
+            "Seedance 88折",
+            "双协议兼容"
+        ],
+        "display_metrics": [
+            {
+                "label": "协议",
+                "value": "OpenAI+Anthropic",
+                "cls": "green"
+            },
+            {
+                "label": "价格",
+                "value": "45折起",
+                "cls": "accent"
+            },
+            {
+                "label": "福利",
+                "value": "$0.35试用",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-05"
+    },
+    {
         "url": "https://toapis.com/login?aff=yjH5",
         "domain": "toapis.com",
         "name": "豆腐 (ToAPIs)",
@@ -2729,6 +2777,59 @@
         ],
         "likes": 0,
         "added": "2026-10-13"
+    },
+    {
+        "url": "https://www.nexotoken.net/register?invite=INV003437CGIP",
+        "domain": "nexotoken.net",
+        "name": "NexoToken",
+        "description": "NexoToken 是自研多模型 API 网关，统一 OpenAI 兼容入口 https://www.nexotoken.net/v1，覆盖 OpenAI、Claude、Gemini、DeepSeek、Qwen、Grok 等主流模型，并提供对话、图像、视频、音频在线创作台。一把 Key 可同时授权多个分组，权限可细化到单个模型，同名模型还能自定义匹配优先顺序；公开价格页持续快照各分组最低输入价（如 DeepSeek V4.1 Flash 输入 $0.06677/百万 Token、输出 $0.2671）。计费支持按量与会员积分，符合防刷条件的新用户可得 30 积分（约 $0.3 平台额度，7 天有效，非可提现现金，每人限一次；签约挂靠用户不适用自动积分）。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "deepseek",
+            "grok",
+            "qwen",
+            "image",
+            "video"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "stable",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "新用户30积分（约$0.3，7天有效）",
+        "score": 9.33,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-05",
+        "check_count": 0,
+        "display_tags": [
+            "注册赠30积分",
+            "OpenAI兼容",
+            "多分组授权"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "6大系列",
+                "cls": "green"
+            },
+            {
+                "label": "计费",
+                "value": "按量·积分",
+                "cls": "accent"
+            },
+            {
+                "label": "福利",
+                "value": "30积分试用",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-05"
     },
     {
         "url": "https://aigocode.com/invite/FY2CMDBZ",
