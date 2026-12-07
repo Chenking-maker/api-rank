@@ -867,6 +867,60 @@
         "added": "2026-11-19"
     },
     {
+        "url": "https://martllm.com/?ref=zdxsqxi",
+        "domain": "martllm.com",
+        "name": "MartLLM",
+        "description": "MartLLM 是美国特拉华州公司 MartLLM, Inc. 运营的模型交易市场型 API 网关：同一模型由 13 家以上供应商竞价，自动选择当前可用且最便宜的一档，请求本身不加收平台费（银行卡充值另收 5.5% + $0.5）。兼容 OpenAI / Anthropic 协议，Claude Code、Codex 均有官方接入文档；除 GPT、Claude、Gemini、DeepSeek、Qwen、Kimi、GLM 等对话模型外，还提供图片、视频、音乐、语音模型并支持 MCP（https://api.martllm.com/mcp）。每个模型页展示实时价格与官方价对比，可设置 max_cost 让超预算请求直接拒绝，失败请求不计费。预付费 $5 起充、无订阅、美元计价，余额不过期。",
+        "models": [
+            "gpt",
+            "claude",
+            "gemini",
+            "deepseek",
+            "qwen",
+            "kimi",
+            "glm",
+            "image",
+            "video"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "stable",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "无赠额，$5起充",
+        "score": 9.64,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-07",
+        "check_count": 0,
+        "display_tags": [
+            "市场竞价",
+            "失败不计费",
+            "$5起充"
+        ],
+        "display_metrics": [
+            {
+                "label": "供给",
+                "value": "13+家竞价",
+                "cls": "green"
+            },
+            {
+                "label": "协议",
+                "value": "OpenAI+Anthropic",
+                "cls": "accent"
+            },
+            {
+                "label": "计费",
+                "value": "按实际成本",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-07"
+    },
+    {
         "url": "https://synterolink.com/register?aff=SMKPQR5Y57Q3",
         "domain": "synterolink.com",
         "name": "synterolink",
@@ -2733,6 +2787,55 @@
         "likes": 0
     },
     {
+        "url": "https://huanvel.com/register?aff=KPGR5UD7N78P",
+        "domain": "huanvel.com",
+        "name": "huanvel",
+        "description": "huanvel 是面向 AI 编程的双协议中转：原生 Anthropic Messages，同时兼容 OpenAI Responses / Chat Completions，Claude Code、Codex CLI、Gemini CLI、Cursor、Cline 及官方 VelCode 客户端（Windows / Android）均可接入。按量余额 ¥1 充值兑 $1 额度，倍率公开：Claude 0.7×（邀请可降至 0.6×）、GPT / Codex 0.2×（0.15×）、Gemini 0.5× 限时（0.4×）、Grok 0.1×，无隐形加价。另有免押金周 / 月拼车：Claude 体验车 ¥110/7 天起，Gemini 轻量车 Lite ¥35/7 天 · ¥90/30 天（约 0.22×），GPT 体验车 ¥50/7 天起；支持支付宝 / 微信，非违规可按剩余天数退款。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "grok"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "fast",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 9.34,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-07",
+        "check_count": 0,
+        "display_tags": [
+            "Claude 0.7×",
+            "免押金拼车",
+            "Grok 0.1×"
+        ],
+        "display_metrics": [
+            {
+                "label": "协议",
+                "value": "Anthropic+OpenAI",
+                "cls": "green"
+            },
+            {
+                "label": "倍率",
+                "value": "0.1×起",
+                "cls": "accent"
+            },
+            {
+                "label": "拼车",
+                "value": "¥35/7天起",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-07"
+    },
+    {
         "url": "https://moacode.org/register?ref=king308",
         "domain": "moacode.org",
         "name": "moacode",
@@ -3013,6 +3116,53 @@
         ],
         "likes": 0,
         "added": "2026-10-14"
+    },
+    {
+        "url": "https://niceai.dev/register?aff=EMR68XGV3KN4",
+        "domain": "niceai.dev",
+        "name": "NiceAI",
+        "description": "NiceAI 是基于 sub2api 的多协议 API 中转，一套密钥即可调用 Claude、GPT、Gemini 三大系列；兼容 OpenAI / Anthropic / Gemini 接口，支持流式输出、工具调用与图片输入。Key 按 Claude / OpenAI / Gemini 分组创建，分组决定可用模型，倍率决定实际扣费（官方价 × 分组倍率，倍率随上游实时调整，以控制台为准），人民币充值、按量计费。官方 Wiki 覆盖快速开始、CC Switch / Magpie 一键导入，以及 Claude Code、Codex CLI、Cursor、Cline、Cherry Studio 等 20 多个客户端接入教程。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "multi",
+            "stable",
+            "docs"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.3,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-07",
+        "check_count": 0,
+        "display_tags": [
+            "三协议兼容",
+            "分组计费",
+            "20+客户端教程"
+        ],
+        "display_metrics": [
+            {
+                "label": "协议",
+                "value": "OpenAI/Claude/Gemini",
+                "cls": "green"
+            },
+            {
+                "label": "计费",
+                "value": "官方价×倍率",
+                "cls": "accent"
+            },
+            {
+                "label": "文档",
+                "value": "接入教程齐全",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-07"
     },
     {
         "url": "https://gptsapi.net",
@@ -3631,6 +3781,52 @@
             }
         ],
         "likes": 0
+    },
+    {
+        "url": "https://aitokey.top/register?aff=7JG59DSQTNJU",
+        "domain": "aitokey.top",
+        "name": "Key智API",
+        "description": "Key 智 API（aitokey.top）是面向 AI 编程与 Agent 应用的多模型统一接入平台：聚合多种主流大模型，提供统一 API 密钥、模型路由与用量统计，一个 Key 即可在 Codex、OpenCode 等开发工具间切换调用。控制台支持集中创建、轮换密钥并按权限控制，实时查看调用趋势与用量，方便个人开发者与小团队统一管理模型调用成本。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "multi",
+            "docs"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.22,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-07",
+        "check_count": 0,
+        "display_tags": [
+            "统一密钥",
+            "模型路由",
+            "用量可视化"
+        ],
+        "display_metrics": [
+            {
+                "label": "接入",
+                "value": "OpenAI兼容",
+                "cls": "green"
+            },
+            {
+                "label": "模型",
+                "value": "多模型聚合",
+                "cls": "accent"
+            },
+            {
+                "label": "管理",
+                "value": "密钥/用量",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-07"
     },
     {
         "url": "https://xyai2.top",
