@@ -2740,6 +2740,58 @@
         "added": "2026-10-13"
     },
     {
+        "url": "https://share-codex.top/register?aff=SZJYBEDM3DGZ",
+        "domain": "share-codex.top",
+        "name": "API Station",
+        "description": "API Station 主打便捷支付与低倍率，站方以「官方原生满血号池」为卖点，承诺不掺水、不降智、假一赔十；标称 GPT 原生 Pro 号池 500 个，共享倍率低至 0.18×（实时倍率以站内控制台为准）。支持 OpenAI / Claude 协议，Codex、GPT、Claude、Grok、DeepSeek、GLM、Kimi 等模型均可接入。本站社区实测智商测试通过率 99%、缓存命中率 96%（社区实测口径，非官方审计），适合高频编程与批量调用。",
+        "models": [
+            "gpt",
+            "claude",
+            "codex",
+            "grok",
+            "deepseek",
+            "glm",
+            "kimi"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "code",
+            "fast"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 9.35,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-09",
+        "check_count": 0,
+        "display_tags": [
+            "Pro号池500",
+            "0.18×倍率",
+            "缓存命中96%"
+        ],
+        "display_metrics": [
+            {
+                "label": "号池",
+                "value": "Pro 500",
+                "cls": "green"
+            },
+            {
+                "label": "倍率",
+                "value": "0.18×",
+                "cls": "accent"
+            },
+            {
+                "label": "实测",
+                "value": "通过率99%",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-09"
+    },
+    {
         "url": "https://mytokenpi.com/register?aff=Cxfn",
         "domain": "mytokenpi.com",
         "name": "MyTokenPi",
@@ -3026,6 +3078,58 @@
         "likes": 0
     },
     {
+        "url": "https://key.x-dun.com/register?aff=M3PUZHQWMTQE",
+        "domain": "key.x-dun.com",
+        "name": "x-盾中转站",
+        "description": "x-盾中转站提供 OpenAI 兼容接口（Base URL：https://key.x-dun.com/v1），一个密钥即可接入 Claude 旗舰、GPT Pro、Gemini 旗舰、DeepSeek、智谱、Kimi、MiniMax、Qwen 等 8 大分组、共 46 个模型。按模型标价直接扣费，价格页即实际扣费价、全部公开可查；支持支付宝 / USDT 充值，人民币 1:1 兑美元额度、无月费，最低 40 元起充，注册即送 ¥1 体验额度，适合先试用再按量使用。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "deepseek",
+            "glm",
+            "kimi",
+            "minimax",
+            "qwen"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "注册送¥1",
+        "score": 9.31,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-09",
+        "check_count": 0,
+        "display_tags": [
+            "8大分组",
+            "46个模型",
+            "注册送¥1"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "46个",
+                "cls": "green"
+            },
+            {
+                "label": "充值",
+                "value": "1:1",
+                "cls": "accent"
+            },
+            {
+                "label": "起充",
+                "value": "¥40",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-09"
+    },
+    {
         "url": "https://dawcode.com/register?aff=FzKj",
         "domain": "dawcode.com",
         "name": "DawCode",
@@ -3163,6 +3267,63 @@
         ],
         "likes": 0,
         "added": "2026-12-07"
+    },
+    {
+        "url": "https://menghuan.si/register?aff=CLJFGHGWHZZL",
+        "domain": "menghuan.si",
+        "name": "梦幻AI",
+        "description": "梦幻AI 是面向开发者的 AI API 聚合平台，一个入口即可接入 GPT、Claude、Gemini、Grok、DeepSeek、通义千问、GLM、Kimi、MiniMax、豆包 Seed、小米 MiMo、腾讯混元、LongCat 等主流文本与编程模型，并提供 GPT Image、Gemini 图像、Grok Imagine 等图像 / 视频能力。官方提供 Codex、Claude Code、Gemini CLI、DeepSeek 的接入指南，模型广场公开列出全部模型与计费说明；具体可用模型、价格与规则以站内展示为准。",
+        "models": [
+            "gpt",
+            "claude",
+            "gemini",
+            "grok",
+            "deepseek",
+            "domestic",
+            "glm",
+            "kimi",
+            "qwen",
+            "minimax",
+            "hunyuan",
+            "image",
+            "video"
+        ],
+        "features": [
+            "multi",
+            "docs",
+            "image"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.29,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-09",
+        "check_count": 0,
+        "display_tags": [
+            "全模型聚合",
+            "模型广场",
+            "接入指南"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "多模态聚合",
+                "cls": "green"
+            },
+            {
+                "label": "文档",
+                "value": "4类指南",
+                "cls": "accent"
+            },
+            {
+                "label": "价格",
+                "value": "站内公示",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-09"
     },
     {
         "url": "https://gptsapi.net",

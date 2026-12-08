@@ -1,7 +1,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/国内访问-GitHub_Pages-blue?style=for-the-badge&logo=github" alt="Domestic"/>
   <img src="https://img.shields.io/badge/国际访问-Vercel-blue?style=for-the-badge&logo=vercel" alt="International"/>
-  <img src="https://img.shields.io/badge/收录平台-192+-green?style=for-the-badge" alt="Platforms"/>
+  <img src="https://img.shields.io/badge/收录平台-195+-green?style=for-the-badge" alt="Platforms"/>
   <img src="https://img.shields.io/badge/更新频率-每日-orange?style=for-the-badge" alt="Update Frequency"/>
   <img src="https://img.shields.io/badge/开源-YES-success?style=for-the-badge" alt="Open Source"/>
 </p>
@@ -131,7 +131,7 @@
 ```
 api-rank/
 ├── index.html              # 首页（Top 50 + 动态加载 + 广告位轮播 + 快速选站器 + 随机盲选 + 最新收录）
-├── all-stations.html       # 全部站点页面（192+，无数量限制）
+├── all-stations.html       # 全部站点页面（195+，无数量限制）
 ├── about.html              # 关于本站（介绍 + 使用指南 + 收藏提示）
 ├── tools.html              # 🔥 实用工具（自研AI工具 + 精选服务导航）
 ├── img-prompt.html         # 图片反推提示词工具（多格式输出 + 历史记录）
@@ -143,7 +143,7 @@ api-rank/
 ├── assets/
 │   └── notice.js           # 全站顶部提醒横幅（换域名/收藏提示）
 ├── data/
-│   ├── stations_info.json  # 主站点数据（192个，含added收录日期）
+│   ├── stations_info.json  # 主站点数据（195个，含added收录日期）
 │   ├── dead_sites.json     # 失效站点记录
 │   └── pending_stations.json # 待审核站点
 ├── api/                    # Cloudflare Workers 后端
@@ -217,8 +217,8 @@ wrangler deploy  # 部署Workers
 
 | 指标 | 数值 |
 |------|------|
-| 收录平台 | 192+ |
-| 有效站点 | 147 |
+| 收录平台 | 195+ |
+| 有效站点 | 150 |
 | 失效站点 | 26（动态交叉验证） |
 | 支持模型类型 | 7+（含绘画/视频） |
 | 评分范围 | 8.15 - 9.94 |
@@ -289,6 +289,12 @@ AI API中转站是聚合多家AI大模型API（如Claude、GPT、Gemini、DeepSe
 ---
 
 ## 📝 更新日志
+
+### v1.7.9 (2026-12-09)
+- ✅ 新增「API Station」（9.35，#58）：官方原生满血号池、标称 Pro 号池 500、0.18× 低倍率、Codex / OpenAI / Claude 接入，社区实测通过率 99% / 缓存命中 96%
+- ✅ 新增「x-盾中转站」（9.31，#65）：OpenAI 兼容接口、8 大分组共 46 个模型、按模型标价扣费公开可查、支付宝 / USDT 1:1 充值、注册送 ¥1
+- ✅ 新增「梦幻AI」（9.29，#69）：GPT / Claude / Gemini / Grok / DeepSeek 及多家国产模型聚合，含图像 / 视频能力与 Codex、Claude Code 接入指南
+- ✅ 收录总数 192 → 195，有效站点 147 → 150；全站按 score 降序重排
 
 ### v1.7.8 (2026-12-07)
 - ✅ 新增「MartLLM」（9.64，#19）：13+ 家供应商竞价、OpenAI/Anthropic 双协议、失败不计费、max_cost 预算保护、$5 起充
