@@ -237,55 +237,6 @@
         "added": "2026-10-13"
     },
     {
-        "url": "https://np.token6688.com/signup?ref=K73BVWS45FQ77ZQ2",
-        "domain": "np.token6688.com",
-        "name": "优创OPC-AI",
-        "description": "优创OPC-AI 是「AI 内容生产 + 统一 API 网关」一体的在线制作平台：一个账户即可进入可视化 AI 工作台、无限画布、模型市场与主流大模型 API，无需在多个站点之间来回切换。主打爆款 AI 漫剧与短剧生产，从故事创意、分镜剧本、角色设定到连续镜头可一次走完，也能生成 AI 真人爽剧与带货视频；出图侧提供九图批量特价与电商图特价，商品主图、详情图、口播素材可直接在工作台产出。API 侧为按量计费、价格透明可查，适合把生成能力接进自有系统或批量跑图跑视频；平台另有免费提示词课程与付费实战训练营，配社群答疑，新手也能从会用工具走到独立交付完整项目。",
-        "models": [
-            "image",
-            "gpt",
-            "claude",
-            "gemini",
-            "domestic"
-        ],
-        "features": [
-            "multi",
-            "fast",
-            "docs"
-        ],
-        "price": "unknown",
-        "free_amount": "",
-        "score": 9.79,
-        "response_time": 0.0,
-        "alive": true,
-        "last_check": "2026-11-26",
-        "check_count": 0,
-        "display_tags": [
-            "AI漫剧",
-            "九图特价",
-            "电商特价"
-        ],
-        "display_metrics": [
-            {
-                "label": "场景",
-                "value": "漫剧·短剧",
-                "cls": "green"
-            },
-            {
-                "label": "出图",
-                "value": "九图特价",
-                "cls": "accent"
-            },
-            {
-                "label": "电商",
-                "value": "电商特价",
-                "cls": ""
-            }
-        ],
-        "likes": 0,
-        "added": "2026-11-26"
-    },
-    {
         "url": "https://qcode.cc/?ref=QC68240BN5MS",
         "domain": "qcode.cc",
         "name": "QCode.cc",
@@ -526,6 +477,55 @@
         "added": "2026-10-13"
     },
     {
+        "url": "https://np.token6688.com/signup?ref=K73BVWS45FQ77ZQ2",
+        "domain": "np.token6688.com",
+        "name": "优创OPC-AI",
+        "description": "优创OPC-AI 是「AI 内容生产 + 统一 API 网关」一体的在线制作平台：一个账户即可进入可视化 AI 工作台、无限画布、模型市场与主流大模型 API，无需在多个站点之间来回切换。主打爆款 AI 漫剧与短剧生产，从故事创意、分镜剧本、角色设定到连续镜头可一次走完，也能生成 AI 真人爽剧与带货视频；出图侧提供九图批量特价与电商图特价，商品主图、详情图、口播素材可直接在工作台产出。API 侧为按量计费、价格透明可查，适合把生成能力接进自有系统或批量跑图跑视频；平台另有免费提示词课程与付费实战训练营，配社群答疑，新手也能从会用工具走到独立交付完整项目。",
+        "models": [
+            "image",
+            "gpt",
+            "claude",
+            "gemini",
+            "domestic"
+        ],
+        "features": [
+            "multi",
+            "fast",
+            "docs"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.7,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-11-26",
+        "check_count": 0,
+        "display_tags": [
+            "AI漫剧",
+            "九图特价",
+            "电商特价"
+        ],
+        "display_metrics": [
+            {
+                "label": "场景",
+                "value": "漫剧·短剧",
+                "cls": "green"
+            },
+            {
+                "label": "出图",
+                "value": "九图特价",
+                "cls": "accent"
+            },
+            {
+                "label": "电商",
+                "value": "电商特价",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-26"
+    },
+    {
         "url": "https://infistar.ai/register?aff=E5A9B3X8&ref_source=link",
         "domain": "infistar.ai",
         "name": "无限星河AI",
@@ -711,6 +711,51 @@
         ],
         "likes": 0,
         "added": "2026-10-24"
+    },
+    {
+        "url": "https://www.qiniu.com/ai-partner?contact-ways=s2df0450e32f991fa",
+        "domain": "qiniu.com",
+        "name": "七牛云",
+        "description": "七牛云 AI 推荐官活动火热进行中：推荐企业客户最高返佣 20% 销售额，提交有效商机即返 188 元京东卡。七牛云 AI 服务依托企业级云基础设施，提供稳定可靠的大模型 API 调用，支持 Claude、GPT、Gemini 等主流模型，配备企业级 SLA 保障，适合企业客户长期接入与采购。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "enterprise",
+            "stable"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.65,
+        "response_time": 0.45,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "AI推荐官",
+            "返佣20%",
+            "188京东卡"
+        ],
+        "display_metrics": [
+            {
+                "label": "活动",
+                "value": "返佣最高20%",
+                "cls": "green"
+            },
+            {
+                "label": "商机",
+                "value": "返188京东卡",
+                "cls": "accent"
+            },
+            {
+                "label": "保障",
+                "value": "企业级SLA",
+                "cls": ""
+            }
+        ],
+        "likes": 0
     },
     {
         "url": "https://api2d.com/r/241389",
@@ -1110,51 +1155,6 @@
         ],
         "likes": 0,
         "added": "2026-10-14"
-    },
-    {
-        "url": "https://s.qiniu.com/aYRV3a",
-        "domain": "qiniu.com",
-        "name": "七牛云",
-        "description": "七牛云AI API服务，依托七牛云企业级云基础设施，提供稳定可靠的大模型API调用服务。支持Claude/GPT/Gemini等主流模型，企业级SLA保障。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "enterprise",
-            "stable"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 9.6,
-        "response_time": 0.45,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "企业级",
-            "云基础设施",
-            "SLA保障"
-        ],
-        "display_metrics": [
-            {
-                "label": "定位",
-                "value": "企业级云服务",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "0.45s",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "七牛云品牌",
-                "cls": ""
-            }
-        ],
-        "likes": 0
     },
     {
         "url": "https://api.foo/sign-up?aff=GG7D",
