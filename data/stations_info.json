@@ -9000,5 +9000,50 @@
         "display_metrics": [],
         "likes": 0,
         "dead_reason": "域名无法解析 (net::ERR_NAME_NOT_RESOLVED)"
+    },
+    {
+        "alive": true,
+        "check_count": 0,
+        "description": "DeepSeek API 中转站，国产模型 0.1 倍，按量扣费，OpenAI 兼容接口，支持图片识别，Cursor / Cherry Studio / ChatBox 直连可用。支持 DeepSeek、GLM、Kimi、MiniMax、GPT、Claude、Gemini、Grok。支付宝、微信支付，起充 ¥10。",
+        "display_metrics": [
+            {
+                "cls": "green",
+                "label": "模型",
+                "value": "DeepSeek/GLM/Kimi 等"
+            },
+            {
+                "cls": "accent",
+                "label": "价格",
+                "value": "国模 0.1 倍"
+            }
+        ],
+        "display_tags": [
+            "国模 0.1 倍",
+            "DeepSeek V4.1",
+            "邀友返 10%"
+        ],
+        "domain": "api.cingsi.xyz",
+        "features": [
+            "multi",
+            "cheap"
+        ],
+        "free_amount": "",
+        "last_check": "2026-12-10",
+        "likes": 0,
+        "models": [
+            "deepseek",
+            "glm",
+            "kimi",
+            "minimax",
+            "gpt",
+            "claude",
+            "gemini",
+            "grok"
+        ],
+        "name": "辞思 API",
+        "price": "low",
+        "response_time": null,
+        "score": null,
+        "url": "https://api.cingsi.xyz"
     }
 ]
