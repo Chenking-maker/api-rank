@@ -80,7 +80,7 @@
 | 排名 | 平台 | 评分 | 特色 | 邀请链接 |
 |:----:|------|:----:|------|----------|
 | 🥇 | **TeamoRouter** | 9.94 | 企业级API聚合，高速稳定，智能路由 | [访问](https://teamorouter.com/?i=ad992e768a) |
-| 🥈 | **派客代码** | 9.92 | 企业级AI控制台，7个全球PoP，99.9% SLA | [访问](https://www.packyapi.com/register?aff=zrXb) |
+| 🥈 | **派客代码** | 9.92 | 企业级AI控制台，7个全球PoP，99.9% SLA | [访问](https://www.packyapi.ai/register?aff=zrXb) |
 | 🥉 | **随想** | 9.86 | 隐私优先，逐字节原样转发，99.97%可用率 | [访问](https://sui-xiang.com/register?aff=5J3USAV9LQEB) |
 | 4 | **Right Code** | 9.84 | 专为编程设计，响应快(0.43s)，1元起充 | [访问](https://rightapi.ai/register?aff=56503380) |
 | 5 | **OpenOx** | 9.80 | 满血官方模型，订阅最低约0.43折起 | [访问](https://openox.tech/r/46525) |

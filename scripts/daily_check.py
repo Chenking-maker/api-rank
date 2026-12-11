@@ -17,7 +17,7 @@ import os
 
 # 站点列表
 SITES = [
-    {"name": "PackyCode", "url": "https://www.packyapi.com", "aff_link": "https://www.packyapi.com/register?aff=zrXb", "base_score": 10.0},
+    {"name": "PackyCode", "url": "https://www.packyapi.ai", "aff_link": "https://www.packyapi.ai/register?aff=zrXb", "base_score": 10.0},
     {"name": "RightCode", "url": "https://www.right.codes", "aff_link": "https://www.right.codes/register?aff=56503380", "base_score": 9.7},
     {"name": "ToAPIs", "url": "https://toapis.com", "aff_link": "https://toapis.com/login?aff=yjH5", "base_score": 9.3},
     {"name": "API易", "url": "https://api.easyapi.com", "aff_link": "https://api.easyapi.com", "base_score": 9.4},
