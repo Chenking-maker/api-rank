@@ -9001,4 +9001,23 @@
         "likes": 0,
         "dead_reason": "域名无法解析 (net::ERR_NAME_NOT_RESOLVED)"
     }
+,
+    {
+        "url": "https://www.litehub.cc",
+        "domain": "www.litehub.cc",
+        "name": "LiteHub API",
+        "description": "2026-06开始运营的GPT系列API中转站，GPT-Pro分组倍率0.14x，起充¥10、微信支付、支持退款、不开发票，注册送2元试用额度，支持签到，首充立返5%。API Base URL: https://www.litehub.cc/v1，价格页: https://www.litehub.cc/pricing。注册用户不足500、社群不足200。联系人桥豆麻袋，交流群1125356141，管理QQ 3259142870，邮箱3259142870@qq.com。合作分成：拉新首充奖励 + API消费5%持续分成。",
+        "models": ["GPT"],
+        "features": ["GPT-Pro分组倍率0.14x", "起充¥10", "微信支付", "支持退款", "注册送2元", "签到", "首充立返5%"],
+        "price": "GPT-Pro 0.14x",
+        "free_amount": "注册送2元试用额度",
+        "score": 0,
+        "response_time": 0,
+        "alive": true,
+        "last_check": "2026-12-11",
+        "check_count": 0,
+        "display_tags": [],
+        "display_metrics": [],
+        "likes": 0
+    }
 ]
