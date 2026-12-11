@@ -48,8 +48,8 @@
         "likes": 0
     },
     {
-        "url": "https://www.packyapi.com/register?aff=zrXb",
-        "domain": "packyapi.com",
+        "url": "https://www.packyapi.ai/register?aff=zrXb",
+        "domain": "packyapi.ai",
         "name": "派客代码 (PackyCode)",
         "description": "企业级AI控制台平台，统一LLM API网关。支持30+模型、7个全球区域PoP、99.9% SLA。国内最早针对Claude Code优化，已是多家中转站上游。支持阿里百炼/MiniMax/GLM/豆包/DeepSeek/千问等国产模型，注册送$1。",
         "models": [
@@ -621,6 +621,51 @@
         "added": "2026-10-26"
     },
     {
+        "url": "https://www.qiniu.com/ai-partner?contact-ways=iKuDOE-YiZM8FBEeakfnO9Q",
+        "domain": "qiniu.com",
+        "name": "七牛云",
+        "description": "七牛云 AI 推荐官活动火热进行中：推荐企业客户最高返佣 20% 销售额，提交有效商机即返 188 元京东卡。七牛云 AI 服务依托企业级云基础设施，提供稳定可靠的大模型 API 调用，支持 Claude、GPT、Gemini 等主流模型，配备企业级 SLA 保障，适合企业客户长期接入与采购。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "enterprise",
+            "stable"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.68,
+        "response_time": 0.45,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "AI推荐官",
+            "返佣20%",
+            "188京东卡"
+        ],
+        "display_metrics": [
+            {
+                "label": "活动",
+                "value": "返佣最高20%",
+                "cls": "green"
+            },
+            {
+                "label": "商机",
+                "value": "返188京东卡",
+                "cls": "accent"
+            },
+            {
+                "label": "保障",
+                "value": "企业级SLA",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
         "url": "https://api.fenno.ai/s/ICUO",
         "domain": "fenno.ai",
         "name": "fenno",
@@ -711,51 +756,6 @@
         ],
         "likes": 0,
         "added": "2026-10-24"
-    },
-    {
-        "url": "https://www.qiniu.com/ai-partner?contact-ways=s2df0450e32f991fa",
-        "domain": "qiniu.com",
-        "name": "七牛云",
-        "description": "七牛云 AI 推荐官活动火热进行中：推荐企业客户最高返佣 20% 销售额，提交有效商机即返 188 元京东卡。七牛云 AI 服务依托企业级云基础设施，提供稳定可靠的大模型 API 调用，支持 Claude、GPT、Gemini 等主流模型，配备企业级 SLA 保障，适合企业客户长期接入与采购。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "enterprise",
-            "stable"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 9.65,
-        "response_time": 0.45,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "AI推荐官",
-            "返佣20%",
-            "188京东卡"
-        ],
-        "display_metrics": [
-            {
-                "label": "活动",
-                "value": "返佣最高20%",
-                "cls": "green"
-            },
-            {
-                "label": "商机",
-                "value": "返188京东卡",
-                "cls": "accent"
-            },
-            {
-                "label": "保障",
-                "value": "企业级SLA",
-                "cls": ""
-            }
-        ],
-        "likes": 0
     },
     {
         "url": "https://api2d.com/r/241389",
@@ -3267,6 +3267,54 @@
         ],
         "likes": 0,
         "added": "2026-12-07"
+    },
+    {
+        "url": "https://www.litehub.cc/sign-up?aff=dqea",
+        "domain": "litehub.cc",
+        "name": "LiteHub API",
+        "description": "LiteHub API 是专注 GPT 系列的 API 中转站，2026 年 6 月开始运营，接入 GPT-6.2 / 6.1 / 6 / 5.6 等对话模型、GPT Image 2.x 图像模型以及 Seedance、Wan 视频生成，共 17 个模型。分组倍率公开：GPT-Pro 0.16×、UltraFast 0.3×、企业稳定分组 0.4×（实时价格与倍率以站内价格页为准）。10 元起充、支持微信支付与退款，注册送 2 元试用额度，支持每日签到，首充立返 5%，不开发票。",
+        "models": [
+            "gpt",
+            "codex",
+            "image",
+            "video"
+        ],
+        "features": [
+            "cheap",
+            "code",
+            "fast"
+        ],
+        "price": "low",
+        "free_amount": "注册送2元",
+        "score": 9.3,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-12",
+        "check_count": 0,
+        "display_tags": [
+            "GPT-Pro 0.16×",
+            "注册送2元",
+            "首充返5%"
+        ],
+        "display_metrics": [
+            {
+                "label": "倍率",
+                "value": "0.16×",
+                "cls": "green"
+            },
+            {
+                "label": "起充",
+                "value": "¥10",
+                "cls": "accent"
+            },
+            {
+                "label": "福利",
+                "value": "送2元",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-12"
     },
     {
         "url": "https://menghuan.si/register?aff=CLJFGHGWHZZL",
