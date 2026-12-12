@@ -6681,7 +6681,7 @@
         "url": "https://api.linktoagi.com/sign-up?aff=ydHk",
         "domain": "linktoagi.com",
         "name": "LinkAGI",
-        "description": "LinkAGI 是 GPT/Codex 一手号源池，同时提供 Claude、Gemini 等模型，支持 OpenAI 兼容接口、Responses API、流式输出、工具调用与图片生成，可直连 Codex、Claude Code、Gemini CLI。分组倍率按需选择并公开：Codex Sale 0.08x、Plus 0.15x、Pro 0.25x、Pro+ 0.35x，从轻量试跑到高强度编程都有对应预算档；按量计费，人民币最低充值 1 元，支持支付宝/微信。站内福利为活动性质的 5 元 API 额度——注册后加群并留言由人工发放，并非注册自动到账，参与前建议先确认活动是否仍在进行。",
+        "description": "LinkAGI 是 GPT/Codex 一手号源池，同时提供 Claude、Gemini 等模型，支持 OpenAI 兼容接口、Responses API、流式输出、工具调用与图片生成，可直连 Codex、Claude Code、Gemini CLI。分组倍率按需选择并公开：Codex Sale 0.08x、Plus 0.15x、Pro 0.25x、Pro+ 0.35x，从轻量试跑到高强度编程都有对应预算档；按量计费，人民币最低充值 1 元，支持支付宝/微信。站内福利为活动性质的 5 元 API 额度——注册后加群并留言由人工发放，并非注册自动到账，参与前建议先确认活动是否仍在进行。 接入文档：https://docs.linktoagi.com，包含 Codex、Claude Code、安卓 RikkaHub 教程。使用日志与历史检测报告：https://16871233.github.io/linkagi-api-starter/reports.html；报告保留检测日期与适用分组，具体以原报告为准。",
         "models": [
             "claude",
             "gpt",
