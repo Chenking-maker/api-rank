@@ -9049,4 +9049,73 @@
         "likes": 0,
         "dead_reason": "域名无法解析 (net::ERR_NAME_NOT_RESOLVED)"
     }
+,
+    {
+        "url": "https://dunduntoken.com",
+        "domain": "dunduntoken.com",
+        "name": "吨吨DunDunToken",
+        "description": "老牌稳定 AI API 中转站吨吨DunDunToken面向个人、开发者、团队与企业。OpenAI 兼容接口调用文本、图像与视频模型，统一管理密钥、用量与费用；支持多源智能路由与故障切换，企业可分配成员额度、按项目管理密钥并支持对公结算。另有无审查与破甲分组可选。单笔充值满 10 享 9 折。",
+        "models": [
+            "gpt-6.3-astra",
+            "claude-opus-5-5",
+            "gemini-4-hydrogen",
+            "Grok",
+            "DeepSeek",
+            "Qwen",
+            "Kimi",
+            "GLM",
+            "MiniMax",
+            "Doubao",
+            "GPT-6.2 Astra",
+            "GPT-6.2 Sol",
+            "DeepSeek V4.1 Flash Cyber",
+            "GLM-5.3 Uncensored",
+            "Kimi K3.1 Pro Uncensored"
+        ],
+        "features": [
+            "另有破甲/无审查模型 GPT-6.2 Astra、GPT-6.2 Sol、DeepSeek V4.1 Flash Cyber、GLM-5.3 Uncensored、Kimi K3.1 Pro Uncensored 等",
+            "OpenAI兼容接口",
+            "文本、图像与视频模型",
+            "多源智能路由与故障切换",
+            "企业成员额度与项目密钥管理",
+            "对公结算",
+            "倍率：GPT-特惠0.1x、GPT-不降智0.16x、GPT-企业0.25x、Claude-Kiro0.36x、Claude-Max1.4x、Gemini0.5x、Claude-酒馆1.4x、Gemini-酒馆0.5x、Grok0.38x、DeepSeek0.34x、通用0.3x、通用-企业0.6x、通用-特惠0.1x、图片生成1x",
+            "支付方式：支付宝、微信支付、聚合支付、国际支付、USDT、USDC、银行卡、Stripe、VISA、兑换码、СБП、Mir、YooMoney"
+        ],
+        "price": "起充5元，1人民币=1美金额度，按量付费，余额长期有效",
+        "free_amount": "",
+        "score": 0,
+        "response_time": 0,
+        "alive": true,
+        "last_check": "",
+        "check_count": 0,
+        "display_tags": [
+            "多模型",
+            "按量付费",
+            "企业结算"
+        ],
+        "display_metrics": [
+            {
+                "label": "定位",
+                "value": "API中转",
+                "cls": "green"
+            },
+            {
+                "label": "起充",
+                "value": "5元",
+                "cls": "accent"
+            },
+            {
+                "label": "支付",
+                "value": "按量付费",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "logo": "https://dunduntoken.com/logo.png",
+        "api_base": "https://dunduntoken.com",
+        "pricing_url": "https://dunduntoken.com/zh-cn/pricing",
+        "docs_url": "https://dunduntoken.com/zh-cn/docs/quickstart",
+        "contact": "Telegram @DunDunSupport / support@dunduntoken.com"
+    }
 ]
