@@ -9049,4 +9049,24 @@
         "likes": 0,
         "dead_reason": "域名无法解析 (net::ERR_NAME_NOT_RESOLVED)"
     }
+,
+    {
+        "url": "https://totoapi.cc",
+        "domain": "totoapi.cc",
+        "name": "ToToAPI",
+        "description": "OpenAI 系列模型 API 中转，兼容 OpenAI 协议，支持 Codex。分组：特惠 0.055x、稳定 0.092x、企业 0.12x；模型广场公开价格，缓存写入免费。支持支付宝/微信充值，邮箱注册、开放注册。",
+        "models": ["GPT"],
+        "features": ["支付宝", "微信支付", "开放注册", "Codex"],
+        "price": "特惠0.055x/稳定0.092x/企业0.12x",
+        "free_amount": "",
+        "score": 0,
+        "response_time": 0,
+        "alive": true,
+        "last_check": "2026-12-13",
+        "check_count": 1,
+        "created_at": "2026-12-13",
+        "display_tags": [],
+        "display_metrics": [],
+        "likes": 0
+    }
 ]
