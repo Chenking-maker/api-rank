@@ -1,57 +1,55 @@
 [
     {
-        "url": "https://toapis.com/login?aff=yjH5",
-        "domain": "toapis.com",
-        "name": "豆腐 (ToAPIs)",
-        "description": "AI API网关排行榜冠军平台，OpenAI/Anthropic/Google/字节/阿里/DeepSeek官方授权合作伙伴。50+模型统一接入（文本/图像/视频），支持Kling V3 Turbo/Veo/Sora2视频模型。企业级SLA保障，全球多节点部署，新用户注册即领$0.2体验金。",
+        "url": "https://teamorouter.com/?i=ad992e768a",
+        "domain": "teamorouter.com",
+        "name": "TeamoRouter",
+        "description": "DeepSeek V4 + Codex 双引擎驱动的全能 API 中转站。一个 API Key 调用 Claude、GPT、Gemini、DeepSeek 等全线模型，首次付费返 10%，好友首次付费即返现到账。支持高并发请求，响应仅 0.52s，适合开发者和团队高频调用。",
         "models": [
             "claude",
             "gpt",
             "gemini",
-            "image",
-            "video",
-            "cheap"
+            "deepseek",
+            "codex"
         ],
         "features": [
             "stable",
             "multi",
-            "cheap",
-            "enterprise"
+            "cheap"
         ],
-        "price": "medium",
-        "free_amount": "$0.2体验金",
-        "score": 9.35,
-        "response_time": 3.03,
+        "price": "low",
+        "free_amount": "首次付费返10%",
+        "score": 9.94,
+        "response_time": 0.52,
         "alive": true,
-        "last_check": "2026-07-06",
-        "check_count": 4,
+        "last_check": "2026-08-10",
+        "check_count": 1,
         "display_tags": [
-            "官方授权合作",
-            "50+模型",
-            "视频模型"
+            "DeepSeek V4",
+            "Codex支持",
+            "首次返10%"
         ],
         "display_metrics": [
             {
-                "label": "权威",
-                "value": "6大厂商官方授权",
+                "label": "模型",
+                "value": "DeepSeek V4+Codex",
                 "cls": "green"
             },
             {
-                "label": "模型",
-                "value": "50+文本/图像/视频",
+                "label": "福利",
+                "value": "首次付费返10%",
                 "cls": "accent"
             },
             {
-                "label": "福利",
-                "value": "$0.2体验金",
+                "label": "口碑",
+                "value": "宝藏入口",
                 "cls": ""
             }
         ],
         "likes": 0
     },
     {
-        "url": "https://www.packyapi.com/register?aff=zrXb",
-        "domain": "packyapi.com",
+        "url": "https://www.packyapi.ai/register?aff=zrXb",
+        "domain": "packyapi.ai",
         "name": "派客代码 (PackyCode)",
         "description": "企业级AI控制台平台，统一LLM API网关。支持30+模型、7个全球区域PoP、99.9% SLA。国内最早针对Claude Code优化，已是多家中转站上游。支持阿里百炼/MiniMax/GLM/豆包/DeepSeek/千问等国产模型，注册送$1。",
         "models": [
@@ -67,10 +65,10 @@
         ],
         "price": "low",
         "free_amount": "注册送$1",
-        "score": 9.88,
+        "score": 9.92,
         "response_time": 0.45,
         "alive": true,
-        "last_check": "2026-07-06",
+        "last_check": "2026-10-31",
         "check_count": 3,
         "display_tags": [
             "最热",
@@ -97,54 +95,59 @@
         "likes": 0
     },
     {
-        "url": "https://openrouter.ai",
-        "domain": "openrouter.ai",
-        "name": "OpenRouter",
-        "description": "全球最知名LLM API聚合商，70+供应商、400+模型、10M+用户、100T月Token。a16z/Stripe背书，新增Claude Fable 5、GPT-5.5、Gemini 3.1 Pro Preview。生态成熟可靠。",
+        "url": "https://sui-xiang.com/register?aff=5J3USAV9LQEB",
+        "domain": "sui-xiang.com",
+        "name": "随想",
+        "description": "随想（Suixiang AI Gateway）定位「最安全的大模型中转平台」，主打隐私优先、不转卖数据、不稀释模型：请求逐字节原样转发上游官方模型，无蒸馏、无压缩、无静默换模，每次响应附可核验签名摘要；提示词仅在内存驻留一个响应周期，不落日志、不入库、不用于训练。一个 OpenAI 兼容端点调用 Claude、GPT、Gemini、Grok 及 Kimi、Qwen、DeepSeek、GLM 等国产模型，并提供 gpt-image-2 文生图与图像编辑；Claude Code、Codex CLI、Gemini CLI、Cursor 等客户端一键配置。多线路冗余、跨区域故障切换，30 天可用率 99.97%、平均首字延迟约 386ms；按官方牌价×倍率实时结算，无月费、余额不过期。",
         "models": [
             "claude",
             "gpt",
-            "gemini"
+            "gemini",
+            "grok",
+            "domestic",
+            "image"
         ],
         "features": [
             "multi",
-            "enterprise"
+            "stable",
+            "fast",
+            "docs"
         ],
         "price": "medium",
-        "free_amount": "新用户$1免费",
-        "score": 9.08,
-        "response_time": 0.9,
+        "free_amount": "",
+        "score": 9.86,
+        "response_time": 0.48,
         "alive": true,
-        "last_check": "2026-07-06",
-        "check_count": 3,
+        "last_check": "2026-10-31",
+        "check_count": 1,
         "display_tags": [
-            "海外原生",
-            "250k+应用",
-            "60+Provider"
+            "隐私优先",
+            "不掺假不换模",
+            "99.97%可用率"
         ],
         "display_metrics": [
             {
-                "label": "应用",
-                "value": "全球聚合",
+                "label": "可用率",
+                "value": "99.97%/30天",
                 "cls": "green"
             },
             {
-                "label": "价格",
-                "value": "按量付费",
+                "label": "首字延迟",
+                "value": "386ms",
                 "cls": "accent"
             },
             {
-                "label": "口碑",
-                "value": "a16z引用",
+                "label": "计费",
+                "value": "按量·余额不过期",
                 "cls": ""
             }
         ],
         "likes": 0
     },
     {
-        "url": "https://www.right.codes/register?aff=56503380",
-        "domain": "right.codes",
-        "name": "莱特代码 (RightCode)",
+        "url": "https://rightapi.ai/register?aff=56503380",
+        "domain": "rightapi.ai",
+        "name": "Right Code",
         "description": "专为编程设计，专注Claude/Gemini/GPT接口。文档清晰响应快(0.43s)，1元起充小额测试无压力。",
         "models": [
             "claude",
@@ -158,7 +161,7 @@
         ],
         "price": "low",
         "free_amount": "1元起充",
-        "score": 9.72,
+        "score": 9.84,
         "response_time": 0.46,
         "alive": true,
         "last_check": "2026-07-06",
@@ -188,10 +191,10 @@
         "likes": 0
     },
     {
-        "url": "https://coderplan.ai/register?aff=9liD",
-        "domain": "coderplan.ai",
-        "name": "CoderPlan",
-        "description": "包月级价格按量付费的AI编程API中转站，支持Claude Code/Cursor/Codex CLI/Gemini CLI等工具。高缓存命中率节省成本，每次调用可查看模型、tokens和费用明细。",
+        "url": "https://openox.tech/r/46525",
+        "domain": "openox.tech",
+        "name": "OpenOx",
+        "description": "一个API Key接入GPT-5.6、Claude Opus 5，以及Kimi K3、GLM 5.2、Grok、Seedance、Fable 5等主流模型。订阅最低约0.43折起。企业级稳定满血低价官方。",
         "models": [
             "claude",
             "gpt",
@@ -199,38 +202,819 @@
         ],
         "features": [
             "cheap",
-            "multi",
             "stable"
         ],
+        "price": "low",
+        "free_amount": "",
+        "score": 9.8,
+        "response_time": 1,
+        "alive": true,
+        "last_check": "2026-10-13",
+        "check_count": 1,
         "display_tags": [
-            "按量付费",
-            "缓存优化",
-            "编程专精"
+            "满血官方",
+            "超低价",
+            "多模型"
+        ],
+        "display_metrics": [
+            {
+                "label": "折扣",
+                "value": "0.43折起",
+                "cls": "accent"
+            },
+            {
+                "label": "模型",
+                "value": "GPT-5.6+Opus5",
+                "cls": "green"
+            },
+            {
+                "label": "特色",
+                "value": "企业稳定",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-13"
+    },
+    {
+        "url": "https://qcode.cc/?ref=QC68240BN5MS",
+        "domain": "qcode.cc",
+        "name": "QCode.cc",
+        "description": "QCode.cc 是面向 Claude Code、Codex 等编程工具的多模型 API 平台，同一把密钥同时支持 Anthropic Messages 与 OpenAI（Chat Completions / Responses）协议：Anthropic 端点 https://api.qcode.cc/api，OpenAI 端点 https://api.qcode.cc/openai/v1，并提供 api / asia / us.qcode.cc 三个接入域可直接测速切换，已稳定运行 486 天，累计处理超 2400 亿 tokens、419 万次请求。模型覆盖 Claude、GPT、GLM、Kimi、DeepSeek 与 Qwen，所有套餐共享全部模型、无 4 小时窗口、额度照常计。按官方价 ×1.0 计费，个人订阅按每日美元额度分 7 档，体验版 ¥63 / 30 天（$5/天）起，按量包 ¥26 起（7 天有效、可累加到同一把 Key），另有企业团队版与合作伙伴计划。支持支付宝、微信、Visa/Mastercard、Apple Pay、Google Pay 与加密货币，可开票，付款后自动开通，并提供 Claude Code 一键配置脚本、只读 Token 用量查询接口与文档中心。",
+        "models": [
+            "claude",
+            "gpt",
+            "glm",
+            "kimi",
+            "deepseek",
+            "qwen",
+            "codex"
+        ],
+        "features": [
+            "multi",
+            "stable",
+            "docs"
+        ],
+        "price": "medium",
+        "free_amount": "体验版 ¥63/月",
+        "score": 9.78,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-11-26",
+        "check_count": 0,
+        "display_tags": [
+            "双协议端点",
+            "运行486天",
+            "官方价1.0x"
+        ],
+        "display_metrics": [
+            {
+                "label": "协议",
+                "value": "Anthropic+OpenAI",
+                "cls": "green"
+            },
+            {
+                "label": "套餐",
+                "value": "¥63/月起",
+                "cls": "accent"
+            },
+            {
+                "label": "支付",
+                "value": "支付宝·卡·加密货币",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-26"
+    },
+    {
+        "url": "https://aruhub.com/sign-up?aff=kJbM",
+        "domain": "aruhub.com",
+        "name": "aruhub API",
+        "description": "AruHub 聚合型 AI 大模型 API 中转站，一个 Key 即可调用 GPT-6、Claude 5、Gemini 4、Grok 4.7 及 GPT-Image-2.5 等前沿模型，兼容 OpenAI / Anthropic / Gemini / Responses 四种协议。分组计价最低至官方 0.1 倍，支持 Claude Code、Codex、Cursor 等主流客户端一键配置，注册后每日签到可领额度。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "grok",
+            "image"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "stable",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "每日签到领额度",
+        "score": 9.77,
+        "response_time": 0.75,
+        "alive": true,
+        "last_check": "2026-10-15",
+        "check_count": 1,
+        "display_tags": [
+            "前沿模型",
+            "分组低价",
+            "多客户端"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "GPT-6 / Claude 5",
+                "cls": "green"
+            },
+            {
+                "label": "价格",
+                "value": "低至0.1倍",
+                "cls": "accent"
+            },
+            {
+                "label": "协议",
+                "value": "四种协议",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-15"
+    },
+    {
+        "url": "https://a6api.com/?auth=register&aff=AUyB",
+        "domain": "a6api.com",
+        "name": "a6api",
+        "description": "a6api 是下一代 AI 聚合路由器，主打 Token 交易源头市场：聚合全球优质大模型渠道，支持 Token 批量供销、多维度渠道筛选、毫秒级自适应价格路由与自动容灾切换。官方宣称接入 200+ 主流模型、14ms 边缘 TTFT 延迟、3000+ 供货渠道、10x 保真担保。适合有批量采购、分销商或高并发场景的团队使用。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "deepseek"
+        ],
+        "features": [
+            "multi",
+            "enterprise",
+            "stable"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.75,
+        "response_time": 0.8,
+        "alive": true,
+        "last_check": "2026-10-24",
+        "check_count": 1,
+        "display_tags": [
+            "Token源头市场",
+            "多维度路由",
+            "10x保真"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "200+",
+                "cls": "green"
+            },
+            {
+                "label": "供货",
+                "value": "3000+渠道",
+                "cls": "accent"
+            },
+            {
+                "label": "延迟",
+                "value": "14ms TTFT",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-26"
+    },
+    {
+        "url": "https://api.yhlxj.ai/0gDuPn",
+        "domain": "api.yhlxj.ai",
+        "name": "apinebula",
+        "description": "面向全球开发者的AI API网关，支持支付宝充值，统一接入当前开放的主流AI模型。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "fast"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.71,
+        "response_time": 1,
+        "alive": true,
+        "last_check": "2026-10-13",
+        "check_count": 1,
+        "display_tags": [
+            "全球网关",
+            "支付宝充值",
+            "多模型"
+        ],
+        "display_metrics": [
+            {
+                "label": "支付",
+                "value": "支付宝",
+                "cls": "accent"
+            },
+            {
+                "label": "定位",
+                "value": "全球开发者",
+                "cls": "green"
+            },
+            {
+                "label": "特色",
+                "value": "统一接入",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-13"
+    },
+    {
+        "url": "https://infistar.ai/register?aff=E5A9B3X8&ref_source=link",
+        "domain": "infistar.ai",
+        "name": "无限星河AI",
+        "description": "覆盖92个主流模型，提供模型验真检测，透明计费，自建号池多线路冗余，官方5折优惠。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "deepseek",
+            "domestic",
+            "enterprise"
+        ],
+        "features": [
+            "multi",
+            "enterprise"
+        ],
+        "display_tags": [
+            "92模型",
+            "验真检测",
+            "透明计费"
         ],
         "display_metrics": [
             {
                 "label": "专业",
-                "value": "编程工具",
+                "value": "92模型",
                 "cls": "green"
             },
             {
                 "label": "优惠",
-                "value": "0.7折起",
+                "value": "官方5折",
                 "cls": "accent"
             },
             {
                 "label": "应用",
-                "value": "Claude Code",
+                "value": "多线路冗余",
                 "cls": ""
             }
         ],
-        "score": 9.68,
-        "price": "low",
-        "response_time": 0.46,
+        "score": 9.69,
+        "price": "medium",
+        "response_time": 0.45,
         "alive": true,
         "last_check": "2026-07-06",
         "check_count": 3,
         "likes": 0
+    },
+    {
+        "url": "https://www.qiniu.com/ai-partner?contact-ways=iKuDOE-YiZM8FBEeakfnO9Q",
+        "domain": "qiniu.com",
+        "name": "七牛云",
+        "description": "七牛云 AI 推荐官活动火热进行中：推荐企业客户最高返佣 20% 销售额，提交有效商机即返 188 元京东卡。七牛云 AI 服务依托企业级云基础设施，提供稳定可靠的大模型 API 调用，支持 Claude、GPT、Gemini 等主流模型，配备企业级 SLA 保障，适合企业客户长期接入与采购。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "enterprise",
+            "stable"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.68,
+        "response_time": 0.45,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "AI推荐官",
+            "返佣20%",
+            "188京东卡"
+        ],
+        "display_metrics": [
+            {
+                "label": "活动",
+                "value": "返佣最高20%",
+                "cls": "green"
+            },
+            {
+                "label": "商机",
+                "value": "返188京东卡",
+                "cls": "accent"
+            },
+            {
+                "label": "保障",
+                "value": "企业级SLA",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://api.fenno.ai/s/ICUO",
+        "domain": "fenno.ai",
+        "name": "fenno",
+        "description": "AI API中转平台，支持Claude/GPT/Gemini等多种主流模型调用，接口稳定响应快速，适合开发者和团队高频使用。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "multi"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.66,
+        "response_time": 0.5,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "多模型",
+            "稳定响应",
+            "高频适用"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "多模型支持",
+                "cls": "green"
+            },
+            {
+                "label": "响应",
+                "value": "0.50s",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "稳定可靠",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://free.supxh.xin/register?code=XVGW49",
+        "domain": "supxh.xin",
+        "name": "肖恩AI (SeanAI)",
+        "description": "免费 API 公益站，注册即送 5000 额度。支持 Claude/GPT/Gemini 等主流模型调用，主打公益免费路线，无套路无隐藏消费。适合学生党、个人开发者及 AI 爱好者体验测试，社区活跃持续更新模型列表，新手友好文档完善。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "cheap",
+            "stable"
+        ],
+        "price": "free",
+        "free_amount": "注册送5000额度",
+        "score": 9.65,
+        "response_time": 0.75,
+        "alive": true,
+        "last_check": "2026-08-10",
+        "check_count": 1,
+        "display_tags": [
+            "公益站",
+            "注册送5000",
+            "免费体验"
+        ],
+        "display_metrics": [
+            {
+                "label": "福利",
+                "value": "注册送5000额度",
+                "cls": "green"
+            },
+            {
+                "label": "定位",
+                "value": "公益免费站",
+                "cls": "accent"
+            },
+            {
+                "label": "适合",
+                "value": "学生/个人",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://beeaicloud.com/a-register?aff=sjJjkYOMW7uh&lang=zh-CN",
+        "domain": "beeaicloud.com",
+        "name": "蜂桥AI (BeeBridge)",
+        "description": "蜂桥 AI（BeeBridge）是面向开发者与企业的 AI 模型 API 中转与推理算力平台，一个账户统一接入多家模型系列，兼容 OpenAI API 格式，并支持 Gemini 原生格式中转。能力覆盖对话补全、文本嵌入、重排序、语音识别/合成、实时语音、图像生成与视频生成（Sora 接口），无需自建模型服务。控制台可在线查看模型广场与分组价格、创建 API Key，并通过调用日志清晰追踪每一次 Token 用量与费用，接入代码助手、智能体与 AI 应用更省心。",
+        "models": [
+            "gpt",
+            "gemini",
+            "image"
+        ],
+        "features": [
+            "multi",
+            "docs",
+            "enterprise"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.65,
+        "response_time": 0.8,
+        "alive": true,
+        "last_check": "2026-10-24",
+        "check_count": 1,
+        "display_tags": [
+            "统一接入",
+            "全能力覆盖",
+            "用量透明"
+        ],
+        "display_metrics": [
+            {
+                "label": "接入",
+                "value": "OpenAI兼容",
+                "cls": "green"
+            },
+            {
+                "label": "能力",
+                "value": "文/图/音/视频",
+                "cls": "accent"
+            },
+            {
+                "label": "管理",
+                "value": "日志看用量",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-24"
+    },
+    {
+        "url": "https://api2d.com/r/241389",
+        "domain": "api2d.com",
+        "name": "API2D",
+        "description": "国内老牌API中转服务，支持Claude/GPT/Gemini及国产模型，支付宝充值，运营时间长口碑稳定。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "domestic"
+        ],
+        "features": [
+            "stable",
+            "multi"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.64,
+        "response_time": 0.95,
+        "alive": true,
+        "last_check": "2026-07-06",
+        "check_count": 4,
+        "display_tags": [
+            "老牌中转",
+            "国内直连",
+            "支付宝充值"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "老牌中转",
+                "cls": "green"
+            },
+            {
+                "label": "响应",
+                "value": "0.83s",
+                "cls": "accent"
+            },
+            {
+                "label": "优惠",
+                "value": "支付宝充值",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://www.aiwts.com/sign-up?aff=SDHV",
+        "domain": "aiwts.com",
+        "name": "维塔斯AI",
+        "description": "维塔斯 AI（Vitas API）主打企业级稳定：官方 Key 独立池直连，多通道容灾 + 智能负载均衡，通道异常秒级自动切换，承诺 SLA 99.99% 并写入正式合同，符合条件按约赔付。平台公布并发峰值 2.0M、调用延迟低至 20ms（CN2 GIA 专线），全链路 AES-256 加密、通过 ISO27001 认证、审计级日志可溯源。一个 Key 调用 200+ 主流模型（GPT-6 Sol/Astra/Luna、Claude Opus 5.5、Gemini 3.x、DeepSeek V4 Pro、GLM-5.3、Kimi K3、Qwen3.8、Grok 4.7），OpenAI 兼容、三步接入最快 2 分钟；支持子账号与 IP 白名单、对公转账与增值税专票、未消耗余额无理由退款，7×24 小时值守群随时响应。",
+        "models": [
+            "gpt",
+            "claude",
+            "gemini",
+            "deepseek",
+            "glm",
+            "kimi",
+            "qwen",
+            "grok"
+        ],
+        "features": [
+            "enterprise",
+            "stable",
+            "multi",
+            "docs"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.64,
+        "response_time": 0.45,
+        "alive": true,
+        "last_check": "2026-11-06",
+        "check_count": 1,
+        "display_tags": [
+            "SLA99.99%",
+            "7×24值守",
+            "专票·可退款"
+        ],
+        "display_metrics": [
+            {
+                "label": "SLA",
+                "value": "99.99%",
+                "cls": "green"
+            },
+            {
+                "label": "模型",
+                "value": "200+",
+                "cls": "accent"
+            },
+            {
+                "label": "性能",
+                "value": "20ms·2.0M并发",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-06"
+    },
+    {
+        "url": "https://hardysapi.com/register?aff=2HLG7KF995SP",
+        "domain": "hardysapi.com",
+        "name": "HardysAPI",
+        "description": "HardysAPI 是面向国内开发者的统一 AI API 网关，100+ 模型、19 条线路逐条公开倍率：GPT 低至 0.08x、DeepSeek 全系专线 0.15x、Claude Kiro 渠道 0.18x、Claude 订阅渠道 0.4x，OpenAI 官方直连 4x，实付 = 厂商刊例价 × 线路倍率，生图按张计价。站内按 1 元 = 1 美元额度记账，没有汇率损耗，最低充值 10 元，支持支付宝、微信、USDT 与 PayNow，余额永久有效。国内直连免 VPN，兼容 OpenAI Chat Completions/Responses、Anthropic Messages 与 Gemini 原生协议，Claude Code、Cursor、Cline、Continue、Dify 只需替换 base_url 与 key，5 分钟完成迁移；多账号池配合故障自动切换，粘性会话优先、并发溢出自动分流，控制台按模型、按天逐笔可查。官方声明仅做协议中转，对话内容不在服务器持久化，只保留 7 天排错日志且不用于训练。新用户注册送 $0.1 体验额度，邀请好友每笔充值返 6%（活动截至 2027-01-31）。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "grok",
+            "deepseek",
+            "glm",
+            "kimi",
+            "qwen",
+            "minimax",
+            "image"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "stable",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "注册送 $0.1",
+        "score": 9.64,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-11-19",
+        "check_count": 0,
+        "display_tags": [
+            "19条线路",
+            "1元=1美元",
+            "余额永久有效"
+        ],
+        "display_metrics": [
+            {
+                "label": "线路",
+                "value": "0.08x起",
+                "cls": "green"
+            },
+            {
+                "label": "模型",
+                "value": "100+",
+                "cls": "accent"
+            },
+            {
+                "label": "支付",
+                "value": "支付宝·微信·USDT",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-19"
+    },
+    {
+        "url": "https://martllm.com/?ref=zdxsqxi",
+        "domain": "martllm.com",
+        "name": "MartLLM",
+        "description": "MartLLM 是美国特拉华州公司 MartLLM, Inc. 运营的模型交易市场型 API 网关：同一模型由 13 家以上供应商竞价，自动选择当前可用且最便宜的一档，请求本身不加收平台费（银行卡充值另收 5.5% + $0.5）。兼容 OpenAI / Anthropic 协议，Claude Code、Codex 均有官方接入文档；除 GPT、Claude、Gemini、DeepSeek、Qwen、Kimi、GLM 等对话模型外，还提供图片、视频、音乐、语音模型并支持 MCP（https://api.martllm.com/mcp）。每个模型页展示实时价格与官方价对比，可设置 max_cost 让超预算请求直接拒绝，失败请求不计费。预付费 $5 起充、无订阅、美元计价，余额不过期。",
+        "models": [
+            "gpt",
+            "claude",
+            "gemini",
+            "deepseek",
+            "qwen",
+            "kimi",
+            "glm",
+            "image",
+            "video"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "stable",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "无赠额，$5起充",
+        "score": 9.64,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-07",
+        "check_count": 0,
+        "display_tags": [
+            "市场竞价",
+            "失败不计费",
+            "$5起充"
+        ],
+        "display_metrics": [
+            {
+                "label": "供给",
+                "value": "13+家竞价",
+                "cls": "green"
+            },
+            {
+                "label": "协议",
+                "value": "OpenAI+Anthropic",
+                "cls": "accent"
+            },
+            {
+                "label": "计费",
+                "value": "按实际成本",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-07"
+    },
+    {
+        "url": "https://np.token6688.com/signup?ref=K73BVWS45FQ77ZQ2",
+        "domain": "np.token6688.com",
+        "name": "优创OPC-AI",
+        "description": "优创OPC-AI 是「AI 内容生产 + 统一 API 网关」一体的在线制作平台：一个账户即可进入可视化 AI 工作台、无限画布、模型市场与主流大模型 API，无需在多个站点之间来回切换。主打爆款 AI 漫剧与短剧生产，从故事创意、分镜剧本、角色设定到连续镜头可一次走完，也能生成 AI 真人爽剧与带货视频；出图侧提供九图批量特价与电商图特价，商品主图、详情图、口播素材可直接在工作台产出。API 侧为按量计费、价格透明可查，适合把生成能力接进自有系统或批量跑图跑视频；平台另有免费提示词课程与付费实战训练营，配社群答疑，新手也能从会用工具走到独立交付完整项目。",
+        "models": [
+            "image",
+            "gpt",
+            "claude",
+            "gemini",
+            "domestic"
+        ],
+        "features": [
+            "multi",
+            "fast",
+            "docs"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.63,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-11-26",
+        "check_count": 0,
+        "display_tags": [
+            "AI漫剧",
+            "九图特价",
+            "电商特价"
+        ],
+        "display_metrics": [
+            {
+                "label": "场景",
+                "value": "漫剧·短剧",
+                "cls": "green"
+            },
+            {
+                "label": "出图",
+                "value": "九图特价",
+                "cls": "accent"
+            },
+            {
+                "label": "电商",
+                "value": "电商特价",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-26"
+    },
+    {
+        "url": "https://aimover.cc/register?aff=4MBD6JFQHZCT",
+        "domain": "aimover.cc",
+        "name": "AI Mover",
+        "description": "AI Mover 以「守护隐私，官方保真」为定位：一个 API 入口统一连接 OpenAI、Claude、xAI Grok 与 Google Gemini，支持 Codex 满血 Pro、Vertex 官逆等多种计费分组，OpenAI 兼容接口调用，全程 HTTPS 加密、密钥独立可控、对话不留存、调用明细可查。控制台展示季度接口可用率 99.9%，适合对数据隐私有明确要求的团队与个人。",
+        "models": [
+            "gpt",
+            "claude",
+            "gemini",
+            "grok"
+        ],
+        "features": [
+            "multi",
+            "stable",
+            "enterprise"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.62,
+        "response_time": 0.75,
+        "alive": true,
+        "last_check": "2026-10-24",
+        "check_count": 1,
+        "display_tags": [
+            "隐私优先",
+            "99.9%可用率",
+            "多计费分组"
+        ],
+        "display_metrics": [
+            {
+                "label": "可用率",
+                "value": "99.9%/季度",
+                "cls": "green"
+            },
+            {
+                "label": "分组",
+                "value": "Codex满血Pro等",
+                "cls": "accent"
+            },
+            {
+                "label": "隐私",
+                "value": "对话不留存",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-26"
+    },
+    {
+        "url": "https://synterolink.com/register?aff=SMKPQR5Y57Q3",
+        "domain": "synterolink.com",
+        "name": "synterolink",
+        "description": "SynteroLink 是面向全球的 AI API 网关：一个 API Key、一个标准端点即可调用 OpenAI、Anthropic、Google、xAI 等已接入的模型服务，按用量统一结算与管控。站点公开实时模型目录（当前 29 个模型、3 家供应商，含 Claude Fable 5、Opus 4.x/5、Sonnet 5、GPT-5.6 Sol/Terra、GPT-6 Astra、GLM-5.3 等），支持多供应商智能路由、密钥隔离、额度控制与用量追踪；采用 OpenAI 兼容的 /v1/responses 接口，查 Key 用量、设配额、管权限都在同一控制台完成，接入成本低。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "grok",
+            "glm",
+            "multi"
+        ],
+        "features": [
+            "multi",
+            "stable",
+            "docs",
+            "smart-route"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.62,
+        "response_time": 0.6,
+        "alive": true,
+        "last_check": "2026-11-06",
+        "check_count": 1,
+        "display_tags": [
+            "统一端点",
+            "29模型·3供应商",
+            "用量追踪"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "29+",
+                "cls": "green"
+            },
+            {
+                "label": "协议",
+                "value": "OpenAI兼容",
+                "cls": "accent"
+            },
+            {
+                "label": "管控",
+                "value": "智能路由·密钥隔离",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-06"
     },
     {
         "url": "https://cloud.siliconflow.cn/i/E5yUpjCP",
@@ -280,49 +1064,828 @@
         "likes": 0
     },
     {
-        "url": "https://hongmacc.com/?ref=HONGMACC-3BC31A16",
-        "domain": "hongmacc.com",
-        "name": "红麦API (hongmacc)",
-        "description": "企业级API网关，20+全球节点部署，延迟<50ms。支持Claude Code、Codex CLI等编程工具接入，高并发稳定，适合团队和企业使用。",
+        "url": "https://big-model.smart-agi.com/register?aff=HC3EJHHKKCMG",
+        "domain": "big-model.smart-agi.com",
+        "name": "Twinkle Model",
+        "description": "Twinkle Model 是面向开发者与团队的 AI API 网关平台：一个 Key 统一接入 Claude、GPT、Gemini 等多家模型服务，支持统一端点调用、自动智能路由与上游账号故障时的无缝容灾切换，按 Token 用量计费并提供透明的团队用量看板。适合不想管理多份订阅、希望以单一入口承接多模型能力的个人开发者与中小团队。",
         "models": [
             "claude",
             "gpt",
             "gemini"
         ],
         "features": [
-            "enterprise",
-            "code",
-            "stable"
+            "multi",
+            "stable",
+            "docs"
         ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.62,
+        "response_time": 0.9,
+        "alive": true,
+        "last_check": "2026-10-24",
+        "check_count": 1,
         "display_tags": [
-            "企业网关",
-            "20+节点",
-            "<50ms延迟"
+            "统一Key",
+            "智能路由",
+            "自动容灾"
         ],
         "display_metrics": [
             {
-                "label": "性能",
-                "value": "<50ms延迟",
-                "cls": "accent"
-            },
-            {
-                "label": "节点",
-                "value": "20+全球",
+                "label": "协议",
+                "value": "OpenAI兼容",
                 "cls": "green"
             },
             {
-                "label": "场景",
-                "value": "Claude Code",
+                "label": "路由",
+                "value": "自动容灾",
+                "cls": "accent"
+            },
+            {
+                "label": "计费",
+                "value": "按量+限额",
                 "cls": ""
             }
         ],
-        "score": 9.22,
+        "likes": 0,
+        "added": "2026-10-26"
+    },
+    {
+        "url": "https://cdn.sta1n.cn/sign-up?aff=qaLL",
+        "domain": "cdn.sta1n.cn",
+        "name": "STA1N API",
+        "description": "为你的应用连接大模型。选择模型、获取密钥，三步开始第一次调用。提供免费可用模型，支持OpenAI兼容接口，社区活跃。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "cheap",
+            "stable"
+        ],
+        "price": "low",
+        "free_amount": "免费模型可用",
+        "score": 9.61,
+        "response_time": 1,
+        "alive": true,
+        "last_check": "2026-10-14",
+        "check_count": 1,
+        "display_tags": [
+            "免费模型",
+            "三步接入",
+            "社区活跃"
+        ],
+        "display_metrics": [
+            {
+                "label": "免费",
+                "value": "有免费模型",
+                "cls": "accent"
+            },
+            {
+                "label": "接入",
+                "value": "三步上手",
+                "cls": "green"
+            },
+            {
+                "label": "特色",
+                "value": "社区活跃",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-14"
+    },
+    {
+        "url": "https://api.foo/sign-up?aff=GG7D",
+        "domain": "api.foo",
+        "name": "api.foo",
+        "description": "api.foo 是统一 API 网关，一个 Key 直连 100+ 顶尖模型——GPT-6.1 Sol/Terra/Astra、Claude Opus 5.5 / Sonnet / Haiku / Fable 5.1、Gemini 4 Argon、Grok 4.7、DeepSeek V4 Pro、Kimi K3、GLM 5.3、MiniMax M3 全系列覆盖。SLA 99%，自动负载均衡 + 上游故障秒级容灾切换，平均示例延迟 142ms；官方满血不稀释、不降智，原生支持 Prompt Caching 进一步降本，多协议同时支持 OpenAI 兼容端点、Anthropic 与 Gemini 原生格式。接入文档齐全，Cherry Studio、CC Switch、Claude Code、Codex 均可一键配置。定价人民币直接充、¥1 = ¥1，最低仅 ¥5 就能起充零压力；新用户通过邀请链接注册后首充多送 5%，无月费、余额永不过期，适合个人开发者和中小团队小额试水或长期稳定调用。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "grok",
+            "deepseek",
+            "glm",
+            "kimi",
+            "minimax"
+        ],
+        "features": [
+            "multi",
+            "stable",
+            "cheap",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 9.6,
+        "response_time": 0.7,
+        "alive": true,
+        "last_check": "2026-11-03",
+        "check_count": 1,
+        "display_tags": [
+            "99%SLA",
+            "首充+5%",
+            "不降智"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "100+",
+                "cls": "green"
+            },
+            {
+                "label": "SLA",
+                "value": "99%",
+                "cls": "accent"
+            },
+            {
+                "label": "计费",
+                "value": "¥1=¥1·无月费",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-03"
+    },
+    {
+        "url": "https://mirgo.top/sign-up?aff=RJVT",
+        "domain": "mirgo.top",
+        "name": "米尔戈 Mirgo",
+        "description": "米尔戈 Mirgo 是以「星系」视觉打造的模型 API 网关，主张把复杂留在身后：独立密钥、多协议接入、调用日志与用量账单全部可追溯，一个标准端点即可调用已上架模型。官方公开与主流竞品的价格对比——国产模型全面更低（DeepSeek 系便宜 50%+、GLM 系约 30%、Kimi 约 8%），Claude 走 Kiro 正价号池（不降智、0 注入），该分组近期整体再降 27%。站点提供模型广场、快速接入指南、计费说明与接口文档，OpenAI 兼容 cURL 示例开箱即用，适合在意成本与模型保真的开发者。",
+        "models": [
+            "claude",
+            "deepseek",
+            "glm",
+            "kimi",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "docs",
+            "stable"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 9.6,
+        "response_time": 0.72,
+        "alive": true,
+        "last_check": "2026-11-06",
+        "check_count": 1,
+        "display_tags": [
+            "国产低至5折",
+            "Claude不降智",
+            "多协议接入"
+        ],
+        "display_metrics": [
+            {
+                "label": "价格",
+                "value": "国产低至5折",
+                "cls": "green"
+            },
+            {
+                "label": "Claude",
+                "value": "Kiro正价号池",
+                "cls": "accent"
+            },
+            {
+                "label": "计费",
+                "value": "按量·账单可查",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-06"
+    },
+    {
+        "url": "https://api2.laozhang.ai/register/?aff_code=NkYN",
+        "domain": "api2.laozhang.ai",
+        "name": "老张API (LaoZhang API)",
+        "description": "老牌API中转站，提供GPT-5、Claude、Gemini、Grok等全模型接口分发服务。接入简单，消费透明，官方渠道API资源，加密传输，专业运营团队保障服务稳定性和可用性。支持请求日志、按量付费，适合生产团队接入。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "grok"
+        ],
+        "features": [
+            "multi",
+            "stable"
+        ],
         "price": "medium",
-        "response_time": 0.98,
+        "free_amount": "$0.5体验券",
+        "score": 9.59,
+        "response_time": 0.55,
+        "alive": true,
+        "last_check": "2026-09-01",
+        "check_count": 1,
+        "display_tags": [
+            "老牌运营",
+            "全模型覆盖",
+            "生产级稳定"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "全模型覆盖",
+                "cls": "green"
+            },
+            {
+                "label": "福利",
+                "value": "$0.5体验券",
+                "cls": "accent"
+            },
+            {
+                "label": "运营",
+                "value": "老牌可靠",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://gptzzz.ai/register?aff=CF5WGX2MULRK",
+        "domain": "gptzzz.ai",
+        "name": "gptzzz.ai",
+        "description": "gptzzz.ai 是个人运营的第三方 API 中转站，一个账号、一份余额接入 GPT/Codex、Claude、Grok、DeepSeek、GLM 共 5 个模型系列 27 个模型，OpenAI 兼容客户端只需把 Base URL 换成 https://gptzzz.ai/v1，Claude 分组使用 Messages 接口 /v1/messages，OpenAI 分组已实测 /v1/models、/v1/chat/completions（流式、工具调用、JSON 模式）与 /v1/responses。分组倍率全部公开：混合号池pro兜底 0.1x、grok heavy 0.25x、不降智分组 0.25x、claude_kiro 0.4x、国模 0.7x，每个模型的本站价与基准比都在模型广场可查；一个 Key 只属于一个分组，同组切换模型只改 model 参数，余额共用统一结算。充值 ¥1 = $1、支付宝单笔 ¥10–2000 无手续费，未用完余额可随时申请退款，适合先小额试用的开发者。",
+        "models": [
+            "claude",
+            "gpt",
+            "grok",
+            "deepseek",
+            "glm",
+            "codex"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 9.59,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-11-26",
+        "check_count": 0,
+        "display_tags": [
+            "分组低至0.1x",
+            "1元=1美元",
+            "余额可退"
+        ],
+        "display_metrics": [
+            {
+                "label": "倍率",
+                "value": "0.1x起",
+                "cls": "green"
+            },
+            {
+                "label": "模型",
+                "value": "27个/5系列",
+                "cls": "accent"
+            },
+            {
+                "label": "充值",
+                "value": "¥10起·可退",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-26"
+    },
+    {
+        "url": "https://nanke.pro/sign-up?aff=rUKT",
+        "domain": "nanke.pro",
+        "name": "楠科南科API",
+        "description": "楠科（Nanke API）主打「稳定直连、实时在线」：一个 OpenAI 兼容接口 https://nanke.pro/v1 即可接入 Claude、GPT、Gemini、DeepSeek、Qwen、GLM、Kimi、豆包、MiniMax、Grok 以及 Llama、Mistral、混元、文心等 204 个在架模型，换模型只需改一个参数。注册即可调用 12 个 :free 免费模型，无需绑定银行卡就能先跑通完整调用链，是上手门槛最低的一档试用方式；充值后个人也能享受平台规模采购带来的企业价，按量透明计费、余额不过期，用量与请求日志可查，平均响应低于 200ms。既适合酒馆/角色扮演（SillyTavern 选 OpenAI 兼容、长上下文优先），也适合开发者与团队（OpenAI SDK、LangChain、各类 Agent 框架开箱兼容，迁移通常只改 base_url 与 api_key），并支持多令牌、配额与请求日志管理。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "deepseek",
+            "glm",
+            "kimi",
+            "qwen",
+            "minimax",
+            "grok",
+            "image"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "fast",
+            "docs",
+            "free"
+        ],
+        "price": "low",
+        "free_amount": "12 个免费模型（:free，注册即用）+ 注册赠额",
+        "score": 9.59,
+        "response_time": 0.2,
+        "alive": true,
+        "last_check": "2026-11-28",
+        "check_count": 0,
+        "display_tags": [
+            "204个在架",
+            "12个免费模型",
+            "余额不过期"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "204",
+                "cls": "green"
+            },
+            {
+                "label": "免费档",
+                "value": "12个",
+                "cls": "accent"
+            },
+            {
+                "label": "计费",
+                "value": "按量·余额不过期",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-28"
+    },
+    {
+        "url": "https://shop.xuedingtoken.com/?invite=2DPLSD7Z",
+        "domain": "shop.xuedingtoken.com",
+        "name": "XueDingToken (雪顶Token)",
+        "description": "卖Token+可赚钱伙伴模式，新人$5体验券，支持余额模式和兑换码模式，支持GPT/Claude/Gemini。",
+        "models": [
+            "gpt",
+            "claude",
+            "gemini"
+        ],
+        "features": [
+            "multi",
+            "cheap"
+        ],
+        "display_tags": [
+            "卖Token",
+            "赚钱伙伴",
+            "$5体验券"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "Token销售",
+                "cls": "green"
+            },
+            {
+                "label": "优惠",
+                "value": "新人$5体验",
+                "cls": "accent"
+            },
+            {
+                "label": "应用",
+                "value": "可赚钱伙伴",
+                "cls": ""
+            }
+        ],
+        "score": 9.58,
+        "price": "low",
+        "response_time": 0.86,
         "alive": true,
         "last_check": "2026-07-06",
         "check_count": 3,
         "likes": 0
+    },
+    {
+        "url": "https://openqi.sbs/register?aff=ENKWT9RMZV97",
+        "domain": "openqi.sbs",
+        "name": "清沐API",
+        "description": "智能调度多上游账号，自动切换和负载均衡，保障高可用性。支持团队用量管理、配额设置和费用分摊，响应仅 0.48s 极速。适合团队协作和企业级 API 管理，OpenAI 兼容接口开箱即用。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "domestic",
+            "cheap"
+        ],
+        "features": [
+            "multi",
+            "smart-route"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.58,
+        "response_time": 0.48,
+        "alive": true,
+        "last_check": "2026-07-06",
+        "check_count": 3,
+        "display_tags": [
+            "智能调度",
+            "团队配额",
+            "质量优选"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "智能调度",
+                "cls": "green"
+            },
+            {
+                "label": "优惠",
+                "value": "按量计费",
+                "cls": "accent"
+            },
+            {
+                "label": "应用",
+                "value": "团队管理",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://kuafushe.cc/register?aff=PJ5JGLLZGCVQ",
+        "domain": "kuafushe.cc",
+        "name": "夸父社API",
+        "description": "夸父社API 是一款高性价比的多模型 AI API 网关，采用统一接口兼容 OpenAI 协议，一个 Key 即可调用 Claude、GPT、Gemini 及 DeepSeek 等国产大模型。主打国产模型超低价：DeepSeek V4 Flash 等报价低至官方约 0.03 倍，充值比例 1 元 = $1，无月费按量计费；第三方真实请求实测接口运行正常、可用性稳定，适合日常对话、批量生成等成本敏感场景。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "domestic"
+        ],
+        "features": [
+            "multi",
+            "cheap"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 9.58,
+        "response_time": 1.2,
+        "alive": true,
+        "last_check": "2026-10-31",
+        "check_count": 1,
+        "display_tags": [
+            "国模超低价",
+            "1元=$1",
+            "高性价比"
+        ],
+        "display_metrics": [
+            {
+                "label": "价格",
+                "value": "国模低至×0.03",
+                "cls": "accent"
+            },
+            {
+                "label": "充值",
+                "value": "1元=$1",
+                "cls": "green"
+            },
+            {
+                "label": "协议",
+                "value": "OpenAI兼容",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-31"
+    },
+    {
+        "url": "https://api.98742xx.online/register?aff=R7QHVD7RJMB9",
+        "domain": "api.98742xx.online",
+        "name": "传奇AI工厂",
+        "description": "传奇AI工厂是一个统一密钥的 LLM 网关，一个 API Key 即可调用 DeepSeek、GPT、Claude 等主流模型：OpenAI 兼容地址为 https://api.98742xx.online/v1，Anthropic 兼容直接使用根地址，Codex CLI、Codex 桌面版、Claude Code、Cursor、Hermes 等客户端都能按官方教程直接接入。站点以分组管理密钥，不同分组对应不同的模型范围、额度与计费规则；控制台可为每个 Key 单独设置名称、分组与限制，模型广场展示当前可用模型，使用记录按模型、令牌、用量与费用逐笔核对，另有服务状态页与「无限画布」等辅助入口。接入指南覆盖从创建密钥、配置工具到发送首条请求验证的完整流程，适合需要多模型切换但不想维护多套密钥的开发者。",
+        "models": [
+            "claude",
+            "gpt",
+            "deepseek",
+            "domestic"
+        ],
+        "features": [
+            "multi",
+            "docs"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.58,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-11-21",
+        "check_count": 0,
+        "display_tags": [
+            "统一网关",
+            "双协议兼容",
+            "分组计费"
+        ],
+        "display_metrics": [
+            {
+                "label": "协议",
+                "value": "OpenAI+Anthropic",
+                "cls": "green"
+            },
+            {
+                "label": "密钥",
+                "value": "分组管理",
+                "cls": "accent"
+            },
+            {
+                "label": "记录",
+                "value": "逐笔可查",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-21"
+    },
+    {
+        "url": "https://www.cscxigua.com/?invite=FRD07354CC8761CED9#register",
+        "domain": "cscxigua.com",
+        "name": "水果 API",
+        "description": "水果 API 是面向个人与团队的多模型中转站，一个密钥接入 Claude、GPT、Gemini、DeepSeek 等主流模型，OpenAI 兼容地址为 https://api.cscxigua.com/v1，站内提供 Claude Code、Cursor 等工具接入教程。注册送 ¥1 体验额度，DeepSeek 超省版可免费使用；按量付费，模型价格按每百万 token 公开对比；邀请好友充值可获 5% 返利，退款按原比例扣回。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "deepseek"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "注册送¥1",
+        "score": 9.58,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-14",
+        "check_count": 0,
+        "display_tags": [
+            "注册送¥1",
+            "邀请返5%",
+            "免费DeepSeek"
+        ],
+        "display_metrics": [
+            {
+                "label": "福利",
+                "value": "送¥1",
+                "cls": "green"
+            },
+            {
+                "label": "返利",
+                "value": "5%",
+                "cls": "accent"
+            },
+            {
+                "label": "接入",
+                "value": "Claude Code",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-14"
+    },
+    {
+        "url": "https://coderplan.ai/register?aff=9liD",
+        "domain": "coderplan.ai",
+        "name": "CoderPlan",
+        "description": "包月级价格按量付费的AI编程API中转站，支持Claude Code/Cursor/Codex CLI/Gemini CLI等工具。高缓存命中率节省成本，每次调用可查看模型、tokens和费用明细。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "cheap",
+            "multi",
+            "stable"
+        ],
+        "display_tags": [
+            "按量付费",
+            "缓存优化",
+            "编程专精"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "编程工具",
+                "cls": "green"
+            },
+            {
+                "label": "优惠",
+                "value": "0.7折起",
+                "cls": "accent"
+            },
+            {
+                "label": "应用",
+                "value": "Claude Code",
+                "cls": ""
+            }
+        ],
+        "score": 9.57,
+        "price": "low",
+        "response_time": 0.46,
+        "alive": true,
+        "last_check": "2026-07-06",
+        "check_count": 3,
+        "likes": 0
+    },
+    {
+        "url": "https://aigs.cc/zh/register?invite=ARTCQD3F",
+        "domain": "aigs.cc",
+        "name": "小红马AIGS",
+        "description": "AIGS.CC 自称「你的 AI 燃料站」，把 AI 编程代理与模型 API 收进同一个工作空间。AIGS Agent 提供桌面端与终端两种形态：读取本地项目上下文、直接编辑代码、运行工具并检查结果，改动先审阅再落地；Model API 则按实际 Token 用量计费，控制台统一管理密钥、余额、单价、报表与账号信息。平台另有在线/桌面业务软件与定制集成服务，覆盖从写代码到跑业务的完整链路。注册后可免费下载安装器，按量付费、用多少算多少，适合想把 AI 真正接进日常工作流的开发者与团队。",
+        "models": [
+            "multi",
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "multi",
+            "docs",
+            "code",
+            "enterprise"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.57,
+        "response_time": 0.85,
+        "alive": true,
+        "last_check": "2026-11-06",
+        "check_count": 1,
+        "display_tags": [
+            "AI编程Agent",
+            "按量计费",
+            "统一控制台"
+        ],
+        "display_metrics": [
+            {
+                "label": "形态",
+                "value": "桌面+终端",
+                "cls": "green"
+            },
+            {
+                "label": "能力",
+                "value": "Agent+API",
+                "cls": "accent"
+            },
+            {
+                "label": "计费",
+                "value": "按量·报表可查",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-06"
+    },
+    {
+        "url": "https://fishxcode.com/register?aff=0tRv",
+        "domain": "fishxcode.com",
+        "name": "鱼代码 (FishXCode)",
+        "description": "统一AI API网关，官方账号池直连不降智。企业级稳定，平均首Token 2秒内。支持Claude/GPT/Gemini/Grok，智能路由调度，Token级透明计费。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "grok"
+        ],
+        "features": [
+            "stable",
+            "fast"
+        ],
+        "display_tags": [
+            "官方直连",
+            "不降智",
+            "企业稳定"
+        ],
+        "display_metrics": [
+            {
+                "label": "首Token",
+                "value": "2秒内",
+                "cls": "green"
+            },
+            {
+                "label": "特色",
+                "value": "官方账号池",
+                "cls": "accent"
+            },
+            {
+                "label": "计费",
+                "value": "透明",
+                "cls": ""
+            }
+        ],
+        "score": 9.56,
+        "price": "medium",
+        "response_time": 1.11,
+        "alive": true,
+        "last_check": "2026-07-06",
+        "check_count": 1,
+        "likes": 0,
+        "dead_reason": "仅显示部署时间信息，无实际服务"
+    },
+    {
+        "url": "https://agentgate.cc/sign-up?aff=NePR",
+        "domain": "agentgate.cc",
+        "name": "AgentGate",
+        "description": "AgentGate 主打「一个 API Key 接全球模型」的轻量原生网关：OpenAI Chat/Responses（/v1）、Anthropic Messages（/v1/messages）、Gemini 原生（/v1beta）三种协议共用一个域名与密钥，原生工具调用与推理字段完整保留，不需要本地转换代理，Cursor、Claude Code、Google GenAI SDK 可直接接入。当前公开 28 个模型，覆盖 GPT-5.6 与 GPT-6.x 全系、Gemini 3.8 Flash 与 Gemini 4 Argon/Carbon/Hydrogen、DeepSeek V4 Pro 与 V4.1 Flash、GLM 5.3、Kimi K3.1 Pro、MiniMax M3.1 Flash、混元 HY4、小米 MiMo V2.6 Pro，另有 gpt-image 2.x 生图系列。1 元 = 1 美元额度，分组倍率公开透明（OpenAI 低至 0.05x/0.07x、Gemini 0.07x、国产模型 0.14x，并预置 Claude 0.14x 分组）。注册直接送 $1，拉新邀请双方各得 $1；支持 GitHub OAuth 与邮箱验证，控制台可给每个 Key 设置额度、限定可用模型与有效期，逐笔查看 token、缓存命中、首字延迟与费用，并实时同步 OpenAI 与 Claude 官方状态页。",
+        "models": [
+            "gpt",
+            "gemini",
+            "claude",
+            "deepseek",
+            "glm",
+            "kimi",
+            "minimax",
+            "image"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "docs",
+            "smart-route"
+        ],
+        "price": "low",
+        "free_amount": "注册送 $1",
+        "score": 9.56,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-11-19",
+        "check_count": 0,
+        "display_tags": [
+            "1元=1刀",
+            "注册送$1",
+            "三协议原生"
+        ],
+        "display_metrics": [
+            {
+                "label": "协议",
+                "value": "3种原生",
+                "cls": "green"
+            },
+            {
+                "label": "模型",
+                "value": "28个",
+                "cls": "accent"
+            },
+            {
+                "label": "倍率",
+                "value": "低至0.05x",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-19"
+    },
+    {
+        "url": "https://beiluoxi.xyz/register?aff=ULQ58Q59NE38",
+        "domain": "beiluoxi.xyz",
+        "name": "北洛API",
+        "description": "北洛API 是多模型 API 中转站，一个密钥接入 Claude、GPT、Gemini 与 Antigravity 等模型，主打稳定、低价、即开即用，起充门槛低至 1 元，量大可接下游。支持订阅转 API 与会话保持，按实际用量计费，可为每个 Key 设置配额上限，团队用量一目了然；线路按分组配置调度，出现异常可在控制台查看逐条请求记录。协议侧同时提供 OpenAI 兼容、Anthropic（Claude Code）与 Gemini 原生（含 Antigravity）入口，国产工具可统一填写地址、海外工具按 OpenAI 兼容配置，文档给出 Continue、OpenCode、CC Switch 等工具的完整示例，另有无限制画布与视频生成等高级接口。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "domestic",
+            "image"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 9.56,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-11-28",
+        "check_count": 0,
+        "display_tags": [
+            "1元起充",
+            "三协议接入",
+            "会话保持"
+        ],
+        "display_metrics": [
+            {
+                "label": "协议",
+                "value": "OpenAI/Claude/Gemini",
+                "cls": "green"
+            },
+            {
+                "label": "计费",
+                "value": "按量·配额上限",
+                "cls": "accent"
+            },
+            {
+                "label": "门槛",
+                "value": "1元起充",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-28"
     },
     {
         "url": "https://rkapi.com/register?aff=zCFG",
@@ -371,51 +1934,155 @@
         "likes": 0
     },
     {
-        "url": "https://infistar.ai/register?aff=E5A9B3X8&ref_source=link",
-        "domain": "infistar.ai",
-        "name": "无限星河AI",
-        "description": "覆盖92个主流模型，提供模型验真检测，透明计费，自建号池多线路冗余，官方5折优惠。",
+        "url": "https://teapotrouter.com/zh/register?aff=PktH&utm_source=invite",
+        "domain": "teapotrouter.com",
+        "name": "茶壶 TeapotRouter",
+        "description": "茶壶 TeapotRouter 自称「企业级 AI 网关」，不做大而全的模型超市，只保留两条最常用的通道：Claude Code 通道（Sonnet / Opus / Haiku，支持缓存与工具调用）与 GPT 通道（Responses、Chat Completions、Codex 工作流），一个余额同时覆盖两家。双协议设计——Claude Code 只需设置 ANTHROPIC_BASE_URL 与 Token 两个环境变量，OpenAI SDK 改一个 base_url 即可接入，Cursor、OpenCode 等兼容客户端零改代码。预付费按量计费，最低 1 美元起充，余额永不过期、闲置月份不花钱；每笔请求的模型、Token、费用与耗时都有明细可对账，价格表公开到每个模型的输入/输出单价（约为官方标价 35%）。多条上游通道可配置优先级与权重，故障时自动重试可用路由；官方正品模型，低价来自通道与缓存效率而非降智，注册即送体验额度，还可在无需账号的模型实验室里先跑真实请求再决定充值。名字取自 RFC 2324 的 418「我是一个茶壶」梗——茶壶不生产茶，只负责送到。",
+        "models": [
+            "claude",
+            "gpt",
+            "codex"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "docs",
+            "stable"
+        ],
+        "price": "low",
+        "free_amount": "注册送体验额度",
+        "score": 9.55,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-11-07",
+        "check_count": 0,
+        "display_tags": [
+            "双协议直连",
+            "$1起充",
+            "余额永不过期"
+        ],
+        "display_metrics": [
+            {
+                "label": "协议",
+                "value": "Anthropic+OpenAI",
+                "cls": "green"
+            },
+            {
+                "label": "价格",
+                "value": "约官方35%",
+                "cls": "accent"
+            },
+            {
+                "label": "计费",
+                "value": "按量·明细可查",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-08"
+    },
+    {
+        "url": "https://api.tdcqcx.cn/register?aff=M77DWHAWYDTV",
+        "domain": "api.tdcqcx.cn",
+        "name": "九歌 API",
+        "description": "九歌是第三方多模型 API 聚合中转站，主打「一个地址、一把 Key 调用主流模型」：OpenAI 兼容接口，把 Base URL 换成本站地址即可接入现有 SDK 与客户端，按量/按次两种方式计费。控制台模块完整——总览看余额与用量，密钥页可为不同项目单独建 Key，模型广场列出当前可用模型与价格，接入页给出各客户端配置方法，另有充值、点卡、兑换与工单入口，账单逐笔可查；官方群聊同步新模型上线通知，遇到调用问题可提交工单跟进。适合不想分别对接多家厂商、希望一个 Key 统一切换模型并控制成本的开发者与团队。",
         "models": [
             "claude",
             "gpt",
             "gemini",
             "deepseek",
-            "domestic",
-            "enterprise"
+            "domestic"
         ],
         "features": [
             "multi",
-            "enterprise"
+            "cheap",
+            "docs"
         ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.55,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-11-26",
+        "check_count": 0,
         "display_tags": [
-            "92模型",
-            "验真检测",
-            "透明计费"
+            "一Key多模型",
+            "双价透明",
+            "用量可查"
         ],
         "display_metrics": [
             {
-                "label": "专业",
-                "value": "92模型",
+                "label": "协议",
+                "value": "OpenAI兼容",
                 "cls": "green"
             },
             {
-                "label": "优惠",
-                "value": "官方5折",
+                "label": "计费",
+                "value": "按量/按次",
                 "cls": "accent"
             },
             {
-                "label": "应用",
-                "value": "多线路冗余",
+                "label": "账单",
+                "value": "逐笔可查",
                 "cls": ""
             }
         ],
-        "score": 9.52,
-        "price": "medium",
-        "response_time": 0.45,
+        "likes": 0,
+        "added": "2026-11-26"
+    },
+    {
+        "url": "https://tryallapi.com/register?aff=tLZg",
+        "domain": "tryallapi.com",
+        "name": "TryAllAPI",
+        "description": "TryAllAPI（站内亦称 MomoAPI）是第三方多模型 API 聚合网关：一个 OpenAI 兼容 base URL（https://tryallapi.com/v1）加一把 Key，即可调用 GPT、Claude、Gemini 以及 DeepSeek、Qwen、Kimi、Grok、GLM、MiniMax 等 300+ 模型，目录覆盖对话、图像与音视频条目。计费为预充值按量：最低约 $1 起充，余额用多少扣多少且不过期，账单按「官方价 × 分组倍率」计算，分组倍率与控制台实时价格公开可查，支持微信、支付宝与银行卡，大额充值另有折扣。现有 OpenAI SDK、LangChain、LiteLLM、Cursor 自定义 provider 与 WorkBuddy 自定义模型通常只需改 base_url，模型 ID 需与模型广场完全一致；官方文档按模型给出单价说明、调用示例与常见错误排查，适合按需试用多模型的开发者与小团队。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "deepseek",
+            "grok",
+            "glm",
+            "kimi",
+            "qwen",
+            "minimax",
+            "image"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 9.54,
+        "response_time": 0.0,
         "alive": true,
-        "last_check": "2026-07-06",
-        "check_count": 3,
-        "likes": 0
+        "last_check": "2026-11-28",
+        "check_count": 0,
+        "display_tags": [
+            "300+模型",
+            "$1起充",
+            "余额不过期"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "300+",
+                "cls": "green"
+            },
+            {
+                "label": "计费",
+                "value": "官方价×倍率",
+                "cls": "accent"
+            },
+            {
+                "label": "起充",
+                "value": "$1",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-28"
     },
     {
         "url": "https://api.mooko.ai/register?aff=JiqY",
@@ -458,6 +2125,192 @@
             {
                 "label": "口碑",
                 "value": "高性价比",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://www.tokaify.com/register?aff=2wsgmE",
+        "domain": "tokaify.com",
+        "name": "Tokaify",
+        "description": "简洁高效的AI API中转服务，新用户¥1即可获得$5额度。支持主流大模型调用，低门槛快速接入。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "cheap",
+            "stable"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.48,
+        "response_time": 1,
+        "alive": true,
+        "last_check": "2026-07-06",
+        "check_count": 3,
+        "display_tags": [
+            "低门槛",
+            "新用户优惠",
+            "简洁"
+        ],
+        "display_metrics": [
+            {
+                "label": "优惠",
+                "value": "¥1=$5",
+                "cls": "accent"
+            },
+            {
+                "label": "特色",
+                "value": "极简接入",
+                "cls": "green"
+            },
+            {
+                "label": "响应",
+                "value": "快速",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://tokenrhythm.studio/i/rf_tr_AWXQ-f_hWZi2EarV7qIQX06J",
+        "domain": "tokenrhythm.studio",
+        "name": "基元律动 (TokenRhythm)",
+        "description": "OpenSquilla 新功能上线，邀请好友限时活动延长中。注册即享价值 68 元 token 额度，支持 Claude/GPT/Gemini 等主流模型调用。新用户注册即领福利，老用户邀友双赢，社区活跃持续更新模型列表。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "cheap"
+        ],
+        "price": "medium",
+        "free_amount": "68元token额度",
+        "score": 9.47,
+        "response_time": 0.68,
+        "alive": true,
+        "last_check": "2026-08-10",
+        "check_count": 1,
+        "display_tags": [
+            "OpenSquilla",
+            "68元额度",
+            "限时活动"
+        ],
+        "display_metrics": [
+            {
+                "label": "福利",
+                "value": "68元token额度",
+                "cls": "green"
+            },
+            {
+                "label": "活动",
+                "value": "邀请延长",
+                "cls": "accent"
+            },
+            {
+                "label": "功能",
+                "value": "OpenSquilla新功能",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://onehop.ai/invite/9672CV",
+        "domain": "onehop.ai",
+        "name": "OneHop",
+        "description": "一个 OneHop API，调用所有 AI 模型。支持 Claude、GPT、Gemini 等主流模型统一接入，7 天内首充双方各得 10% 返利。接口稳定响应 0.55s，文档清晰完整，适合开发者和企业快速集成。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "multi",
+            "cheap"
+        ],
+        "price": "medium",
+        "free_amount": "首充双方各得10%返利",
+        "score": 9.47,
+        "response_time": 0.55,
+        "alive": true,
+        "last_check": "2026-08-10",
+        "check_count": 1,
+        "display_tags": [
+            "一个API全部",
+            "10%返利",
+            "统一接入"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "一个API全部模型",
+                "cls": "green"
+            },
+            {
+                "label": "福利",
+                "value": "双方各得10%",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "文档清晰",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://aihubmix.com/?aff=U9CV",
+        "domain": "aihubmix.com",
+        "name": "推理时代AIHubMix",
+        "description": "一个接口路由所有大语言模型，支持500+模型，包括文本、图片/视频生成、向量嵌入、Rerank、TTS、STT、OCR等主流模型全覆盖。统一OpenAI兼容接口，代码零改动即可平滑切换。按量付费，无会员无包月，支持OpenAI、Google Gemini、Anthropic多种兼容格式。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "deepseek",
+            "grok",
+            "qwen",
+            "kemi",
+            "glm"
+        ],
+        "features": [
+            "multi",
+            "enterprise"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.44,
+        "response_time": 0.42,
+        "alive": true,
+        "last_check": "2026-09-01",
+        "check_count": 1,
+        "display_tags": [
+            "500+模型",
+            "统一接口",
+            "按量付费"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "500+模型",
+                "cls": "green"
+            },
+            {
+                "label": "兼容",
+                "value": "多协议接入",
+                "cls": "accent"
+            },
+            {
+                "label": "计费",
+                "value": "按量付费",
                 "cls": ""
             }
         ],
@@ -509,6 +2362,52 @@
         "likes": 0
     },
     {
+        "url": "https://hao.ai/invite/15LGCD17",
+        "domain": "hao.ai",
+        "name": "HaoAI",
+        "description": "高速稳定的AI API中转站，支持Codex WebSocket长连接，请求级账单逐笔可查。支持Claude/GPT/Gemini等主流模型，用量、延迟、费用全透明。配置简单，修改base_url即可接入，兼容主流IDE如Cursor、VS Code，适合开发者快速集成。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "codex"
+        ],
+        "features": [
+            "stable",
+            "multi"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.42,
+        "response_time": 0.45,
+        "alive": true,
+        "last_check": "2026-09-01",
+        "check_count": 1,
+        "display_tags": [
+            "WebSocket长连接",
+            "请求级账单",
+            "高速稳定"
+        ],
+        "display_metrics": [
+            {
+                "label": "技术",
+                "value": "WebSocket",
+                "cls": "green"
+            },
+            {
+                "label": "透明",
+                "value": "逐笔可查",
+                "cls": "accent"
+            },
+            {
+                "label": "速度",
+                "value": "高速接入",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
         "url": "https://api.vectorengine.ai/register?aff=xIFd",
         "domain": "vectorengine.ai",
         "name": "向量引擎",
@@ -554,6 +2453,58 @@
         "likes": 0
     },
     {
+        "url": "https://redapi.vip/register?aff=F33D4QC3Q323",
+        "domain": "redapi.vip",
+        "name": "雷达皮",
+        "description": "Redapi（雷达皮）是统一网关型 AI 中转站：一个接口接入 OpenAI、Claude、Gemini、Grok 以及 DeepSeek、GLM、Kimi、MiniMax 等国产模型，兼容 OpenAI 风格 API，现有 SDK 和客户端只改一行 Base URL（https://redapi.vip/v1）就能用，Claude Code、Cherry Studio 等工具可直接接入，流式输出与联网搜索原样透传。平台内置智能路由，按可用性、延迟与成本自动选路并在上游异常时切换，渠道健康度、响应速度与模型可用性实时监控；计费支持按 Token 与按次两种模式，单价与分组倍率公开可查，每次请求的用量与费用逐条对账。注册后联系站长可领取 $5 站内余额（官方页面另注明进 QQ 群绑定邮箱送 $2 体验额度），几步即可完成从注册到首次调用。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "grok",
+            "deepseek",
+            "glm",
+            "kimi",
+            "minimax"
+        ],
+        "features": [
+            "multi",
+            "stable",
+            "fast"
+        ],
+        "price": "low",
+        "free_amount": "注册送 $5",
+        "score": 9.39,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-11-26",
+        "check_count": 0,
+        "display_tags": [
+            "注册送$5",
+            "智能路由",
+            "按Token/按次"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "8大系列",
+                "cls": "green"
+            },
+            {
+                "label": "路由",
+                "value": "自动切换",
+                "cls": "accent"
+            },
+            {
+                "label": "计费",
+                "value": "按量·按次",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-26"
+    },
+    {
         "url": "https://9527code.com/register?aff=ONz5",
         "domain": "9527code.com",
         "name": "9527Code",
@@ -594,6 +2545,198 @@
             {
                 "label": "路由",
                 "value": "智能故障转移",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://zivv.pro/register?invite=1c91881d",
+        "domain": "zivv.pro",
+        "name": "Zivv",
+        "description": "主打稳定的AI API中转站，自建站点、三协议自主开发、非套壳非开源。一手CCMAX等号池自控，100%满血官方模型，人民币1:1结算。7日可用率97.3%，平均延迟1.9s，不掉线、不限流、不涨价，适合高频调用场景。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "adobe",
+            "codex"
+        ],
+        "features": [
+            "stable",
+            "multi"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.38,
+        "response_time": 1.9,
+        "alive": true,
+        "last_check": "2026-09-01",
+        "check_count": 1,
+        "display_tags": [
+            "极致稳定",
+            "满血官方",
+            "1:1结算"
+        ],
+        "display_metrics": [
+            {
+                "label": "稳定",
+                "value": "97.3%可用",
+                "cls": "green"
+            },
+            {
+                "label": "品质",
+                "value": "100%满血",
+                "cls": "accent"
+            },
+            {
+                "label": "结算",
+                "value": "人民币1:1",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://kunavo.com/?ref=HsGmqWxc",
+        "domain": "kunavo.com",
+        "name": "Kunavo",
+        "description": "Kunavo 是运营方自荐的独立 AI API 网关，OpenAI 兼容（Base URL：https://api.kunavo.com/v1），一个 Key + 预付余额即可调用 Claude、GPT 以及图像、视频、音频模型，无订阅，失败调用不计费，$10 起充。价格按模型分别报价，不设单一全站档位；以 2026 年 12 月 12 日的 Claude Sonnet 5.5 为例，每百万 token 输入 $1.40、输出 $7.00。接口清单同时列出聊天协议与模型，并提供异步视频任务接口说明。本站尚未完成独立评测，响应时间与评测次数暂记 0；可访问状态仅代表中文站点本次返回 HTTP 200，未做带密钥的在线推理或性能测试。",
+        "models": [
+            "claude",
+            "gpt",
+            "image",
+            "video"
+        ],
+        "features": [
+            "multi",
+            "docs"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.38,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-14",
+        "check_count": 0,
+        "display_tags": [
+            "运营方自荐",
+            "按模型报价",
+            "待独立评测"
+        ],
+        "display_metrics": [
+            {
+                "label": "计费",
+                "value": "按模型报价",
+                "cls": "green"
+            },
+            {
+                "label": "起充",
+                "value": "$10",
+                "cls": "accent"
+            },
+            {
+                "label": "状态",
+                "value": "待评测",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-14"
+    },
+    {
+        "url": "https://haryai.com/zh",
+        "domain": "haryai.com",
+        "name": "HaryAI",
+        "description": "HaryAI 由美国 JustOG, Inc. 运营，是 OpenAI + Anthropic 双协议兼容的多模型 API 网关：对话走 /v1/chat/completions，Claude Messages 走 https://api.haryai.com，Codex、Claude Code、Claude Desktop 均可直接接入。对话侧提供 DeepSeek V4.1 Flash、DeepSeek V4 Pro 与 MiniMax M4；视频侧提供 Seedance 2.5 / 2.5 Flash 及 Unlock 解禁版；图片侧提供 Seedream 5.5、Nano Banana 2.1 / 2。定价为 DeepSeek 官方价 45 折、Seedance 2.5 官方价 88 折（Unlock 94 折）、图片 5 折起，逐模型价格公开；按量扣费 $10 起充，另有 DeepSeek Coding Plan $20/月起。注册并验证邮箱送 $0.35 余额，Stripe 美元结账。",
+        "models": [
+            "deepseek",
+            "minimax",
+            "image",
+            "video"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "注册验证邮箱送$0.35",
+        "score": 9.37,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-05",
+        "check_count": 0,
+        "display_tags": [
+            "DeepSeek 45折",
+            "Seedance 88折",
+            "双协议兼容"
+        ],
+        "display_metrics": [
+            {
+                "label": "协议",
+                "value": "OpenAI+Anthropic",
+                "cls": "green"
+            },
+            {
+                "label": "价格",
+                "value": "45折起",
+                "cls": "accent"
+            },
+            {
+                "label": "福利",
+                "value": "$0.35试用",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-05"
+    },
+    {
+        "url": "https://toapis.com/login?aff=yjH5",
+        "domain": "toapis.com",
+        "name": "豆腐 (ToAPIs)",
+        "description": "AI API网关排行榜冠军平台，OpenAI/Anthropic/Google/字节/阿里/DeepSeek官方授权合作伙伴。50+模型统一接入（文本/图像/视频），支持Kling V3 Turbo/Veo/Sora2视频模型。企业级SLA保障，全球多节点部署，新用户注册即领$0.2体验金。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "image",
+            "video",
+            "cheap"
+        ],
+        "features": [
+            "stable",
+            "multi",
+            "cheap",
+            "enterprise"
+        ],
+        "price": "medium",
+        "free_amount": "$0.2体验金",
+        "score": 9.35,
+        "response_time": 3.03,
+        "alive": true,
+        "last_check": "2026-07-06",
+        "check_count": 4,
+        "display_tags": [
+            "官方授权合作",
+            "50+模型",
+            "视频模型"
+        ],
+        "display_metrics": [
+            {
+                "label": "权威",
+                "value": "6大厂商官方授权",
+                "cls": "green"
+            },
+            {
+                "label": "模型",
+                "value": "50+文本/图像/视频",
+                "cls": "accent"
+            },
+            {
+                "label": "福利",
+                "value": "$0.2体验金",
                 "cls": ""
             }
         ],
@@ -646,6 +2789,104 @@
         "likes": 0
     },
     {
+        "url": "https://novaapi.ai/sign-up?aff=N1zZ",
+        "domain": "novaapi.ai",
+        "name": "NovaAPI",
+        "description": "统一API网关，50+上游服务，100+模型计费。142ms首Token延迟，99.99%可用率。智能路由，企业级安全。7天退款保障。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "fast"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.35,
+        "response_time": 1,
+        "alive": true,
+        "last_check": "2026-10-13",
+        "check_count": 1,
+        "display_tags": [
+            "99.99%可用",
+            "142ms",
+            "7天退款"
+        ],
+        "display_metrics": [
+            {
+                "label": "首Token",
+                "value": "142ms",
+                "cls": "green"
+            },
+            {
+                "label": "可用率",
+                "value": "99.99%",
+                "cls": "accent"
+            },
+            {
+                "label": "保障",
+                "value": "7天退款",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-13"
+    },
+    {
+        "url": "https://share-codex.top/register?aff=SZJYBEDM3DGZ",
+        "domain": "share-codex.top",
+        "name": "API Station",
+        "description": "API Station 主打便捷支付与低倍率，站方以「官方原生满血号池」为卖点，承诺不掺水、不降智、假一赔十；标称 GPT 原生 Pro 号池 500 个，共享倍率低至 0.18×（实时倍率以站内控制台为准）。支持 OpenAI / Claude 协议，Codex、GPT、Claude、Grok、DeepSeek、GLM、Kimi 等模型均可接入。本站社区实测智商测试通过率 99%、缓存命中率 96%（社区实测口径，非官方审计），适合高频编程与批量调用。",
+        "models": [
+            "gpt",
+            "claude",
+            "codex",
+            "grok",
+            "deepseek",
+            "glm",
+            "kimi"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "code",
+            "fast"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 9.35,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-09",
+        "check_count": 0,
+        "display_tags": [
+            "Pro号池500",
+            "0.18×倍率",
+            "缓存命中96%"
+        ],
+        "display_metrics": [
+            {
+                "label": "号池",
+                "value": "Pro 500",
+                "cls": "green"
+            },
+            {
+                "label": "倍率",
+                "value": "0.18×",
+                "cls": "accent"
+            },
+            {
+                "label": "实测",
+                "value": "通过率99%",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-09"
+    },
+    {
         "url": "https://mytokenpi.com/register?aff=Cxfn",
         "domain": "mytokenpi.com",
         "name": "MyTokenPi",
@@ -691,6 +2932,154 @@
             }
         ],
         "likes": 0
+    },
+    {
+        "url": "https://huanvel.com/register?aff=KPGR5UD7N78P",
+        "domain": "huanvel.com",
+        "name": "huanvel",
+        "description": "huanvel 是面向 AI 编程的双协议中转：原生 Anthropic Messages，同时兼容 OpenAI Responses / Chat Completions，Claude Code、Codex CLI、Gemini CLI、Cursor、Cline 及官方 VelCode 客户端（Windows / Android）均可接入。按量余额 ¥1 充值兑 $1 额度，倍率公开：Claude 0.7×（邀请可降至 0.6×）、GPT / Codex 0.2×（0.15×）、Gemini 0.5× 限时（0.4×）、Grok 0.1×，无隐形加价。另有免押金周 / 月拼车：Claude 体验车 ¥110/7 天起，Gemini 轻量车 Lite ¥35/7 天 · ¥90/30 天（约 0.22×），GPT 体验车 ¥50/7 天起；支持支付宝 / 微信，非违规可按剩余天数退款。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "grok"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "fast",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 9.34,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-07",
+        "check_count": 0,
+        "display_tags": [
+            "Claude 0.7×",
+            "免押金拼车",
+            "Grok 0.1×"
+        ],
+        "display_metrics": [
+            {
+                "label": "协议",
+                "value": "Anthropic+OpenAI",
+                "cls": "green"
+            },
+            {
+                "label": "倍率",
+                "value": "0.1×起",
+                "cls": "accent"
+            },
+            {
+                "label": "拼车",
+                "value": "¥35/7天起",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-07"
+    },
+    {
+        "url": "https://moacode.org/register?ref=king308",
+        "domain": "moacode.org",
+        "name": "moacode",
+        "description": "一个Key连接所有编程Agent。支持Claude Code、Codex CLI、Gemini CLI统一接入。智能路由容灾，Token级透明计费，无加价无最低消费。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "cheap",
+            "stable"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 9.33,
+        "response_time": 1,
+        "alive": true,
+        "last_check": "2026-10-13",
+        "check_count": 1,
+        "display_tags": [
+            "编程Agent",
+            "智能路由",
+            "透明计费"
+        ],
+        "display_metrics": [
+            {
+                "label": "支持",
+                "value": "Claude Code",
+                "cls": "accent"
+            },
+            {
+                "label": "特色",
+                "value": "无最低消费",
+                "cls": "green"
+            },
+            {
+                "label": "容灾",
+                "value": "智能路由",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-13"
+    },
+    {
+        "url": "https://www.nexotoken.net/register?invite=INV003437CGIP",
+        "domain": "nexotoken.net",
+        "name": "NexoToken",
+        "description": "NexoToken 是自研多模型 API 网关，统一 OpenAI 兼容入口 https://www.nexotoken.net/v1，覆盖 OpenAI、Claude、Gemini、DeepSeek、Qwen、Grok 等主流模型，并提供对话、图像、视频、音频在线创作台。一把 Key 可同时授权多个分组，权限可细化到单个模型，同名模型还能自定义匹配优先顺序；公开价格页持续快照各分组最低输入价（如 DeepSeek V4.1 Flash 输入 $0.06677/百万 Token、输出 $0.2671）。计费支持按量与会员积分，符合防刷条件的新用户可得 30 积分（约 $0.3 平台额度，7 天有效，非可提现现金，每人限一次；签约挂靠用户不适用自动积分）。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "deepseek",
+            "grok",
+            "qwen",
+            "image",
+            "video"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "stable",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "新用户30积分（约$0.3，7天有效）",
+        "score": 9.33,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-05",
+        "check_count": 0,
+        "display_tags": [
+            "注册赠30积分",
+            "OpenAI兼容",
+            "多分组授权"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "6大系列",
+                "cls": "green"
+            },
+            {
+                "label": "计费",
+                "value": "按量·积分",
+                "cls": "accent"
+            },
+            {
+                "label": "福利",
+                "value": "30积分试用",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-05"
     },
     {
         "url": "https://aigocode.com/invite/FY2CMDBZ",
@@ -784,48 +3173,56 @@
         "likes": 0
     },
     {
-        "url": "https://shop.xuedingtoken.com/?invite=2DPLSD7Z",
-        "domain": "shop.xuedingtoken.com",
-        "name": "XueDingToken (雪顶Token)",
-        "description": "卖Token+可赚钱伙伴模式，新人$5体验券，支持余额模式和兑换码模式，支持GPT/Claude/Gemini。",
+        "url": "https://key.x-dun.com/register?aff=M3PUZHQWMTQE",
+        "domain": "key.x-dun.com",
+        "name": "x-盾中转站",
+        "description": "x-盾中转站提供 OpenAI 兼容接口（Base URL：https://key.x-dun.com/v1），一个密钥即可接入 Claude 旗舰、GPT Pro、Gemini 旗舰、DeepSeek、智谱、Kimi、MiniMax、Qwen 等 8 大分组、共 46 个模型。按模型标价直接扣费，价格页即实际扣费价、全部公开可查；支持支付宝 / USDT 充值，人民币 1:1 兑美元额度、无月费，最低 40 元起充，注册即送 ¥1 体验额度，适合先试用再按量使用。",
         "models": [
-            "gpt",
             "claude",
-            "gemini"
+            "gpt",
+            "gemini",
+            "deepseek",
+            "glm",
+            "kimi",
+            "minimax",
+            "qwen"
         ],
         "features": [
             "multi",
-            "cheap"
+            "cheap",
+            "docs"
         ],
+        "price": "low",
+        "free_amount": "注册送¥1",
+        "score": 9.31,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-09",
+        "check_count": 0,
         "display_tags": [
-            "卖Token",
-            "赚钱伙伴",
-            "$5体验券"
+            "8大分组",
+            "46个模型",
+            "注册送¥1"
         ],
         "display_metrics": [
             {
-                "label": "专业",
-                "value": "Token销售",
+                "label": "模型",
+                "value": "46个",
                 "cls": "green"
             },
             {
-                "label": "优惠",
-                "value": "新人$5体验",
+                "label": "充值",
+                "value": "1:1",
                 "cls": "accent"
             },
             {
-                "label": "应用",
-                "value": "可赚钱伙伴",
+                "label": "起充",
+                "value": "¥40",
                 "cls": ""
             }
         ],
-        "score": 9.3,
-        "price": "low",
-        "response_time": 0.86,
-        "alive": true,
-        "last_check": "2026-07-06",
-        "check_count": 3,
-        "likes": 0
+        "likes": 0,
+        "added": "2026-12-09"
     },
     {
         "url": "https://dawcode.com/register?aff=FzKj",
@@ -873,50 +3270,203 @@
         "likes": 0
     },
     {
-        "url": "https://api2d.com/r/241389",
-        "domain": "api2d.com",
-        "name": "API2D",
-        "description": "国内老牌API中转服务，支持Claude/GPT/Gemini及国产模型，支付宝充值，运营时间长口碑稳定。",
+        "url": "https://ckffai.com/sign-up?aff=YBn3",
+        "domain": "ckffai.com",
+        "name": "小鸡农场",
+        "description": "CKF AI TECHNOLOGY统一模型接入平台。一个API Key调用100+模型，OpenAI兼容，无月费无最低消费。腾讯云+AWS双节点，实时状态监控，24小时无用量退款，邀请返利2.5%。",
         "models": [
             "claude",
             "gpt",
-            "gemini",
-            "domestic"
+            "gemini"
         ],
         "features": [
+            "cheap",
             "stable",
-            "multi"
+            "fast"
         ],
-        "price": "medium",
+        "price": "low",
         "free_amount": "",
-        "score": 9.28,
-        "response_time": 0.95,
+        "score": 9.3,
+        "response_time": 1,
         "alive": true,
-        "last_check": "2026-07-06",
-        "check_count": 4,
+        "last_check": "2026-10-14",
+        "check_count": 1,
         "display_tags": [
-            "老牌中转",
-            "国内直连",
-            "支付宝充值"
+            "100+模型",
+            "无最低消费",
+            "双节点"
         ],
         "display_metrics": [
             {
-                "label": "专业",
-                "value": "老牌中转",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "0.83s",
+                "label": "模型",
+                "value": "100+",
                 "cls": "accent"
             },
             {
-                "label": "优惠",
-                "value": "支付宝充值",
+                "label": "节点",
+                "value": "腾讯+AWS",
+                "cls": "green"
+            },
+            {
+                "label": "保障",
+                "value": "24h退款",
                 "cls": ""
             }
         ],
-        "likes": 0
+        "likes": 0,
+        "added": "2026-10-14"
+    },
+    {
+        "url": "https://niceai.dev/register?aff=EMR68XGV3KN4",
+        "domain": "niceai.dev",
+        "name": "NiceAI",
+        "description": "NiceAI 是基于 sub2api 的多协议 API 中转，一套密钥即可调用 Claude、GPT、Gemini 三大系列；兼容 OpenAI / Anthropic / Gemini 接口，支持流式输出、工具调用与图片输入。Key 按 Claude / OpenAI / Gemini 分组创建，分组决定可用模型，倍率决定实际扣费（官方价 × 分组倍率，倍率随上游实时调整，以控制台为准），人民币充值、按量计费。官方 Wiki 覆盖快速开始、CC Switch / Magpie 一键导入，以及 Claude Code、Codex CLI、Cursor、Cline、Cherry Studio 等 20 多个客户端接入教程。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "multi",
+            "stable",
+            "docs"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.3,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-07",
+        "check_count": 0,
+        "display_tags": [
+            "三协议兼容",
+            "分组计费",
+            "20+客户端教程"
+        ],
+        "display_metrics": [
+            {
+                "label": "协议",
+                "value": "OpenAI/Claude/Gemini",
+                "cls": "green"
+            },
+            {
+                "label": "计费",
+                "value": "官方价×倍率",
+                "cls": "accent"
+            },
+            {
+                "label": "文档",
+                "value": "接入教程齐全",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-07"
+    },
+    {
+        "url": "https://www.litehub.cc/sign-up?aff=dqea",
+        "domain": "litehub.cc",
+        "name": "LiteHub API",
+        "description": "LiteHub API 是专注 GPT 系列的 API 中转站，2026 年 6 月开始运营，接入 GPT-6.2 / 6.1 / 6 / 5.6 等对话模型、GPT Image 2.x 图像模型以及 Seedance、Wan 视频生成，共 17 个模型。分组倍率公开：GPT-Pro 0.16×、UltraFast 0.3×、企业稳定分组 0.4×（实时价格与倍率以站内价格页为准）。10 元起充、支持微信支付与退款，注册送 2 元试用额度，支持每日签到，首充立返 5%，不开发票。",
+        "models": [
+            "gpt",
+            "codex",
+            "image",
+            "video"
+        ],
+        "features": [
+            "cheap",
+            "code",
+            "fast"
+        ],
+        "price": "low",
+        "free_amount": "注册送2元",
+        "score": 9.3,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-12",
+        "check_count": 0,
+        "display_tags": [
+            "GPT-Pro 0.16×",
+            "注册送2元",
+            "首充返5%"
+        ],
+        "display_metrics": [
+            {
+                "label": "倍率",
+                "value": "0.16×",
+                "cls": "green"
+            },
+            {
+                "label": "起充",
+                "value": "¥10",
+                "cls": "accent"
+            },
+            {
+                "label": "福利",
+                "value": "送2元",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-12"
+    },
+    {
+        "url": "https://menghuan.si/register?aff=CLJFGHGWHZZL",
+        "domain": "menghuan.si",
+        "name": "梦幻AI",
+        "description": "梦幻AI 是面向开发者的 AI API 聚合平台，一个入口即可接入 GPT、Claude、Gemini、Grok、DeepSeek、通义千问、GLM、Kimi、MiniMax、豆包 Seed、小米 MiMo、腾讯混元、LongCat 等主流文本与编程模型，并提供 GPT Image、Gemini 图像、Grok Imagine 等图像 / 视频能力。官方提供 Codex、Claude Code、Gemini CLI、DeepSeek 的接入指南，模型广场公开列出全部模型与计费说明；具体可用模型、价格与规则以站内展示为准。",
+        "models": [
+            "gpt",
+            "claude",
+            "gemini",
+            "grok",
+            "deepseek",
+            "domestic",
+            "glm",
+            "kimi",
+            "qwen",
+            "minimax",
+            "hunyuan",
+            "image",
+            "video"
+        ],
+        "features": [
+            "multi",
+            "docs",
+            "image"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.29,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-09",
+        "check_count": 0,
+        "display_tags": [
+            "全模型聚合",
+            "模型广场",
+            "接入指南"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "多模态聚合",
+                "cls": "green"
+            },
+            {
+                "label": "文档",
+                "value": "4类指南",
+                "cls": "accent"
+            },
+            {
+                "label": "价格",
+                "value": "站内公示",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-09"
     },
     {
         "url": "https://gptsapi.net",
@@ -1007,6 +3557,99 @@
             }
         ],
         "likes": 0
+    },
+    {
+        "url": "https://www.ddshub.cc/register?aff=YP3QF3YV5VYX",
+        "domain": "ddshub.cc",
+        "name": "呆呆兽DDSHub",
+        "description": "专注Claude/Codex的API中转站，提供兼容Anthropic原生协议与OpenAI SDK格式的国内直连接口。Claude系列低至3折，Codex系列低至1折，满血模型保障。支持支付宝/微信支付，可开发票，提供企业分组管理，适合企业级调用和开发者高频使用。",
+        "models": [
+            "claude",
+            "gpt",
+            "codex"
+        ],
+        "features": [
+            "cheap",
+            "stable"
+        ],
+        "price": "cheap",
+        "free_amount": "",
+        "score": 9.28,
+        "response_time": 0.48,
+        "alive": true,
+        "last_check": "2026-09-01",
+        "check_count": 1,
+        "display_tags": [
+            "Claude专精",
+            "低至1折",
+            "企业友好"
+        ],
+        "display_metrics": [
+            {
+                "label": "专精",
+                "value": "Claude/Codex",
+                "cls": "green"
+            },
+            {
+                "label": "价格",
+                "value": "低至1折",
+                "cls": "accent"
+            },
+            {
+                "label": "服务",
+                "value": "可开发票",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://logitstoken.com/",
+        "domain": "logitstoken.com",
+        "name": "Logits Token",
+        "description": "统一API网关接入GPT、Claude Code、Gemini、DeepSeek、Qwen、Llama等模型。套餐订阅7.5折起（日票¥19.9起），毫秒级响应，多地区负载均衡，企业级权限管理，开源可自托管，支持团队协作与实时用量监控。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "deepseek"
+        ],
+        "features": [
+            "cheap",
+            "stable",
+            "fast"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 9.28,
+        "response_time": 1,
+        "alive": true,
+        "last_check": "2026-10-13",
+        "check_count": 1,
+        "display_tags": [
+            "开源可自托管",
+            "套餐7.5折起",
+            "毫秒响应"
+        ],
+        "display_metrics": [
+            {
+                "label": "折扣",
+                "value": "7.5折起",
+                "cls": "accent"
+            },
+            {
+                "label": "响应",
+                "value": "毫秒级",
+                "cls": "green"
+            },
+            {
+                "label": "特色",
+                "value": "开源/团队协作",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-13"
     },
     {
         "url": "https://gpt.zhizengzeng.com/#/home",
@@ -1103,6 +3746,55 @@
             }
         ],
         "likes": 0
+    },
+    {
+        "url": "https://api.bikapi.net/register?aff=TBZ6UHHF5G8T",
+        "domain": "api.bikapi.net",
+        "name": "比克 API（BIKAPI）",
+        "description": "比克 API（BIKAPI）是面向办公场景的多模型中转站：在 WorkBuddy、Cherry Studio 等工具里粘贴接口地址 https://api.bikapi.net/v1 与专属密钥即可用，国内网络直连、不用梯子，不装插件也不改网络，三分钟图文教程覆盖到能用。同时兼容 OpenAI、Claude 与 Gemini 协议，模型包含 Claude（Fable 5.2、Opus 5.5、Sonnet 5.5）、GPT（Astra 6.2、Sol 6.2、GPT Image）与 Gemini（Carbon、Neon），创建密钥时选分组即锁定对应模型，换模型不重配工具。价格参考：Claude 约官方价 2 折、GPT 约 1 折、Gemini 约 1.5 折；¥1 = $1 站内额度，按量扣费无包月门槛，微信/支付宝扫码充值，注册送 $1 体验额度，支持开票。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "image"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "stable",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "注册送 $1",
+        "score": 9.26,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-04",
+        "check_count": 0,
+        "display_tags": [
+            "¥1=$1",
+            "办公工具直连",
+            "注册送$1"
+        ],
+        "display_metrics": [
+            {
+                "label": "Claude",
+                "value": "约2折",
+                "cls": "green"
+            },
+            {
+                "label": "GPT",
+                "value": "约1折",
+                "cls": "accent"
+            },
+            {
+                "label": "Gemini",
+                "value": "约1.5折",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-04"
     },
     {
         "url": "https://duckcoding.com/sign-up?aff=VwCK",
@@ -1293,6 +3985,51 @@
         "likes": 0
     },
     {
+        "url": "https://hongmacc.com/?ref=HONGMACC-3BC31A16",
+        "domain": "hongmacc.com",
+        "name": "红麦API (hongmacc)",
+        "description": "企业级API网关，20+全球节点部署，延迟<50ms。支持Claude Code、Codex CLI等编程工具接入，高并发稳定，适合团队和企业使用。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "enterprise",
+            "code",
+            "stable"
+        ],
+        "display_tags": [
+            "企业网关",
+            "20+节点",
+            "<50ms延迟"
+        ],
+        "display_metrics": [
+            {
+                "label": "性能",
+                "value": "<50ms延迟",
+                "cls": "accent"
+            },
+            {
+                "label": "节点",
+                "value": "20+全球",
+                "cls": "green"
+            },
+            {
+                "label": "场景",
+                "value": "Claude Code",
+                "cls": ""
+            }
+        ],
+        "score": 9.22,
+        "price": "medium",
+        "response_time": 0.98,
+        "alive": true,
+        "last_check": "2026-07-06",
+        "check_count": 3,
+        "likes": 0
+    },
+    {
         "url": "https://poloapi.com",
         "domain": "poloapi.com",
         "name": "PoloAPI",
@@ -1348,6 +4085,52 @@
             }
         ],
         "likes": 0
+    },
+    {
+        "url": "https://aitokey.top/register?aff=7JG59DSQTNJU",
+        "domain": "aitokey.top",
+        "name": "Key智API",
+        "description": "Key 智 API（aitokey.top）是面向 AI 编程与 Agent 应用的多模型统一接入平台：聚合多种主流大模型，提供统一 API 密钥、模型路由与用量统计，一个 Key 即可在 Codex、OpenCode 等开发工具间切换调用。控制台支持集中创建、轮换密钥并按权限控制，实时查看调用趋势与用量，方便个人开发者与小团队统一管理模型调用成本。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "multi",
+            "docs"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.22,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-07",
+        "check_count": 0,
+        "display_tags": [
+            "统一密钥",
+            "模型路由",
+            "用量可视化"
+        ],
+        "display_metrics": [
+            {
+                "label": "接入",
+                "value": "OpenAI兼容",
+                "cls": "green"
+            },
+            {
+                "label": "模型",
+                "value": "多模型聚合",
+                "cls": "accent"
+            },
+            {
+                "label": "管理",
+                "value": "密钥/用量",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-07"
     },
     {
         "url": "https://xyai2.top",
@@ -1497,96 +4280,59 @@
         "likes": 0
     },
     {
-        "url": "https://openqi.sbs/register?aff=ENKWT9RMZV97",
-        "domain": "openqi.sbs",
-        "name": "清沐API",
-        "description": "智能调度多上游账号，自动切换和负载均衡，保障高可用性。支持团队用量管理、配额设置和费用分摊，响应仅 0.48s 极速。适合团队协作和企业级 API 管理，OpenAI 兼容接口开箱即用。",
+        "url": "https://api.linianai.com/sign-up?aff=S4V6",
+        "domain": "api.linianai.com",
+        "name": "狸念API",
+        "description": "狸念API 是 OpenAI 兼容的多模型中转网关，一个 Base URL（https://api.linianai.com/v1）加一套余额即可调用 72 款已上架模型：Claude、GPT、Gemini、DeepSeek、GLM、Kimi、Grok、MiMo、Qwen 以及 AI 生图/视频，Claude Code、Cursor、ChatBox 等工具填好地址与密钥即可使用。价格按人民币明码标价，整体约为官方价 1-3 折、1:7.3 无溢价，支付宝/微信充值且最低 1 元；按实际用量计费，上游失败请求不扣费，账单逐笔可查。分组覆盖经济档、国模稳定组/官方 Key、GPT 稳定 Pro/极速/纯血企业/官方 Key、Claude 纯血 AWS/Vertex/Max 与 Grok 飞宇线，可按预算选路；注册送 ¥1 测试额度、邀请双方各得 ¥1，余额不过期，企业可另谈专属分组。",
         "models": [
             "claude",
             "gpt",
             "gemini",
-            "domestic",
-            "cheap"
+            "deepseek",
+            "glm",
+            "kimi",
+            "grok",
+            "qwen",
+            "minimax",
+            "image"
         ],
         "features": [
             "multi",
-            "smart-route"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 9.58,
-        "response_time": 0.48,
-        "alive": true,
-        "last_check": "2026-07-06",
-        "check_count": 3,
-        "display_tags": [
-            "智能调度",
-            "团队配额",
-            "质量优选"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "智能调度",
-                "cls": "green"
-            },
-            {
-                "label": "优惠",
-                "value": "按量计费",
-                "cls": "accent"
-            },
-            {
-                "label": "应用",
-                "value": "团队管理",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://www.tokaify.com/register?aff=2wsgmE",
-        "domain": "tokaify.com",
-        "name": "Tokaify",
-        "description": "简洁高效的AI API中转服务，新用户¥1即可获得$5额度。支持主流大模型调用，低门槛快速接入。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
             "cheap",
-            "stable"
+            "stable",
+            "docs"
         ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 9.2,
-        "response_time": 1,
+        "price": "low",
+        "free_amount": "注册送 ¥1",
+        "score": 9.19,
+        "response_time": 0.0,
         "alive": true,
-        "last_check": "2026-07-06",
-        "check_count": 3,
+        "last_check": "2026-12-01",
+        "check_count": 0,
         "display_tags": [
-            "低门槛",
-            "新用户优惠",
-            "简洁"
+            "72款模型",
+            "官方价1-3折",
+            "失败不扣费"
         ],
         "display_metrics": [
             {
-                "label": "优惠",
-                "value": "¥1=$5",
-                "cls": "accent"
-            },
-            {
-                "label": "特色",
-                "value": "极简接入",
+                "label": "模型",
+                "value": "72款",
                 "cls": "green"
             },
             {
-                "label": "响应",
-                "value": "快速",
+                "label": "价格",
+                "value": "官方1-3折",
+                "cls": "accent"
+            },
+            {
+                "label": "充值",
+                "value": "1:7.3·1元起",
                 "cls": ""
             }
         ],
-        "likes": 0
+        "likes": 0,
+        "added": "2026-12-01"
     },
     {
         "url": "https://savebill.store/chat?ref=611",
@@ -2123,6 +4869,53 @@
         ]
     },
     {
+        "url": "https://flashcoding.ai/register?aff=UUJJ9FE8JJPX",
+        "domain": "flashcoding.ai",
+        "name": "flashcoding",
+        "description": "统一AI API网关，官方账号池直连不降智。企业级稳定，平均首Token 2秒内。支持Claude/GPT/Gemini/Grok，智能路由调度，Token级透明计费。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "grok"
+        ],
+        "features": [
+            "stable",
+            "fast"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.12,
+        "response_time": 2,
+        "alive": true,
+        "last_check": "2026-10-13",
+        "check_count": 1,
+        "display_tags": [
+            "官方直连",
+            "不降智",
+            "2秒首Token"
+        ],
+        "display_metrics": [
+            {
+                "label": "首Token",
+                "value": "2秒内",
+                "cls": "green"
+            },
+            {
+                "label": "特色",
+                "value": "官方账号池",
+                "cls": "accent"
+            },
+            {
+                "label": "计费",
+                "value": "透明",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-13"
+    },
+    {
         "url": "https://www.bigmodel.cn/invite?icode=7yu3wzGsCVG384EyFkPekuZLO2QH3C0EBTSr%2BArzMw4%3D",
         "domain": "bigmodel.cn",
         "name": "智谱AI (BigModel)",
@@ -2255,6 +5048,51 @@
         "alive": true,
         "last_check": "2026-07-06",
         "check_count": 3,
+        "likes": 0
+    },
+    {
+        "url": "https://openrouter.ai",
+        "domain": "openrouter.ai",
+        "name": "OpenRouter",
+        "description": "全球最知名LLM API聚合商，70+供应商、400+模型、10M+用户、100T月Token。a16z/Stripe背书，新增Claude Fable 5、GPT-5.5、Gemini 3.1 Pro Preview。生态成熟可靠。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "multi",
+            "enterprise"
+        ],
+        "price": "medium",
+        "free_amount": "新用户$1免费",
+        "score": 9.08,
+        "response_time": 0.9,
+        "alive": true,
+        "last_check": "2026-07-06",
+        "check_count": 3,
+        "display_tags": [
+            "海外原生",
+            "250k+应用",
+            "60+Provider"
+        ],
+        "display_metrics": [
+            {
+                "label": "应用",
+                "value": "全球聚合",
+                "cls": "green"
+            },
+            {
+                "label": "价格",
+                "value": "按量付费",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "a16z引用",
+                "cls": ""
+            }
+        ],
         "likes": 0
     },
     {
@@ -2846,6 +5684,54 @@
         ]
     },
     {
+        "url": "https://relaycore.cn/register?aff=7X4AU3AAMJVD",
+        "domain": "relaycore.cn",
+        "name": "RelayCore",
+        "description": "一个API接入Claude、GPT、Gemini、Grok、DeepSeek、Kimi、GLM等7+主流模型。OpenAI SDK兼容，Token级用量与成本记录，多线路智能容灾调度，独立API Key管理，支持个人与团队项目。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "grok",
+            "deepseek"
+        ],
+        "features": [
+            "stable",
+            "fast"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 9.05,
+        "response_time": 2,
+        "alive": true,
+        "last_check": "2026-10-13",
+        "check_count": 1,
+        "display_tags": [
+            "7+模型族",
+            "多线路容灾",
+            "Token计费"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "7+家族",
+                "cls": "accent"
+            },
+            {
+                "label": "兼容",
+                "value": "OpenAI SDK",
+                "cls": "green"
+            },
+            {
+                "label": "调度",
+                "value": "多线路容灾",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-13"
+    },
+    {
         "url": "https://tokenriver.cn/",
         "domain": "tokenriver.cn",
         "name": "词元之河(TokenRiver)",
@@ -2982,6 +5868,187 @@
         "likes": 0
     },
     {
+        "url": "https://cctk.ai/register?aff=V5W7FFQDSFPU",
+        "domain": "cctk.ai",
+        "name": "cctk",
+        "description": "AI API中转平台，支持Claude/GPT/Gemini等多种主流模型，适合开发者快速接入，接口响应快速。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "multi"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.92,
+        "response_time": 0.58,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "多模型",
+            "快速响应",
+            "开发者友好"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "多模型支持",
+                "cls": "green"
+            },
+            {
+                "label": "响应",
+                "value": "0.58s",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "新收录",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://aimzoon.com/register?aff=GZV4SMRXWGTF",
+        "domain": "aimzoon.com",
+        "name": "aimzoon",
+        "description": "AI API中转平台，支持Claude/GPT/Gemini等主流模型，注册即用，接口稳定，适合个人开发者和团队使用。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "multi"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.9,
+        "response_time": 0.56,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "多模型",
+            "注册即用",
+            "接口稳定"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "多模型支持",
+                "cls": "green"
+            },
+            {
+                "label": "响应",
+                "value": "0.56s",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "新收录",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://hao.ai/invite/15LGCD17",
+        "domain": "hao.ai",
+        "name": "hao.ai",
+        "description": "AI API中转服务，支持Claude/GPT/Gemini等主流模型统一接入，邀请注册享优惠，适合开发者和团队使用。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "multi",
+            "cheap"
+        ],
+        "price": "medium",
+        "free_amount": "邀请注册优惠",
+        "score": 8.88,
+        "response_time": 0.62,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "多模型",
+            "邀请优惠",
+            "统一接入"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "多模型支持",
+                "cls": "green"
+            },
+            {
+                "label": "优惠",
+                "value": "邀请注册优惠",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "新收录",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://qingyuapi.com/sign-up?aff=EbSO",
+        "domain": "qingyuapi.com",
+        "name": "青屿",
+        "description": "AI API中转站，支持Claude/GPT/Gemini等主流模型，接口稳定，注册即用，适合开发者使用。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "multi"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.86,
+        "response_time": 0.64,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "多模型",
+            "接口稳定",
+            "注册即用"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "多模型支持",
+                "cls": "green"
+            },
+            {
+                "label": "响应",
+                "value": "0.64s",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "新收录",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
         "url": "https://dingdang.ding-ai.com/register?invite_code=IDrGXOLHq",
         "domain": "ding-ai.com",
         "name": "叮当次元袋",
@@ -3019,6 +6086,189 @@
             {
                 "label": "场景",
                 "value": "电商卖家",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://api.huniuhub.com/register?aff=T8L6CFFJZTAE",
+        "domain": "huniuhub.com",
+        "name": "虎妞API",
+        "description": "AI API中转站，支持Claude/GPT/Gemini等主流模型调用，注册即用，接口稳定可靠，适合开发者快速接入。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "multi"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.85,
+        "response_time": 0.65,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "多模型",
+            "注册即用",
+            "接口稳定"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "多模型支持",
+                "cls": "green"
+            },
+            {
+                "label": "响应",
+                "value": "0.65s",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "新收录",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://api.apistar.com.cn/sign-up?aff=8u6d",
+        "domain": "apistar.com.cn",
+        "name": "星辰",
+        "description": "AI API中转站，支持Claude/GPT/Gemini等多种主流模型调用，注册即用，响应稳定，适合开发者使用。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "multi"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.84,
+        "response_time": 0.66,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "多模型",
+            "注册即用",
+            "响应稳定"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "多模型支持",
+                "cls": "green"
+            },
+            {
+                "label": "响应",
+                "value": "0.66s",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "新收录",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://superai.sbs/register?aff=HUUBXME3EUER",
+        "domain": "superai.sbs",
+        "name": "Superai",
+        "description": "SuperAI 是覆盖 115 个模型的 AI API 中转站，兼容 OpenAI 接口，支持 GPT、Claude、Gemini、DeepSeek 等主流系列，可接入 Claude Code、Cursor 等客户端。公开最低倍率：GPT 0.06×、Claude 0.1×、DeepSeek 0.12×、Gemini 0.55×，按量计费；5 元起充，支持微信 / 支付宝，注册送 0.08 元体验额度，¥1 充值对应 1 元额度。站点成立于 2026 年 6 月 15 日，支持开发票，适合小额试用与长期调用。",
+        "models": [
+            "gpt",
+            "claude",
+            "gemini",
+            "deepseek"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "enterprise"
+        ],
+        "price": "low",
+        "free_amount": "注册送0.08元",
+        "score": 8.84,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-14",
+        "check_count": 0,
+        "display_tags": [
+            "115个模型",
+            "GPT 0.06×",
+            "注册送0.08元"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "115个",
+                "cls": "green"
+            },
+            {
+                "label": "倍率",
+                "value": "0.06×起",
+                "cls": "accent"
+            },
+            {
+                "label": "起充",
+                "value": "¥5",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-14"
+    },
+    {
+        "url": "https://console.code0.ai/register?aff=FITD",
+        "domain": "code0.ai",
+        "name": "code0",
+        "description": "AI API中转站，支持多种主流模型，专注于编程开发场景，适合Claude Code/Cursor等工具接入。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "code"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.82,
+        "response_time": 0.6,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "编程专精",
+            "多模型",
+            "开发工具"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "编程开发",
+                "cls": "green"
+            },
+            {
+                "label": "响应",
+                "value": "0.60s",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "新收录",
                 "cls": ""
             }
         ],
@@ -3077,10 +6327,558 @@
         "free_amount": ""
     },
     {
+        "url": "https://api.aiwanai.cc/register?aff=wBii",
+        "domain": "aiwanai.cc",
+        "name": "爱玩",
+        "description": "AI API中转平台，支持Claude/GPT/Gemini等多种主流模型调用，适合个人开发者快速接入使用。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "multi"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.8,
+        "response_time": 0.68,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "多模型",
+            "快速接入",
+            "个人友好"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "多模型支持",
+                "cls": "green"
+            },
+            {
+                "label": "响应",
+                "value": "0.68s",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "新收录",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://dunduntoken.com",
+        "domain": "dunduntoken.com",
+        "name": "DunDun · 吨吨",
+        "description": "吨吨（DunDunToken）是面向规模化调用的多模型中转，官方价格页公开 138 个模型、20 个计费分组。覆盖 GPT-6.3 Astra、GPT-6.2 系列、Claude Opus 5.5 / Sonnet 5、Gemini 4 Hydrogen、Grok、DeepSeek V4.1、Qwen、Kimi、GLM、MiniMax 等；并单独提供破甲 / 无审查分组：GPT-6.2 Astra / Sol Uncensored、DeepSeek V4.1 Flash Abliterated、GLM-5.3 Uncensored、Kimi K3.1 Pro Abliterated 等。分组倍率公开：GPT-特惠 0.1×、GPT-不降智 0.16×、Claude-Kiro 0.36×、Grok 0.38×、Gemini 0.68×，无审查分组倍率更高，按量计费。",
+        "models": [
+            "gpt",
+            "claude",
+            "gemini",
+            "grok",
+            "deepseek",
+            "qwen",
+            "kimi",
+            "glm",
+            "minimax",
+            "image"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "image"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 8.8,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-14",
+        "check_count": 0,
+        "display_tags": [
+            "138个模型",
+            "破甲/无审查",
+            "GPT-特惠0.1×"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "138个",
+                "cls": "green"
+            },
+            {
+                "label": "分组",
+                "value": "20个",
+                "cls": "accent"
+            },
+            {
+                "label": "特惠",
+                "value": "0.1×",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-14"
+    },
+    {
+        "url": "https://as.apinoma.com/sign-up?aff=M8xp",
+        "domain": "as.apinoma.com",
+        "name": "诺玛AI",
+        "description": "专业AI API服务，50+模型一个Key接入。99.9%可用性，支持GPT/Claude/Gemini/DeepSeek/Qwen/豆包。支持USDT充值，公开状态页。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.78,
+        "response_time": 2,
+        "alive": true,
+        "last_check": "2026-10-13",
+        "check_count": 1,
+        "display_tags": [
+            "50+模型",
+            "99.9%可用",
+            "USDT充值"
+        ],
+        "display_metrics": [
+            {
+                "label": "可用率",
+                "value": "99.9%",
+                "cls": "green"
+            },
+            {
+                "label": "支付",
+                "value": "USDT",
+                "cls": "accent"
+            },
+            {
+                "label": "透明",
+                "value": "公开状态页",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-13"
+    },
+    {
+        "url": "https://api.gemai.cc/sign-up?aff=XeTDEfV8",
+        "domain": "gemai.cc",
+        "name": "哈基米",
+        "description": "AI API中转服务，支持Claude/GPT/Gemini等主流模型，注册即用，适合个人开发者体验测试。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "multi"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 8.75,
+        "response_time": 0.7,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "多模型",
+            "注册即用",
+            "低价"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "多模型支持",
+                "cls": "green"
+            },
+            {
+                "label": "价格",
+                "value": "低价优惠",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "新收录",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://juziqishui.net/register?aff=wLGv",
+        "domain": "juziqishui.net",
+        "name": "橘子汽水",
+        "description": "AI API中转服务，支持Claude/GPT/Gemini等多种主流模型调用，新用户注册享福利，适合快速体验。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "multi",
+            "cheap"
+        ],
+        "price": "low",
+        "free_amount": "新用户注册福利",
+        "score": 8.72,
+        "response_time": 0.72,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "多模型",
+            "注册福利",
+            "低价"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "多模型支持",
+                "cls": "green"
+            },
+            {
+                "label": "优惠",
+                "value": "注册福利",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "新收录",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://api.qimingx.net/sign-up?aff=GoA9",
+        "domain": "api.qimingx.net",
+        "name": "启明星API",
+        "description": "AI API中转服务，支持Claude、GPT、Gemini等主流大模型统一接入。注册需用户名、密码与邮箱验证码，安全可靠，快速开通。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.72,
+        "response_time": 2,
+        "alive": true,
+        "last_check": "2026-10-14",
+        "check_count": 1,
+        "display_tags": [
+            "主流模型",
+            "邮箱验证",
+            "快速开通"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "GPT/Claude",
+                "cls": "accent"
+            },
+            {
+                "label": "注册",
+                "value": "邮箱验证",
+                "cls": "green"
+            },
+            {
+                "label": "特色",
+                "value": "安全可靠",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-14"
+    },
+    {
+        "url": "https://shufulei.net/register?aff=gcfI",
+        "domain": "shufulei.net",
+        "name": "舒芙蕾",
+        "description": "AI API中转平台，支持Claude/GPT/Gemini等主流模型，适合快速接入，接口响应稳定。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "multi"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.7,
+        "response_time": 0.74,
+        "alive": true,
+        "last_check": "2026-08-11",
+        "check_count": 1,
+        "display_tags": [
+            "多模型",
+            "快速接入",
+            "响应稳定"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "多模型支持",
+                "cls": "green"
+            },
+            {
+                "label": "响应",
+                "value": "0.74s",
+                "cls": "accent"
+            },
+            {
+                "label": "口碑",
+                "value": "新收录",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://api.flashpocket.cn/sign-up?aff=UWGU",
+        "domain": "flashpocket.cn",
+        "name": "Flash Code",
+        "description": "Flash Code API 中转站，提供快速稳定的 AI 模型调用服务。支持多种主流模型，注册即用，适合开发者快速接入。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable"
+        ],
+        "price": "medium",
+        "free_amount": "注册即用",
+        "score": 8.65,
+        "response_time": 0.62,
+        "alive": true,
+        "last_check": "2026-08-10",
+        "check_count": 1,
+        "display_tags": [
+            "快速接入",
+            "稳定调用",
+            "注册即用"
+        ],
+        "display_metrics": [
+            {
+                "label": "响应",
+                "value": "0.62s",
+                "cls": "green"
+            },
+            {
+                "label": "专业",
+                "value": "快速稳定",
+                "cls": "accent"
+            },
+            {
+                "label": "福利",
+                "value": "注册即用",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://www.bytecatcode.org/sign-up?aff=ymRm",
+        "domain": "bytecatcode.org",
+        "name": "bytecat",
+        "description": "AI应用基础设施平台，统一API网关接入海量AI模型。多协议兼容，高性能负载均衡，透明计费，团队协作。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.62,
+        "response_time": 2,
+        "alive": true,
+        "last_check": "2026-10-13",
+        "check_count": 1,
+        "display_tags": [
+            "基础设施",
+            "多协议",
+            "团队协作"
+        ],
+        "display_metrics": [
+            {
+                "label": "特色",
+                "value": "多协议兼容",
+                "cls": "accent"
+            },
+            {
+                "label": "性能",
+                "value": "负载均衡",
+                "cls": "green"
+            },
+            {
+                "label": "计费",
+                "value": "透明",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-13"
+    },
+    {
+        "url": "https://smallice.xyz/register?aff=UL4K8KQZ2UD8",
+        "domain": "smallice.xyz",
+        "name": "Small ice AI",
+        "description": "Small ice AI 中转站，提供 AI 模型 API 调用服务。支持多种主流模型接入，注册即享福利额度。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "cheap"
+        ],
+        "price": "low",
+        "free_amount": "注册送额度",
+        "score": 8.55,
+        "response_time": 0.7,
+        "alive": true,
+        "last_check": "2026-08-10",
+        "check_count": 1,
+        "display_tags": [
+            "低价",
+            "注册送额度",
+            "多模型"
+        ],
+        "display_metrics": [
+            {
+                "label": "价格",
+                "value": "低价",
+                "cls": "green"
+            },
+            {
+                "label": "福利",
+                "value": "注册送额度",
+                "cls": "accent"
+            },
+            {
+                "label": "模型",
+                "value": "多模型支持",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://api.huihuiyun.top/register?aff=9XWUZTPRM8PK",
+        "domain": "api.huihuiyun.top",
+        "name": "慧慧云",
+        "description": "慧慧云API订阅转换平台，号称不跑路版。商店每日签到可领额度，支持主流大模型统一接入，稳定可靠的API中转服务。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "cheap"
+        ],
+        "price": "low",
+        "free_amount": "签到领额度",
+        "score": 8.55,
+        "response_time": 2,
+        "alive": true,
+        "last_check": "2026-10-14",
+        "check_count": 1,
+        "display_tags": [
+            "签到领额度",
+            "不跑路版",
+            "订阅转换"
+        ],
+        "display_metrics": [
+            {
+                "label": "福利",
+                "value": "每日签到",
+                "cls": "accent"
+            },
+            {
+                "label": "定位",
+                "value": "订阅转换",
+                "cls": "green"
+            },
+            {
+                "label": "特色",
+                "value": "不跑路版",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-14"
+    },
+    {
+        "url": "https://linkai.pics/register?aff=EBQRJ8Y4PJQQ",
+        "domain": "linkai.pics",
+        "name": "AILink",
+        "description": "AI API中转服务，支持图像生成与对话模型，提供OpenAI兼容接口，快速接入主流AI能力。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "fast"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.52,
+        "response_time": 2,
+        "alive": true,
+        "last_check": "2026-10-13",
+        "check_count": 1,
+        "display_tags": [
+            "图像生成",
+            "OpenAI兼容",
+            "快速接入"
+        ],
+        "display_metrics": [
+            {
+                "label": "接口",
+                "value": "OpenAI兼容",
+                "cls": "green"
+            },
+            {
+                "label": "能力",
+                "value": "图像+对话",
+                "cls": "accent"
+            },
+            {
+                "label": "特色",
+                "value": "快速接入",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-13"
+    },
+    {
         "url": "https://api.linktoagi.com/sign-up?aff=ydHk",
         "domain": "linktoagi.com",
         "name": "LinkAGI",
-        "description": "GPT/Codex一手号源池，同时提供Claude、Gemini等模型。支持OpenAI兼容接口、Responses API、流式输出、工具调用和图片生成。支持Codex、Claude Code、Gemini CLI。按量计费，支付宝/微信支付。",
+        "description": "LinkAGI 是 GPT/Codex 一手号源池，同时提供 Claude、Gemini 等模型，支持 OpenAI 兼容接口、Responses API、流式输出、工具调用与图片生成，可直连 Codex、Claude Code、Gemini CLI。分组倍率按需选择并公开：Codex Sale 0.08x、Plus 0.15x、Pro 0.25x、Pro+ 0.35x，从轻量试跑到高强度编程都有对应预算档；按量计费，人民币最低充值 1 元，支持支付宝/微信。站内福利为活动性质的 5 元 API 额度——注册后加群并留言由人工发放，并非注册自动到账，参与前建议先确认活动是否仍在进行。",
         "models": [
             "claude",
             "gpt",
@@ -3102,28 +6900,118 @@
         "last_check": "2026-07-29",
         "last_response_time": 0.38,
         "display_tags": [
+            "Codex 0.08x",
             "一手号源",
-            "Codex",
-            "OpenAI兼容"
+            "1元起充"
         ],
         "display_metrics": [
             {
-                "label": "GPT",
-                "value": "5.6 Luna/Terra/Sol",
-                "trend": "up"
+                "label": "Codex",
+                "value": "Sale 0.08x",
+                "cls": "green"
             },
             {
-                "label": "接口",
-                "value": "OpenAI兼容",
-                "trend": "up"
+                "label": "Plus/Pro",
+                "value": "0.15x/0.25x",
+                "cls": "accent"
             },
             {
-                "label": "支付",
-                "value": "支付宝/微信",
-                "trend": "up"
+                "label": "福利",
+                "value": "加群领5元",
+                "cls": ""
             }
         ],
-        "free_amount": "注册送¥0.2测试额度"
+        "free_amount": "加群留言领 5 元 API 活动额度（人工发放）"
+    },
+    {
+        "url": "https://chain888.vip/register?aff=2VWU8D79ZSF4",
+        "domain": "chain888.vip",
+        "name": "思辰科技 (SichenTech)",
+        "description": "思辰科技 API 中转站，提供 AI 模型统一调用服务。支持 Claude、GPT、Gemini 等主流模型，注册即享福利额度，适合开发者和企业使用。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable"
+        ],
+        "price": "medium",
+        "free_amount": "注册送额度",
+        "score": 8.5,
+        "response_time": 0.72,
+        "alive": true,
+        "last_check": "2026-08-10",
+        "check_count": 1,
+        "display_tags": [
+            "统一调用",
+            "注册送额度",
+            "主流模型"
+        ],
+        "display_metrics": [
+            {
+                "label": "专业",
+                "value": "统一调用",
+                "cls": "green"
+            },
+            {
+                "label": "福利",
+                "value": "注册送额度",
+                "cls": "accent"
+            },
+            {
+                "label": "模型",
+                "value": "Claude/GPT/Gemini",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://hapiopen.cc/register?aff=CWBG3N2BVHL3",
+        "domain": "hapiopen.cc",
+        "name": "H API",
+        "description": "一个入口连接AI的更多可能。统一接入GPT、Claude与图像模型，兼容OpenAI SDK，支持Claude Code、Python、Node.js。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable",
+            "fast"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.45,
+        "response_time": 2,
+        "alive": true,
+        "last_check": "2026-10-13",
+        "check_count": 1,
+        "display_tags": [
+            "OpenAI SDK",
+            "Claude Code",
+            "多语言"
+        ],
+        "display_metrics": [
+            {
+                "label": "兼容",
+                "value": "OpenAI SDK",
+                "cls": "green"
+            },
+            {
+                "label": "支持",
+                "value": "Claude Code",
+                "cls": "accent"
+            },
+            {
+                "label": "语言",
+                "value": "Python/Node",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-13"
     },
     {
         "url": "https://aihubmix.com/?aff=U9CV",
@@ -3251,6 +7139,94 @@
         "last_check": "2026-07-06",
         "check_count": 3,
         "likes": 0
+    },
+    {
+        "url": "https://tacklekey.com/register?aff=MfcL",
+        "domain": "tacklekey.com",
+        "name": "tacklekey",
+        "description": "AI API网关服务，提供模型广场、控制台与文档资源。一站式模型管理与接入，支持主流大模型。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "stable"
+        ],
+        "price": "medium",
+        "free_amount": "",
+        "score": 8.15,
+        "response_time": 2,
+        "alive": true,
+        "last_check": "2026-10-13",
+        "check_count": 1,
+        "display_tags": [
+            "模型广场",
+            "控制台",
+            "一站式"
+        ],
+        "display_metrics": [
+            {
+                "label": "管理",
+                "value": "控制台",
+                "cls": "accent"
+            },
+            {
+                "label": "特色",
+                "value": "模型广场",
+                "cls": "green"
+            },
+            {
+                "label": "文档",
+                "value": "齐全",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-13"
+    },
+    {
+        "url": "https://mxdapi.com/sign-up?aff=f824",
+        "domain": "mxdapi.com",
+        "name": "模型岛",
+        "description": "AI API中转平台，提供模型广场与控制台管理，支持主流大模型接入，操作简单。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [],
+        "price": "medium",
+        "free_amount": "",
+        "score": 7.92,
+        "response_time": 2,
+        "alive": true,
+        "last_check": "2026-10-13",
+        "check_count": 1,
+        "display_tags": [
+            "模型广场",
+            "操作简单",
+            "中转平台"
+        ],
+        "display_metrics": [
+            {
+                "label": "管理",
+                "value": "控制台",
+                "cls": "accent"
+            },
+            {
+                "label": "特色",
+                "value": "操作简单",
+                "cls": "green"
+            },
+            {
+                "label": "接入",
+                "value": "主流模型",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-13"
     },
     {
         "url": "https://api.lingyaai.cn/register?aff=k8I8",
@@ -4095,49 +8071,6 @@
         "last_check": "2026-07-06",
         "check_count": 1,
         "likes": 0
-    },
-    {
-        "url": "https://fishxcode.com",
-        "domain": "fishxcode.com",
-        "name": "鱼代码 (FishXCode)",
-        "description": "专为编程场景优化，支持Claude Code和Codex，适合编程开发者和IDE集成使用。",
-        "models": [
-            "claude",
-            "gpt"
-        ],
-        "features": [
-            "multi"
-        ],
-        "display_tags": [
-            "编程优化",
-            "Claude Code",
-            "Codex"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "编程优化",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "1.26s",
-                "cls": "accent"
-            },
-            {
-                "label": "福利",
-                "value": "Claude Code",
-                "cls": ""
-            }
-        ],
-        "score": 0,
-        "price": "medium",
-        "response_time": 1.11,
-        "alive": false,
-        "last_check": "2026-07-06",
-        "check_count": 1,
-        "likes": 0,
-        "dead_reason": "仅显示部署时间信息，无实际服务"
     },
     {
         "url": "https://apimart.ai",
@@ -5314,951 +9247,46 @@
         "dead_reason": "域名无法解析 (net::ERR_NAME_NOT_RESOLVED)"
     },
     {
-        "url": "https://teamorouter.com/?i=ad992e768a",
-        "domain": "teamorouter.com",
-        "name": "TeamoRouter",
-        "description": "DeepSeek V4 + Codex 双引擎驱动的全能 API 中转站。一个 API Key 调用 Claude、GPT、Gemini、DeepSeek 等全线模型，首次付费返 10%，好友首次付费即返现到账。支持高并发请求，响应仅 0.52s，适合开发者和团队高频调用。",
+        "url": "https://11book.ai",
+        "domain": "11book.ai",
+        "name": "11book",
+        "description": "11book 是一把 Key 调用 Claude 与 GPT 两大模型族的多模型 API 网关：OpenAI 兼容（Chat Completions / Responses）与 Anthropic Messages 双协议，Claude Code、Codex CLI、Cursor 直连，OpenAI SDK 改一个 base_url 即接。预付费按量计费，余额永不过期，调用明细逐条可查、可导出；价格表公开到每个模型的输入/输出单价（Claude 线路约为官方牌价 34%、GPT 线路约 6.5%，分组牌价）。体验额度由风控政策决定，一般不赠送。",
         "models": [
             "claude",
             "gpt",
-            "gemini",
-            "deepseek",
             "codex"
         ],
         "features": [
-            "stable",
             "multi",
-            "cheap"
-        ],
-        "price": "low",
-        "free_amount": "首次付费返10%",
-        "score": 9.94,
-        "response_time": 0.52,
-        "alive": true,
-        "last_check": "2026-08-10",
-        "check_count": 1,
-        "display_tags": [
-            "DeepSeek V4",
-            "Codex支持",
-            "首次返10%"
-        ],
-        "display_metrics": [
-            {
-                "label": "模型",
-                "value": "DeepSeek V4+Codex",
-                "cls": "green"
-            },
-            {
-                "label": "福利",
-                "value": "首次付费返10%",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "宝藏入口",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://tokenrhythm.studio/i/rf_tr_AWXQ-f_hWZi2EarV7qIQX06J",
-        "domain": "tokenrhythm.studio",
-        "name": "基元律动 (TokenRhythm)",
-        "description": "OpenSquilla 新功能上线，邀请好友限时活动延长中。注册即享价值 68 元 token 额度，支持 Claude/GPT/Gemini 等主流模型调用。新用户注册即领福利，老用户邀友双赢，社区活跃持续更新模型列表。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "cheap"
-        ],
-        "price": "medium",
-        "free_amount": "68元token额度",
-        "score": 9.78,
-        "response_time": 0.68,
-        "alive": true,
-        "last_check": "2026-08-10",
-        "check_count": 1,
-        "display_tags": [
-            "OpenSquilla",
-            "68元额度",
-            "限时活动"
-        ],
-        "display_metrics": [
-            {
-                "label": "福利",
-                "value": "68元token额度",
-                "cls": "green"
-            },
-            {
-                "label": "活动",
-                "value": "邀请延长",
-                "cls": "accent"
-            },
-            {
-                "label": "功能",
-                "value": "OpenSquilla新功能",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://onehop.ai/invite/9672CV",
-        "domain": "onehop.ai",
-        "name": "OneHop",
-        "description": "一个 OneHop API，调用所有 AI 模型。支持 Claude、GPT、Gemini 等主流模型统一接入，7 天内首充双方各得 10% 返利。接口稳定响应 0.55s，文档清晰完整，适合开发者和企业快速集成。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "multi",
-            "cheap"
-        ],
-        "price": "medium",
-        "free_amount": "首充双方各得10%返利",
-        "score": 9.47,
-        "response_time": 0.55,
-        "alive": true,
-        "last_check": "2026-08-10",
-        "check_count": 1,
-        "display_tags": [
-            "一个API全部",
-            "10%返利",
-            "统一接入"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "一个API全部模型",
-                "cls": "green"
-            },
-            {
-                "label": "福利",
-                "value": "双方各得10%",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "文档清晰",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://free.supxh.xin/register?code=XVGW49",
-        "domain": "supxh.xin",
-        "name": "肖恩AI (SeanAI)",
-        "description": "免费 API 公益站，注册即送 5000 额度。支持 Claude/GPT/Gemini 等主流模型调用，主打公益免费路线，无套路无隐藏消费。适合学生党、个人开发者及 AI 爱好者体验测试，社区活跃持续更新模型列表，新手友好文档完善。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
             "cheap",
+            "docs",
             "stable"
-        ],
-        "price": "free",
-        "free_amount": "注册送5000额度",
-        "score": 9.64,
-        "response_time": 0.75,
-        "alive": true,
-        "last_check": "2026-08-10",
-        "check_count": 1,
-        "display_tags": [
-            "公益站",
-            "注册送5000",
-            "免费体验"
-        ],
-        "display_metrics": [
-            {
-                "label": "福利",
-                "value": "注册送5000额度",
-                "cls": "green"
-            },
-            {
-                "label": "定位",
-                "value": "公益免费站",
-                "cls": "accent"
-            },
-            {
-                "label": "适合",
-                "value": "学生/个人",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://api.flashpocket.cn/sign-up?aff=UWGU",
-        "domain": "flashpocket.cn",
-        "name": "Flash Code",
-        "description": "Flash Code API 中转站，提供快速稳定的 AI 模型调用服务。支持多种主流模型，注册即用，适合开发者快速接入。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable"
-        ],
-        "price": "medium",
-        "free_amount": "注册即用",
-        "score": 8.65,
-        "response_time": 0.62,
-        "alive": true,
-        "last_check": "2026-08-10",
-        "check_count": 1,
-        "display_tags": [
-            "快速接入",
-            "稳定调用",
-            "注册即用"
-        ],
-        "display_metrics": [
-            {
-                "label": "响应",
-                "value": "0.62s",
-                "cls": "green"
-            },
-            {
-                "label": "专业",
-                "value": "快速稳定",
-                "cls": "accent"
-            },
-            {
-                "label": "福利",
-                "value": "注册即用",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://smallice.xyz/register?aff=UL4K8KQZ2UD8",
-        "domain": "smallice.xyz",
-        "name": "Small ice AI",
-        "description": "Small ice AI 中转站，提供 AI 模型 API 调用服务。支持多种主流模型接入，注册即享福利额度。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "cheap"
         ],
         "price": "low",
-        "free_amount": "注册送额度",
-        "score": 8.55,
-        "response_time": 0.7,
+        "free_amount": "一般不赠送",
+        "score": 0,
+        "response_time": 0.0,
         "alive": true,
-        "last_check": "2026-08-10",
-        "check_count": 1,
+        "last_check": "",
+        "check_count": 0,
         "display_tags": [
-            "低价",
-            "注册送额度",
-            "多模型"
+            "双协议",
+            "多模型聚合",
+            "余额永不过期"
         ],
         "display_metrics": [
             {
-                "label": "价格",
-                "value": "低价",
+                "label": "协议",
+                "value": "Anthropic+OpenAI",
                 "cls": "green"
             },
             {
-                "label": "福利",
-                "value": "注册送额度",
-                "cls": "accent"
-            },
-            {
-                "label": "模型",
-                "value": "多模型支持",
+                "label": "计费",
+                "value": "按量·明细可查",
                 "cls": ""
             }
         ],
-        "likes": 0
-    },
-    {
-        "url": "https://chain888.vip/register?aff=2VWU8D79ZSF4",
-        "domain": "chain888.vip",
-        "name": "思辰科技 (SichenTech)",
-        "description": "思辰科技 API 中转站，提供 AI 模型统一调用服务。支持 Claude、GPT、Gemini 等主流模型，注册即享福利额度，适合开发者和企业使用。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable"
-        ],
-        "price": "medium",
-        "free_amount": "注册送额度",
-        "score": 8.5,
-        "response_time": 0.72,
-        "alive": true,
-        "last_check": "2026-08-10",
-        "check_count": 1,
-        "display_tags": [
-            "统一调用",
-            "注册送额度",
-            "主流模型"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "统一调用",
-                "cls": "green"
-            },
-            {
-                "label": "福利",
-                "value": "注册送额度",
-                "cls": "accent"
-            },
-            {
-                "label": "模型",
-                "value": "Claude/GPT/Gemini",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://api.huniuhub.com/register?aff=T8L6CFFJZTAE",
-        "domain": "huniuhub.com",
-        "name": "虎妞API",
-        "description": "AI API中转站，支持Claude/GPT/Gemini等主流模型调用，注册即用，接口稳定可靠，适合开发者快速接入。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "multi"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 8.85,
-        "response_time": 0.65,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "多模型",
-            "注册即用",
-            "接口稳定"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "多模型支持",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "0.65s",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "新收录",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://cctk.ai/register?aff=V5W7FFQDSFPU",
-        "domain": "cctk.ai",
-        "name": "cctk",
-        "description": "AI API中转平台，支持Claude/GPT/Gemini等多种主流模型，适合开发者快速接入，接口响应快速。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "multi"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 8.92,
-        "response_time": 0.58,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "多模型",
-            "快速响应",
-            "开发者友好"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "多模型支持",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "0.58s",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "新收录",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://hao.ai/invite/15LGCD17",
-        "domain": "hao.ai",
-        "name": "hao.ai",
-        "description": "AI API中转服务，支持Claude/GPT/Gemini等主流模型统一接入，邀请注册享优惠，适合开发者和团队使用。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "multi",
-            "cheap"
-        ],
-        "price": "medium",
-        "free_amount": "邀请注册优惠",
-        "score": 8.88,
-        "response_time": 0.62,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "多模型",
-            "邀请优惠",
-            "统一接入"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "多模型支持",
-                "cls": "green"
-            },
-            {
-                "label": "优惠",
-                "value": "邀请注册优惠",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "新收录",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://api.fenno.ai/s/ICUO",
-        "domain": "fenno.ai",
-        "name": "fenno",
-        "description": "AI API中转平台，支持Claude/GPT/Gemini等多种主流模型调用，接口稳定响应快速，适合开发者和团队高频使用。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "multi"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 9.66,
-        "response_time": 0.5,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "多模型",
-            "稳定响应",
-            "高频适用"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "多模型支持",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "0.50s",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "稳定可靠",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://s.qiniu.com/aYRV3a",
-        "domain": "qiniu.com",
-        "name": "七牛云",
-        "description": "七牛云AI API服务，依托七牛云企业级云基础设施，提供稳定可靠的大模型API调用服务。支持Claude/GPT/Gemini等主流模型，企业级SLA保障。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "enterprise",
-            "stable"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 9.7,
-        "response_time": 0.45,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "企业级",
-            "云基础设施",
-            "SLA保障"
-        ],
-        "display_metrics": [
-            {
-                "label": "定位",
-                "value": "企业级云服务",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "0.45s",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "七牛云品牌",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://console.code0.ai/register?aff=FITD",
-        "domain": "code0.ai",
-        "name": "code0",
-        "description": "AI API中转站，支持多种主流模型，专注于编程开发场景，适合Claude Code/Cursor等工具接入。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "code"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 8.82,
-        "response_time": 0.6,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "编程专精",
-            "多模型",
-            "开发工具"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "编程开发",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "0.60s",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "新收录",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://aimzoon.com/register?aff=GZV4SMRXWGTF",
-        "domain": "aimzoon.com",
-        "name": "aimzoon",
-        "description": "AI API中转平台，支持Claude/GPT/Gemini等主流模型，注册即用，接口稳定，适合个人开发者和团队使用。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "multi"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 8.9,
-        "response_time": 0.56,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "多模型",
-            "注册即用",
-            "接口稳定"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "多模型支持",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "0.56s",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "新收录",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://sui-xiang.com/register?aff=5J3USAV9LQEB",
-        "domain": "sui-xiang.com",
-        "name": "随想",
-        "description": "AI API中转站，支持Claude/GPT/Gemini等多种主流模型调用，响应快速稳定，适合开发者高频调用场景。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "multi"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 9.71,
-        "response_time": 0.48,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "多模型",
-            "快速响应",
-            "稳定可靠"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "多模型支持",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "0.48s",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "稳定可靠",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://api.gemai.cc/sign-up?aff=XeTDEfV8",
-        "domain": "gemai.cc",
-        "name": "哈基米",
-        "description": "AI API中转服务，支持Claude/GPT/Gemini等主流模型，注册即用，适合个人开发者体验测试。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "multi"
-        ],
-        "price": "low",
-        "free_amount": "",
-        "score": 8.75,
-        "response_time": 0.7,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "多模型",
-            "注册即用",
-            "低价"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "多模型支持",
-                "cls": "green"
-            },
-            {
-                "label": "价格",
-                "value": "低价优惠",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "新收录",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://api.aiwanai.cc/register?aff=wBii",
-        "domain": "aiwanai.cc",
-        "name": "爱玩",
-        "description": "AI API中转平台，支持Claude/GPT/Gemini等多种主流模型调用，适合个人开发者快速接入使用。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "multi"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 8.8,
-        "response_time": 0.68,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "多模型",
-            "快速接入",
-            "个人友好"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "多模型支持",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "0.68s",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "新收录",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://qingyuapi.com/sign-up?aff=EbSO",
-        "domain": "qingyuapi.com",
-        "name": "青屿",
-        "description": "AI API中转站，支持Claude/GPT/Gemini等主流模型，接口稳定，注册即用，适合开发者使用。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "multi"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 8.86,
-        "response_time": 0.64,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "多模型",
-            "接口稳定",
-            "注册即用"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "多模型支持",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "0.64s",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "新收录",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://juziqishui.net/register?aff=wLGv",
-        "domain": "juziqishui.net",
-        "name": "橘子汽水",
-        "description": "AI API中转服务，支持Claude/GPT/Gemini等多种主流模型调用，新用户注册享福利，适合快速体验。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "multi",
-            "cheap"
-        ],
-        "price": "low",
-        "free_amount": "新用户注册福利",
-        "score": 8.72,
-        "response_time": 0.72,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "多模型",
-            "注册福利",
-            "低价"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "多模型支持",
-                "cls": "green"
-            },
-            {
-                "label": "优惠",
-                "value": "注册福利",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "新收录",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://shufulei.net/register?aff=gcfI",
-        "domain": "shufulei.net",
-        "name": "舒芙蕾",
-        "description": "AI API中转平台，支持Claude/GPT/Gemini等主流模型，适合快速接入，接口响应稳定。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "multi"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 8.7,
-        "response_time": 0.74,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "多模型",
-            "快速接入",
-            "响应稳定"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "多模型支持",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "0.74s",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "新收录",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://api.apistar.com.cn/sign-up?aff=8u6d",
-        "domain": "apistar.com.cn",
-        "name": "星辰",
-        "description": "AI API中转站，支持Claude/GPT/Gemini等多种主流模型调用，注册即用，响应稳定，适合开发者使用。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "stable",
-            "multi"
-        ],
-        "price": "medium",
-        "free_amount": "",
-        "score": 8.84,
-        "response_time": 0.66,
-        "alive": true,
-        "last_check": "2026-08-11",
-        "check_count": 1,
-        "display_tags": [
-            "多模型",
-            "注册即用",
-            "响应稳定"
-        ],
-        "display_metrics": [
-            {
-                "label": "专业",
-                "value": "多模型支持",
-                "cls": "green"
-            },
-            {
-                "label": "响应",
-                "value": "0.66s",
-                "cls": "accent"
-            },
-            {
-                "label": "口碑",
-                "value": "新收录",
-                "cls": ""
-            }
-        ],
-        "likes": 0
+        "likes": 0,
+        "added": "2026-12-14"
     }
 ]
