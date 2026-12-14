@@ -1598,6 +1598,54 @@
         "added": "2026-11-21"
     },
     {
+        "url": "https://www.cscxigua.com/?invite=FRD07354CC8761CED9#register",
+        "domain": "cscxigua.com",
+        "name": "水果 API",
+        "description": "水果 API 是面向个人与团队的多模型中转站，一个密钥接入 Claude、GPT、Gemini、DeepSeek 等主流模型，OpenAI 兼容地址为 https://api.cscxigua.com/v1，站内提供 Claude Code、Cursor 等工具接入教程。注册送 ¥1 体验额度，DeepSeek 超省版可免费使用；按量付费，模型价格按每百万 token 公开对比；邀请好友充值可获 5% 返利，退款按原比例扣回。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini",
+            "deepseek"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "docs"
+        ],
+        "price": "low",
+        "free_amount": "注册送¥1",
+        "score": 9.58,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-14",
+        "check_count": 0,
+        "display_tags": [
+            "注册送¥1",
+            "邀请返5%",
+            "免费DeepSeek"
+        ],
+        "display_metrics": [
+            {
+                "label": "福利",
+                "value": "送¥1",
+                "cls": "green"
+            },
+            {
+                "label": "返利",
+                "value": "5%",
+                "cls": "accent"
+            },
+            {
+                "label": "接入",
+                "value": "Claude Code",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-14"
+    },
+    {
         "url": "https://coderplan.ai/register?aff=9liD",
         "domain": "coderplan.ai",
         "name": "CoderPlan",
@@ -6087,6 +6135,54 @@
         "likes": 0
     },
     {
+        "url": "https://superai.sbs/register?aff=HUUBXME3EUER",
+        "domain": "superai.sbs",
+        "name": "Superai",
+        "description": "SuperAI 是覆盖 115 个模型的 AI API 中转站，兼容 OpenAI 接口，支持 GPT、Claude、Gemini、DeepSeek 等主流系列，可接入 Claude Code、Cursor 等客户端。公开最低倍率：GPT 0.06×、Claude 0.1×、DeepSeek 0.12×、Gemini 0.55×，按量计费；5 元起充，支持微信 / 支付宝，注册送 0.08 元体验额度，¥1 充值对应 1 元额度。站点成立于 2026 年 6 月 15 日，支持开发票，适合小额试用与长期调用。",
+        "models": [
+            "gpt",
+            "claude",
+            "gemini",
+            "deepseek"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "enterprise"
+        ],
+        "price": "low",
+        "free_amount": "注册送0.08元",
+        "score": 8.84,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-14",
+        "check_count": 0,
+        "display_tags": [
+            "115个模型",
+            "GPT 0.06×",
+            "注册送0.08元"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "115个",
+                "cls": "green"
+            },
+            {
+                "label": "倍率",
+                "value": "0.06×起",
+                "cls": "accent"
+            },
+            {
+                "label": "起充",
+                "value": "¥5",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-14"
+    },
+    {
         "url": "https://console.code0.ai/register?aff=FITD",
         "domain": "code0.ai",
         "name": "code0",
@@ -6227,6 +6323,60 @@
             }
         ],
         "likes": 0
+    },
+    {
+        "url": "https://dunduntoken.com",
+        "domain": "dunduntoken.com",
+        "name": "DunDun · 吨吨",
+        "description": "吨吨（DunDunToken）是面向规模化调用的多模型中转，官方价格页公开 138 个模型、20 个计费分组。覆盖 GPT-6.3 Astra、GPT-6.2 系列、Claude Opus 5.5 / Sonnet 5、Gemini 4 Hydrogen、Grok、DeepSeek V4.1、Qwen、Kimi、GLM、MiniMax 等；并单独提供破甲 / 无审查分组：GPT-6.2 Astra / Sol Uncensored、DeepSeek V4.1 Flash Abliterated、GLM-5.3 Uncensored、Kimi K3.1 Pro Abliterated 等。分组倍率公开：GPT-特惠 0.1×、GPT-不降智 0.16×、Claude-Kiro 0.36×、Grok 0.38×、Gemini 0.68×，无审查分组倍率更高，按量计费。",
+        "models": [
+            "gpt",
+            "claude",
+            "gemini",
+            "grok",
+            "deepseek",
+            "qwen",
+            "kimi",
+            "glm",
+            "minimax",
+            "image"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "image"
+        ],
+        "price": "low",
+        "free_amount": "",
+        "score": 8.8,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-14",
+        "check_count": 0,
+        "display_tags": [
+            "138个模型",
+            "破甲/无审查",
+            "GPT-特惠0.1×"
+        ],
+        "display_metrics": [
+            {
+                "label": "模型",
+                "value": "138个",
+                "cls": "green"
+            },
+            {
+                "label": "分组",
+                "value": "20个",
+                "cls": "accent"
+            },
+            {
+                "label": "特惠",
+                "value": "0.1×",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-14"
     },
     {
         "url": "https://as.apinoma.com/sign-up?aff=M8xp",
@@ -9048,5 +9198,52 @@
         "display_metrics": [],
         "likes": 0,
         "dead_reason": "域名无法解析 (net::ERR_NAME_NOT_RESOLVED)"
+    },
+    {
+        "url": "https://kunavo.com/?ref=HsGmqWxc",
+        "domain": "kunavo.com",
+        "name": "Kunavo",
+        "description": "Kunavo 是运营方自荐的独立 AI API 网关，OpenAI 兼容（Base URL：https://api.kunavo.com/v1），一个 Key + 预付余额即可调用 Claude、GPT 以及图像、视频、音频模型，无订阅，失败调用不计费，$10 起充。价格按模型分别报价，不设单一全站档位；以 2026 年 12 月 12 日的 Claude Sonnet 5.5 为例，每百万 token 输入 $1.40、输出 $7.00。接口清单同时列出聊天协议与模型，并提供异步视频任务接口说明。本站尚未独立评测，评分、响应时间与评测次数暂以 0 占位；可访问状态仅代表中文站点本次返回 HTTP 200，未做带密钥的在线推理或性能测试。",
+        "models": [
+            "claude",
+            "gpt",
+            "image",
+            "video"
+        ],
+        "features": [
+            "multi",
+            "docs"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 0,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-14",
+        "check_count": 0,
+        "display_tags": [
+            "运营方自荐",
+            "按模型报价",
+            "待独立评测"
+        ],
+        "display_metrics": [
+            {
+                "label": "计费",
+                "value": "按模型报价",
+                "cls": "green"
+            },
+            {
+                "label": "起充",
+                "value": "$10",
+                "cls": "accent"
+            },
+            {
+                "label": "状态",
+                "value": "待评测",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-14"
     }
 ]

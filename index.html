@@ -11391,7 +11391,7 @@
 
             const card = document.createElement('div');
 
-            const score = site.score ? Number(site.score) : 0;
+            const score = (site.score === 0 || site.score) ? Number(site.score) : null;
 
             // 前三名特殊类
             let rankClass = '';
@@ -11402,7 +11402,7 @@
             card.className = 'rank-card fade-in reveal' + rankClass;
 
             card.setAttribute('data-tags', tags);
-            card.setAttribute('data-score', score);
+            card.setAttribute('data-score', score === null ? 0 : score);
 
             // 去掉标签里的emoji
             function stripEmoji(text) {
@@ -11448,7 +11448,7 @@
 
                 <div class="rank-action">
 
-                    <div class="rank-score ${scoreClass}">${score ? score.toFixed(2) : '?.??'} <small>/10</small></div>
+                    <div class="rank-score ${scoreClass}">${score === null ? '?.??' : score.toFixed(2)} <small>/10</small></div>
 
                     <a href="${escapeHtml(site.url)}" target="_blank" class="btn btn-primary">立即访问</a>
 
@@ -12049,7 +12049,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         name: site.name || site.domain || '',
                         url: site.url,
                         description: cleanDescription(site.description, site.name || site.domain),
-                        score: site.score || 7.0,
+                        score: (site.score === undefined || site.score === null) ? 7.0 : site.score,
                         models: site.models || [],
                         features: site.features || [],
                         responseTime: site.response_time ? site.response_time.toFixed(2) + 's' : '?',

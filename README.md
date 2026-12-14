@@ -1,7 +1,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/国内访问-GitHub_Pages-blue?style=for-the-badge&logo=github" alt="Domestic"/>
   <img src="https://img.shields.io/badge/国际访问-Vercel-blue?style=for-the-badge&logo=vercel" alt="International"/>
-  <img src="https://img.shields.io/badge/收录平台-196+-green?style=for-the-badge" alt="Platforms"/>
+  <img src="https://img.shields.io/badge/收录平台-200+-green?style=for-the-badge" alt="Platforms"/>
   <img src="https://img.shields.io/badge/更新频率-每日-orange?style=for-the-badge" alt="Update Frequency"/>
   <img src="https://img.shields.io/badge/开源-YES-success?style=for-the-badge" alt="Open Source"/>
 </p>
@@ -131,7 +131,7 @@
 ```
 api-rank/
 ├── index.html              # 首页（Top 50 + 动态加载 + 广告位轮播 + 快速选站器 + 随机盲选 + 最新收录）
-├── all-stations.html       # 全部站点页面（196+，无数量限制）
+├── all-stations.html       # 全部站点页面（200+，无数量限制）
 ├── about.html              # 关于本站（介绍 + 使用指南 + 收藏提示）
 ├── tools.html              # 🔥 实用工具（自研AI工具 + 精选服务导航）
 ├── img-prompt.html         # 图片反推提示词工具（多格式输出 + 历史记录）
@@ -143,7 +143,7 @@ api-rank/
 ├── assets/
 │   └── notice.js           # 全站顶部提醒横幅（换域名/收藏提示）
 ├── data/
-│   ├── stations_info.json  # 主站点数据（196个，含added收录日期）
+│   ├── stations_info.json  # 主站点数据（200个，含added收录日期）
 │   ├── dead_sites.json     # 失效站点记录
 │   └── pending_stations.json # 待审核站点
 ├── api/                    # Cloudflare Workers 后端
@@ -217,8 +217,8 @@ wrangler deploy  # 部署Workers
 
 | 指标 | 数值 |
 |------|------|
-| 收录平台 | 196+ |
-| 有效站点 | 151 |
+| 收录平台 | 200+ |
+| 有效站点 | 155 |
 | 失效站点 | 26（动态交叉验证） |
 | 支持模型类型 | 7+（含绘画/视频） |
 | 评分范围 | 8.15 - 9.94 |
@@ -289,6 +289,13 @@ AI API中转站是聚合多家AI大模型API（如Claude、GPT、Gemini、DeepSe
 ---
 
 ## 📝 更新日志
+
+### v1.7.12 (2026-12-14)
+- ✅ 新增「水果 API」（9.58，#34）：一个密钥接入 Claude / GPT / Gemini / DeepSeek、注册送 ¥1、DeepSeek 超省版免费、邀请返 5%
+- ✅ 新增「Superai」（8.84，#132）：115 个模型、GPT 0.06× / Claude 0.1× / DeepSeek 0.12× / Gemini 0.55×、¥5 起充、注册送 0.08 元、支持开发票
+- ✅ 新增「DunDun · 吨吨」（8.80，#136）：138 个模型 / 20 个分组、含破甲无审查模型、GPT-特惠 0.1×
+- ✅ 新增「Kunavo」（评分 0，#200）：运营方自荐、按模型公开报价、待独立评测；评分 / 响应时间 / 评测次数以 0 占位
+- ✅ 收录总数 196 → 200，有效站点 151 → 155；全站按 score 降序重排
 
 ### v1.7.11 (2026-12-12)
 - ✅ 新增「LiteHub API」（9.30，#69）：GPT 系列中转、17 个模型（含 Image / 视频）、GPT-Pro 0.16×、¥10 起充 / 微信支付 / 支持退款、注册送 2 元、首充返 5%
