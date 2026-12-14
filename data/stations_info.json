@@ -9245,5 +9245,57 @@
         "display_metrics": [],
         "likes": 0,
         "dead_reason": "域名无法解析 (net::ERR_NAME_NOT_RESOLVED)"
+    },
+    {
+        "url": "https://origincoder.com/",
+        "domain": "origincoder.com",
+        "name": "OriginCoder",
+        "description": "OriginCoder 是运营方自荐的多模型 AI API 中转平台，提供海外（https://origincoder.com/）与国内（https://cn.origincoder.com/）双入口直连，兼容 OpenAI（/v1）与 Anthropic 协议，适配 Claude Code、Codex、Cursor 及标准 SDK。公开模型广场（/model-plaza 与无鉴权 JSON 接口 /api/v1/model-plaza）列示 43 个模型，涵盖 GPT、Claude、Gemini、Grok、DeepSeek、GLM、MiniMax 及图像模型；付费按量计费，GPT Pro 常用分组倍率 0.15×–0.35×（稳定 85 缓存 0.15× / 企业线路 0.25× / UltraFast 0.35×）。另长期提供仅限 deepseek-v4.1-flash 的免绑卡免预充 $0/$0 免费通道（共享容量，面向学生、过渡期开发者、独立开发者及初创团队，非全站免费）。本站尚未独立评测，评分、响应时间与评测次数暂以 0 占位。",
+        "models": [
+            "gpt",
+            "claude",
+            "gemini",
+            "grok",
+            "deepseek",
+            "glm",
+            "minimax",
+            "image"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "free"
+        ],
+        "price": "low",
+        "free_amount": "DeepSeek Flash 长期免费（仅指定模型）",
+        "score": 0,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-14",
+        "check_count": 0,
+        "display_tags": [
+            "运营方自荐",
+            "GPT 0.15×起",
+            "待独立评测"
+        ],
+        "display_metrics": [
+            {
+                "label": "倍率",
+                "value": "GPT 0.15×起",
+                "cls": "green"
+            },
+            {
+                "label": "免费通道",
+                "value": "DS Flash",
+                "cls": "accent"
+            },
+            {
+                "label": "状态",
+                "value": "待评测",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-14"
     }
 ]
