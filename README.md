@@ -84,11 +84,11 @@
 | 🥉 | **随想** | 9.86 | 隐私优先，逐字节原样转发，99.97%可用率 | [访问](https://sui-xiang.com/register?aff=5J3USAV9LQEB) |
 | 4 | **Right Code** | 9.84 | 专为编程设计，响应快(0.43s)，1元起充 | [访问](https://rightapi.ai/register?aff=56503380) |
 | 5 | **OpenOx** | 9.80 | 满血官方模型，订阅最低约0.43折起 | [访问](https://openox.tech/r/46525) |
-| 6 | **优创OPC-AI** | 9.79 | AI漫剧/短剧生产+统一API网关，九图与电商出图特价 | [访问](https://np.token6688.com/signup?ref=K73BVWS45FQ77ZQ2) |
-| 7 | **QCode.cc** | 9.78 | Anthropic+OpenAI 双协议端点，运行486天，官方价×1.0 | [访问](https://qcode.cc/?ref=QC68240BN5MS) |
-| 8 | **aruhub API** | 9.77 | 前沿模型聚合，分组计价低至0.1倍 | [访问](https://aruhub.com/sign-up?aff=kJbM) |
-| 9 | **a6api** | 9.75 | Token交易源头市场，3000+渠道，10x保真担保 | [访问](https://a6api.com/?auth=register&aff=AUyB) |
-| 10 | **肖恩AI** | 9.71 | 免费公益站，注册送5000额度，新手友好 | [访问](https://free.supxh.xin/register?code=XVGW49) |
+| 6 | **QCode.cc** | 9.78 | Anthropic+OpenAI 双协议端点，运行486天，官方价×1.0 | [访问](https://qcode.cc/?ref=QC68240BN5MS) |
+| 7 | **aruhub API** | 9.77 | 前沿模型聚合，分组计价低至0.1倍 | [访问](https://aruhub.com/sign-up?aff=kJbM) |
+| 8 | **a6api** | 9.75 | Token交易源头市场，3000+渠道，10x保真担保 | [访问](https://a6api.com/?auth=register&aff=AUyB) |
+| 9 | **apinebula** | 9.71 | 面向全球开发者的 AI 网关，支付宝充值，多模型统一接入 | [访问](https://api.yhlxj.ai/0gDuPn) |
+| 10 | **无限星河AI** | 9.69 | 覆盖92个主流模型，验真检测，自建号池多线路，官方5折 | [访问](https://infistar.ai/register?aff=E5A9B3X8&ref_source=link) |
 
 > 完整排名请访问 [国内网站](https://chenking-maker.github.io/api-rank/) 或 [国际网站](https://api-rank-lake.vercel.app) 查看
 
@@ -289,6 +289,11 @@ AI API中转站是聚合多家AI大模型API（如Claude、GPT、Gemini、DeepSe
 ---
 
 ## 📝 更新日志
+
+### v1.7.13 (2026-12-14)
+- ✅ apinebula 注册地址更新为 https://api.yhlxj.ai/0gDuPn（首页流量榜同步）
+- ✅ 评分调整：肖恩AI 9.71 → 9.65、优创OPC-AI 9.70 → 9.63、AI Mover 9.68 → 9.62
+- ✅ Top 10 更新：apinebula 升至 #9、无限星河AI 补入 #10，优创OPC-AI 与肖恩AI 退出前十
 
 ### v1.7.12 (2026-12-14)
 - ✅ 新增「水果 API」（9.58，#34）：一个密钥接入 Claude / GPT / Gemini / DeepSeek、注册送 ¥1、DeepSeek 超省版免费、邀请返 5%

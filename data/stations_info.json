@@ -386,53 +386,8 @@
         "added": "2026-10-26"
     },
     {
-        "url": "https://free.supxh.xin/register?code=XVGW49",
-        "domain": "supxh.xin",
-        "name": "肖恩AI (SeanAI)",
-        "description": "免费 API 公益站，注册即送 5000 额度。支持 Claude/GPT/Gemini 等主流模型调用，主打公益免费路线，无套路无隐藏消费。适合学生党、个人开发者及 AI 爱好者体验测试，社区活跃持续更新模型列表，新手友好文档完善。",
-        "models": [
-            "claude",
-            "gpt",
-            "gemini"
-        ],
-        "features": [
-            "cheap",
-            "stable"
-        ],
-        "price": "free",
-        "free_amount": "注册送5000额度",
-        "score": 9.71,
-        "response_time": 0.75,
-        "alive": true,
-        "last_check": "2026-08-10",
-        "check_count": 1,
-        "display_tags": [
-            "公益站",
-            "注册送5000",
-            "免费体验"
-        ],
-        "display_metrics": [
-            {
-                "label": "福利",
-                "value": "注册送5000额度",
-                "cls": "green"
-            },
-            {
-                "label": "定位",
-                "value": "公益免费站",
-                "cls": "accent"
-            },
-            {
-                "label": "适合",
-                "value": "学生/个人",
-                "cls": ""
-            }
-        ],
-        "likes": 0
-    },
-    {
-        "url": "https://apinebula.ai/0gDuPn",
-        "domain": "apinebula.ai",
+        "url": "https://api.yhlxj.ai/0gDuPn",
+        "domain": "api.yhlxj.ai",
         "name": "apinebula",
         "description": "面向全球开发者的AI API网关，支持支付宝充值，统一接入当前开放的主流AI模型。",
         "models": [
@@ -475,55 +430,6 @@
         ],
         "likes": 0,
         "added": "2026-10-13"
-    },
-    {
-        "url": "https://np.token6688.com/signup?ref=K73BVWS45FQ77ZQ2",
-        "domain": "np.token6688.com",
-        "name": "优创OPC-AI",
-        "description": "优创OPC-AI 是「AI 内容生产 + 统一 API 网关」一体的在线制作平台：一个账户即可进入可视化 AI 工作台、无限画布、模型市场与主流大模型 API，无需在多个站点之间来回切换。主打爆款 AI 漫剧与短剧生产，从故事创意、分镜剧本、角色设定到连续镜头可一次走完，也能生成 AI 真人爽剧与带货视频；出图侧提供九图批量特价与电商图特价，商品主图、详情图、口播素材可直接在工作台产出。API 侧为按量计费、价格透明可查，适合把生成能力接进自有系统或批量跑图跑视频；平台另有免费提示词课程与付费实战训练营，配社群答疑，新手也能从会用工具走到独立交付完整项目。",
-        "models": [
-            "image",
-            "gpt",
-            "claude",
-            "gemini",
-            "domestic"
-        ],
-        "features": [
-            "multi",
-            "fast",
-            "docs"
-        ],
-        "price": "unknown",
-        "free_amount": "",
-        "score": 9.7,
-        "response_time": 0.0,
-        "alive": true,
-        "last_check": "2026-11-26",
-        "check_count": 0,
-        "display_tags": [
-            "AI漫剧",
-            "九图特价",
-            "电商特价"
-        ],
-        "display_metrics": [
-            {
-                "label": "场景",
-                "value": "漫剧·短剧",
-                "cls": "green"
-            },
-            {
-                "label": "出图",
-                "value": "九图特价",
-                "cls": "accent"
-            },
-            {
-                "label": "电商",
-                "value": "电商特价",
-                "cls": ""
-            }
-        ],
-        "likes": 0,
-        "added": "2026-11-26"
     },
     {
         "url": "https://infistar.ai/register?aff=E5A9B3X8&ref_source=link",
@@ -571,54 +477,6 @@
         "last_check": "2026-07-06",
         "check_count": 3,
         "likes": 0
-    },
-    {
-        "url": "https://aimover.cc/register?aff=4MBD6JFQHZCT",
-        "domain": "aimover.cc",
-        "name": "AI Mover",
-        "description": "AI Mover 以「守护隐私，官方保真」为定位：一个 API 入口统一连接 OpenAI、Claude、xAI Grok 与 Google Gemini，支持 Codex 满血 Pro、Vertex 官逆等多种计费分组，OpenAI 兼容接口调用，全程 HTTPS 加密、密钥独立可控、对话不留存、调用明细可查。控制台展示季度接口可用率 99.9%，适合对数据隐私有明确要求的团队与个人。",
-        "models": [
-            "gpt",
-            "claude",
-            "gemini",
-            "grok"
-        ],
-        "features": [
-            "multi",
-            "stable",
-            "enterprise"
-        ],
-        "price": "unknown",
-        "free_amount": "",
-        "score": 9.68,
-        "response_time": 0.75,
-        "alive": true,
-        "last_check": "2026-10-24",
-        "check_count": 1,
-        "display_tags": [
-            "隐私优先",
-            "99.9%可用率",
-            "多计费分组"
-        ],
-        "display_metrics": [
-            {
-                "label": "可用率",
-                "value": "99.9%/季度",
-                "cls": "green"
-            },
-            {
-                "label": "分组",
-                "value": "Codex满血Pro等",
-                "cls": "accent"
-            },
-            {
-                "label": "隐私",
-                "value": "对话不留存",
-                "cls": ""
-            }
-        ],
-        "likes": 0,
-        "added": "2026-10-26"
     },
     {
         "url": "https://www.qiniu.com/ai-partner?contact-ways=iKuDOE-YiZM8FBEeakfnO9Q",
@@ -705,6 +563,51 @@
             {
                 "label": "口碑",
                 "value": "稳定可靠",
+                "cls": ""
+            }
+        ],
+        "likes": 0
+    },
+    {
+        "url": "https://free.supxh.xin/register?code=XVGW49",
+        "domain": "supxh.xin",
+        "name": "肖恩AI (SeanAI)",
+        "description": "免费 API 公益站，注册即送 5000 额度。支持 Claude/GPT/Gemini 等主流模型调用，主打公益免费路线，无套路无隐藏消费。适合学生党、个人开发者及 AI 爱好者体验测试，社区活跃持续更新模型列表，新手友好文档完善。",
+        "models": [
+            "claude",
+            "gpt",
+            "gemini"
+        ],
+        "features": [
+            "cheap",
+            "stable"
+        ],
+        "price": "free",
+        "free_amount": "注册送5000额度",
+        "score": 9.65,
+        "response_time": 0.75,
+        "alive": true,
+        "last_check": "2026-08-10",
+        "check_count": 1,
+        "display_tags": [
+            "公益站",
+            "注册送5000",
+            "免费体验"
+        ],
+        "display_metrics": [
+            {
+                "label": "福利",
+                "value": "注册送5000额度",
+                "cls": "green"
+            },
+            {
+                "label": "定位",
+                "value": "公益免费站",
+                "cls": "accent"
+            },
+            {
+                "label": "适合",
+                "value": "学生/个人",
                 "cls": ""
             }
         ],
@@ -964,6 +867,103 @@
         ],
         "likes": 0,
         "added": "2026-12-07"
+    },
+    {
+        "url": "https://np.token6688.com/signup?ref=K73BVWS45FQ77ZQ2",
+        "domain": "np.token6688.com",
+        "name": "优创OPC-AI",
+        "description": "优创OPC-AI 是「AI 内容生产 + 统一 API 网关」一体的在线制作平台：一个账户即可进入可视化 AI 工作台、无限画布、模型市场与主流大模型 API，无需在多个站点之间来回切换。主打爆款 AI 漫剧与短剧生产，从故事创意、分镜剧本、角色设定到连续镜头可一次走完，也能生成 AI 真人爽剧与带货视频；出图侧提供九图批量特价与电商图特价，商品主图、详情图、口播素材可直接在工作台产出。API 侧为按量计费、价格透明可查，适合把生成能力接进自有系统或批量跑图跑视频；平台另有免费提示词课程与付费实战训练营，配社群答疑，新手也能从会用工具走到独立交付完整项目。",
+        "models": [
+            "image",
+            "gpt",
+            "claude",
+            "gemini",
+            "domestic"
+        ],
+        "features": [
+            "multi",
+            "fast",
+            "docs"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.63,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-11-26",
+        "check_count": 0,
+        "display_tags": [
+            "AI漫剧",
+            "九图特价",
+            "电商特价"
+        ],
+        "display_metrics": [
+            {
+                "label": "场景",
+                "value": "漫剧·短剧",
+                "cls": "green"
+            },
+            {
+                "label": "出图",
+                "value": "九图特价",
+                "cls": "accent"
+            },
+            {
+                "label": "电商",
+                "value": "电商特价",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-11-26"
+    },
+    {
+        "url": "https://aimover.cc/register?aff=4MBD6JFQHZCT",
+        "domain": "aimover.cc",
+        "name": "AI Mover",
+        "description": "AI Mover 以「守护隐私，官方保真」为定位：一个 API 入口统一连接 OpenAI、Claude、xAI Grok 与 Google Gemini，支持 Codex 满血 Pro、Vertex 官逆等多种计费分组，OpenAI 兼容接口调用，全程 HTTPS 加密、密钥独立可控、对话不留存、调用明细可查。控制台展示季度接口可用率 99.9%，适合对数据隐私有明确要求的团队与个人。",
+        "models": [
+            "gpt",
+            "claude",
+            "gemini",
+            "grok"
+        ],
+        "features": [
+            "multi",
+            "stable",
+            "enterprise"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.62,
+        "response_time": 0.75,
+        "alive": true,
+        "last_check": "2026-10-24",
+        "check_count": 1,
+        "display_tags": [
+            "隐私优先",
+            "99.9%可用率",
+            "多计费分组"
+        ],
+        "display_metrics": [
+            {
+                "label": "可用率",
+                "value": "99.9%/季度",
+                "cls": "green"
+            },
+            {
+                "label": "分组",
+                "value": "Codex满血Pro等",
+                "cls": "accent"
+            },
+            {
+                "label": "隐私",
+                "value": "对话不留存",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-10-26"
     },
     {
         "url": "https://synterolink.com/register?aff=SMKPQR5Y57Q3",
