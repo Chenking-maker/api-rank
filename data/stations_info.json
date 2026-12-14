@@ -7229,6 +7229,36 @@
         "added": "2026-10-13"
     },
     {
+        "url": "https://ai.iagent.dev/",
+        "domain": "ai.iagent.dev",
+        "name": "iAgent",
+        "description": "支持通过 OpenAI Responses 接入 Codex，通过 Anthropic Messages 接入 Claude Code。按模型和分组计费，可查看单次请求的用量与扣费。",
+        "models": [
+            "gpt",
+            "claude",
+            "codex"
+        ],
+        "features": [
+            "multi",
+            "docs"
+        ],
+        "price": "unknown",
+        "free_amount": "登录后查看进群入口，进群可领 3 元额度",
+        "score": 0,
+        "response_time": 0,
+        "alive": true,
+        "last_check": "2026-12-15",
+        "check_count": 0,
+        "display_tags": [
+            "运营方自荐",
+            "按量计费",
+            "待评测"
+        ],
+        "display_metrics": [],
+        "likes": 0,
+        "added": "2026-12-15"
+    },
+    {
         "url": "https://api.lingyaai.cn/register?aff=k8I8",
         "domain": "lingyaai.cn",
         "name": "灵芽API",
