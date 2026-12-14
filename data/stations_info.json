@@ -9245,5 +9245,48 @@
         "display_metrics": [],
         "likes": 0,
         "dead_reason": "域名无法解析 (net::ERR_NAME_NOT_RESOLVED)"
+    },
+    {
+        "url": "https://11book.ai",
+        "domain": "11book.ai",
+        "name": "11book",
+        "description": "11book 是一把 Key 调用 Claude 与 GPT 两大模型族的多模型 API 网关：OpenAI 兼容（Chat Completions / Responses）与 Anthropic Messages 双协议，Claude Code、Codex CLI、Cursor 直连，OpenAI SDK 改一个 base_url 即接。预付费按量计费，余额永不过期，调用明细逐条可查、可导出；价格表公开到每个模型的输入/输出单价（Claude 线路约为官方牌价 34%、GPT 线路约 6.5%，分组牌价）。体验额度由风控政策决定，一般不赠送。",
+        "models": [
+            "claude",
+            "gpt",
+            "codex"
+        ],
+        "features": [
+            "multi",
+            "cheap",
+            "docs",
+            "stable"
+        ],
+        "price": "low",
+        "free_amount": "一般不赠送",
+        "score": 0,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "",
+        "check_count": 0,
+        "display_tags": [
+            "双协议",
+            "多模型聚合",
+            "余额永不过期"
+        ],
+        "display_metrics": [
+            {
+                "label": "协议",
+                "value": "Anthropic+OpenAI",
+                "cls": "green"
+            },
+            {
+                "label": "计费",
+                "value": "按量·明细可查",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-14"
     }
 ]
