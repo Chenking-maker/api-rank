@@ -2598,6 +2598,53 @@
         "likes": 0
     },
     {
+        "url": "https://kunavo.com/?ref=HsGmqWxc",
+        "domain": "kunavo.com",
+        "name": "Kunavo",
+        "description": "Kunavo 是运营方自荐的独立 AI API 网关，OpenAI 兼容（Base URL：https://api.kunavo.com/v1），一个 Key + 预付余额即可调用 Claude、GPT 以及图像、视频、音频模型，无订阅，失败调用不计费，$10 起充。价格按模型分别报价，不设单一全站档位；以 2026 年 12 月 12 日的 Claude Sonnet 5.5 为例，每百万 token 输入 $1.40、输出 $7.00。接口清单同时列出聊天协议与模型，并提供异步视频任务接口说明。本站尚未完成独立评测，响应时间与评测次数暂记 0；可访问状态仅代表中文站点本次返回 HTTP 200，未做带密钥的在线推理或性能测试。",
+        "models": [
+            "claude",
+            "gpt",
+            "image",
+            "video"
+        ],
+        "features": [
+            "multi",
+            "docs"
+        ],
+        "price": "unknown",
+        "free_amount": "",
+        "score": 9.38,
+        "response_time": 0.0,
+        "alive": true,
+        "last_check": "2026-12-14",
+        "check_count": 0,
+        "display_tags": [
+            "运营方自荐",
+            "按模型报价",
+            "待独立评测"
+        ],
+        "display_metrics": [
+            {
+                "label": "计费",
+                "value": "按模型报价",
+                "cls": "green"
+            },
+            {
+                "label": "起充",
+                "value": "$10",
+                "cls": "accent"
+            },
+            {
+                "label": "状态",
+                "value": "待评测",
+                "cls": ""
+            }
+        ],
+        "likes": 0,
+        "added": "2026-12-14"
+    },
+    {
         "url": "https://haryai.com/zh",
         "domain": "haryai.com",
         "name": "HaryAI",
@@ -9198,52 +9245,5 @@
         "display_metrics": [],
         "likes": 0,
         "dead_reason": "域名无法解析 (net::ERR_NAME_NOT_RESOLVED)"
-    },
-    {
-        "url": "https://kunavo.com/?ref=HsGmqWxc",
-        "domain": "kunavo.com",
-        "name": "Kunavo",
-        "description": "Kunavo 是运营方自荐的独立 AI API 网关，OpenAI 兼容（Base URL：https://api.kunavo.com/v1），一个 Key + 预付余额即可调用 Claude、GPT 以及图像、视频、音频模型，无订阅，失败调用不计费，$10 起充。价格按模型分别报价，不设单一全站档位；以 2026 年 12 月 12 日的 Claude Sonnet 5.5 为例，每百万 token 输入 $1.40、输出 $7.00。接口清单同时列出聊天协议与模型，并提供异步视频任务接口说明。本站尚未独立评测，评分、响应时间与评测次数暂以 0 占位；可访问状态仅代表中文站点本次返回 HTTP 200，未做带密钥的在线推理或性能测试。",
-        "models": [
-            "claude",
-            "gpt",
-            "image",
-            "video"
-        ],
-        "features": [
-            "multi",
-            "docs"
-        ],
-        "price": "unknown",
-        "free_amount": "",
-        "score": 0,
-        "response_time": 0.0,
-        "alive": true,
-        "last_check": "2026-12-14",
-        "check_count": 0,
-        "display_tags": [
-            "运营方自荐",
-            "按模型报价",
-            "待独立评测"
-        ],
-        "display_metrics": [
-            {
-                "label": "计费",
-                "value": "按模型报价",
-                "cls": "green"
-            },
-            {
-                "label": "起充",
-                "value": "$10",
-                "cls": "accent"
-            },
-            {
-                "label": "状态",
-                "value": "待评测",
-                "cls": ""
-            }
-        ],
-        "likes": 0,
-        "added": "2026-12-14"
     }
 ]
