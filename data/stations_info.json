@@ -1601,7 +1601,7 @@
         "url": "https://www.cscxigua.com/?invite=FRD07354CC8761CED9#register",
         "domain": "cscxigua.com",
         "name": "水果 API",
-        "description": "水果 API 是面向个人与团队的多模型中转站，一个密钥接入 Claude、GPT、Gemini、DeepSeek 等主流模型，OpenAI 兼容地址为 https://api.cscxigua.com/v1，站内提供 Claude Code、Cursor 等工具接入教程。注册送 ¥1 体验额度，DeepSeek 超省版可免费使用；按量付费，模型价格按每百万 token 公开对比；邀请好友充值可获 5% 返利，退款按原比例扣回。",
+        "description": "水果 API 是面向个人与团队的多模型中转站，一个密钥接入 Claude、GPT、Gemini、DeepSeek 等主流模型，OpenAI 兼容地址为 https://api.cscxigua.com/v1，站内提供 Claude Code、Cursor 等工具接入教程。新注册不赠送额度，全站模型均从预付余额按量扣费（DeepSeek 超省版 $0.036/$0.144 每百万 token 起），充值档 ¥6.8 起、支持支付宝在线支付；模型价格按每百万 token 公开对比；邀请好友充值到账可获 5% 返利，退款按原比例扣回。",
         "models": [
             "claude",
             "gpt",
@@ -1614,21 +1614,21 @@
             "docs"
         ],
         "price": "low",
-        "free_amount": "注册送¥1",
+        "free_amount": "",
         "score": 9.58,
         "response_time": 0.0,
         "alive": true,
         "last_check": "2026-12-14",
         "check_count": 0,
         "display_tags": [
-            "注册送¥1",
+            "按量计费",
             "邀请返5%",
-            "免费DeepSeek"
+            "支付宝充值"
         ],
         "display_metrics": [
             {
-                "label": "福利",
-                "value": "送¥1",
+                "label": "起充",
+                "value": "¥6.8",
                 "cls": "green"
             },
             {
