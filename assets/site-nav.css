@@ -1,4 +1,10 @@
 @import url('lab.css');
+.orbit:has(>#motion){top:auto;height:auto;width:auto;max-width:92%;bottom:max(12px,env(safe-area-inset-bottom));mask-image:none;pointer-events:auto;z-index:3}
+.orbit #motion{flex:none;min-height:40px}
+.footer .foot-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:20px;text-align:left;margin-bottom:28px}
+.foot-map div{display:grid;align-content:start;gap:8px}
+.foot-map a{color:var(--ui-link);font-size:14px;text-decoration:none}
+.foot-map a:hover{text-decoration:underline}
 .sn-glow{position:fixed;pointer-events:none;inset:-25vmax auto auto -25vmax;width:50vmax;height:50vmax;background:radial-gradient(#44aaff15,transparent 70%);transition:transform .45s ease-out;z-index:2}
 body:has(.sn-glow){background-color:#f4f9ff}
 [data-theme=dark] body:has(.sn-glow){background-color:#0c1829}
@@ -64,6 +70,32 @@ body.desk[data-page=team] main header{grid-column:1;overflow:auto}
  .desk[data-page=team] main footer{grid-row:3}
 }
 @media(max-height:510px){body.desk main{overflow:auto}body.desk main>*{min-height:max-content}.desk[data-page=arena] #workspace{min-height:390px}}
+body.desk main{isolation:isolate;position:relative;max-width:none}
+.desk main .sky{position:fixed;inset:auto 0 0;width:100%;height:calc(100dvh - var(--chrome,69px));pointer-events:none;z-index:-1}
+body.desk main .sky-toggle{position:absolute;right:12px;top:10px;margin:0;z-index:2;font-size:12px;background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:24px;padding:8px 12px;cursor:pointer}
+body.desk main>header,body.desk main #workspace>section:has(textarea),body.desk main #controls>section{background:none!important;border:0;box-shadow:none}
+body.desk main header .orbit,body.desk main .lab-links{display:none}
+body.desk main #workspace #result:empty{background:none}
+body.desk main header h1{font-size:clamp(22px,3vw,48px);padding-right:90px}
+body.desk main textarea{background:var(--surface);border-radius:18px}
+body.desk[data-page=team] main .desk-tabs{margin-right:90px}
+body.desk main #controls>section{background:color-mix(in srgb,var(--surface) 77%,transparent)!important}
+@media(min-width:801px){
+ body.desk main .desk-tabs{display:flex;position:absolute;top:12px;right:115px;gap:4px;z-index:2}
+ body.desk main .desk-tabs button{background:var(--surface);color:var(--ink);border:1px solid var(--edge);padding:8px 14px;border-radius:22px;cursor:pointer}
+ body.desk main .desk-tabs button[aria-pressed=true]{background:#175fc3;color:white}
+ body.desk[data-page=arena] #workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;width:min(940px,100%);margin:auto;height:100%}
+ body.desk[data-page=arena] #workspace>section:has(textarea){grid-area:3/1;padding:0}
+ body.desk[data-page=arena] #workspace #result{grid-area:2/1}
+ body.desk[data-page=arena] #workspace #vote:not([hidden]),body.desk[data-page=arena] #workspace #matches{grid-area:4/1}
+ body.desk[data-page=arena] #workspace>.duo:not(#result){display:none}
+ body.desk[data-page=arena].inspect #workspace>.duo:not(#result){display:flex;position:absolute;right:20px;top:65px;bottom:10px;width:min(440px,48vw);z-index:3;background:var(--surface);padding:14px;border-radius:18px}
+ body.desk[data-page=status]:not(.inspect) #workspace,body.desk[data-page=team]:not(.inspect) .team-panel{display:none}
+ body.desk[data-page=status].inspect #workspace{grid-column:2;grid-row:2}
+ body.desk[data-page=team] main{grid-template-columns:minmax(420px,43%) 1fr;padding-top:65px}
+ body.desk[data-page=team] main footer{grid-column:1}
+ body.desk[data-page=team] .team-panel{grid-row:1/3;grid-column:2;background:var(--surface)}
+}
 :root {
     --ui-blue: #4a90d9;
     --ui-link: #266ca9;

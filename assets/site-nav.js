@@ -3,7 +3,7 @@
     const groups = [
         ['榜单', [['排行榜', 'index.html#ranking'], ['全部站点', 'all-stations.html'], ['失效站点', 'dead-sites.html']]],
         ['选站', [['快速选站', 'index.html#finderModal'], ['选站指南', 'index.html#guide'], ['提交收录', 'index.html#submitModal']]],
-        ['AI工具', [['实用工具', 'tools.html'], ['模型竞技场', 'arena.html'], ['测速状态地图', 'status.html'], ['AI 团队', 'ai-team.html'], ['GPT-6.3 Astra', 'astra.html'], ['反推提示词', 'img-prompt.html'], ['绘图与视频', 'creative-tools.html'], ['第三方服务', 'tools.html#services']]],
+        ['AI工具', [['实用工具', 'tools.html'], ['测速状态地图', 'status.html'], ['AI 团队', 'ai-team.html'], ['GPT-6.3 Astra', 'astra.html'], ['反推提示词', 'img-prompt.html'], ['绘图与视频', 'creative-tools.html']]],
         ['新闻与指南', [['新闻与指南', 'news.html'], ['文章列表', 'news.html#archive']]]
     ];
     const icons = [
@@ -122,6 +122,77 @@
         const body = document.body;
         if (body.classList.contains('desk')) {
             const main = body.querySelector('main');
+            const canvas = document.createElement('canvas');
+            canvas.className = 'sky';
+            canvas.setAttribute('aria-hidden','true');
+            const pause = document.createElement('button');
+            pause.className = 'sky-toggle';
+            main.append(canvas,pause);
+            const ctx = canvas.getContext('2d');
+            const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+            let paused = reduced.matches, frame, last = 0, time = 0, w, h;
+            let x=.64,y=.52,tx=x,ty=y;
+            const tau = Math.PI*2;
+            function draw(){
+                ctx.clearRect(0,0,w,h);
+                const cx=w*x, cy=h*y, size=Math.min(w,h);
+                const light=ctx.createRadialGradient(cx,cy,0,cx,cy,size*.65);
+                light.addColorStop(0,'#45caff42');light.addColorStop(1,'#469eff00');
+                ctx.fillStyle=light;ctx.fillRect(0,0,w,h);
+                function dot(a,b,r){ctx.beginPath();ctx.arc(a,b,r,0,tau);ctx.fillStyle='#368ef4';ctx.fill()}
+                if(page==='arena'){
+                    for(const side of [-1,1]){
+                        ctx.strokeStyle=side===1?'#1079f440':'#615bf541';
+                        for(let i=0;i<36;i++){
+                            const f=i/35-.5, wave=h*(.36+Math.sin(time+i*.045)*.13);
+                            ctx.beginPath();ctx.moveTo(-2,h*(.5+side*.25+f*.48));
+                            ctx.bezierCurveTo(cx*.42,cy-side*wave+f*h,cx*.74,cy+side*wave*.4,cx,cy+f*30);
+                            ctx.bezierCurveTo(cx+(w-cx)*.32,cy-side*wave*.4,w*.89,cy+side*wave+f*h,w+2,h*(.5-side*.25+f*.48));ctx.stroke();
+                        }
+                    }
+                }else if(page==='status'){
+                    for(let i=0;i<38;i++){
+                        const r=((i+time*1.4)%38)/38*Math.hypot(w,h)*.73;
+                        ctx.strokeStyle=i%5?'#197bdf22':'#197bdf55';ctx.beginPath();ctx.arc(cx,cy,r,0,tau);ctx.stroke();
+                        const a=i*2.4+time*.08;dot(cx+r*Math.cos(a),cy+r*Math.sin(a),2);
+                    }
+                    const sweep=ctx.createConicGradient(time,cx,cy);sweep.addColorStop(0,'#509fff00');sweep.addColorStop(.76,'#509fff00');sweep.addColorStop(1,'#2988ff38');ctx.fillStyle=sweep;ctx.fillRect(0,0,w,h);
+                }else{
+                    const points=[[cx,cy]];
+                    for(let i=1;i<55;i++){
+                        const a=w*((i*.618)%1+.055*Math.sin(time*.45+i)+.08*(x-.5)), b=h*((i*.347)%1+.08*Math.cos(time*.35+i));
+                        for(const [px,py] of points){
+                            if(Math.hypot((px-a)/w,(py-b)/h)>.235) continue;
+                            ctx.strokeStyle='#327aff47';ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(a,b);ctx.stroke();
+                        }
+                        dot(a,b,1.6+i%4);points.push([a,b]);
+                    }
+                }
+                dot(cx,cy,4);
+            }
+            function tick(now){
+                if(now-last>=1000/30){time+=Math.min(now-last,80)/1400;last=now;x+=(tx-x)*.12;y+=(ty-y)*.12;draw()}
+                frame=requestAnimationFrame(tick);
+            }
+            function syncSky(){
+                cancelAnimationFrame(frame);
+                pause.textContent=paused?'继续动效':'暂停动效';
+                if(!paused&&!document.hidden)frame=requestAnimationFrame(tick);
+            }
+            pause.onclick=()=>{paused=!paused;syncSky()};
+            reduced.onchange=()=>{paused=reduced.matches;syncSky()};
+            document.addEventListener('visibilitychange',syncSky);
+            window.addEventListener('pointermove',e=>{
+                if(paused||document.hidden)return;
+                const rect=canvas.getBoundingClientRect();
+                if(e.clientY>=rect.top){tx=e.clientX/rect.width;ty=(e.clientY-rect.top)/rect.height}
+            },{passive:true});
+            new ResizeObserver(()=>{
+                w=canvas.clientWidth;h=canvas.clientHeight;
+                if(!w||!h)return;
+                const scale=Math.min(devicePixelRatio,1.4,Math.sqrt(1500000/(w*h)));
+                canvas.width=w*scale;canvas.height=h*scale;ctx.setTransform(scale,0,0,scale,0,0);draw();syncSky();
+            }).observe(canvas);
             const page = body.dataset.page;
             const tabs = document.createElement('div');
             tabs.className = 'desk-tabs';
