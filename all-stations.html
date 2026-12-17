@@ -809,6 +809,7 @@
 
 
 
+        #rankingList .rank-card[hidden] { display: none !important; }
         .rank-card {
 
             background: var(--bg-card);
@@ -4509,6 +4510,7 @@
 
 <body>
 <script src="assets/notice.js"></script>
+<script src="assets/station-filters.js"></script>
 
     <!-- Background Effects -->
 
@@ -6147,13 +6149,8 @@
             const limit = more && !query ? 50 : Infinity;
             let count = 0;
             document.querySelectorAll('#rankingList .rank-card').forEach(card => {
-                const tags = (card.dataset.tags || '').toLowerCase().split(/[,\s]+/);
-                const matchesTag = category === 'all' || tags.includes(category) ||
-                    (category === 'domestic' && tags.includes('deepseek'));
-                const matches = !card.hasAttribute('data-excluded') && !card.classList.contains('dead') && matchesTag && (!query ||
-                    tags.some(tag => tag.includes(query)) ||
-                    ['.rank-name', '.rank-desc', '.rank-tags'].some(selector =>
-                        card.querySelector(selector)?.textContent.toLowerCase().includes(query)));
+                const matches = !card.hasAttribute('data-excluded') && !card.classList.contains('dead') &&
+                    stationFilters.matches(card, category, query);
                 if (matches) count++;
                 card.style.removeProperty('display');
                 card.hidden = !matches || count > limit;
@@ -10243,6 +10240,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     return;
                 }
 
+                stationFilters.load(stations);
                 // 获取已有硬编码卡片的URL集合，防止重复
                 const existingUrls = getExistingUrls();
 

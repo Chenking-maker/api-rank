@@ -852,6 +852,7 @@
 
 
 
+        #rankingList .rank-card[hidden] { display: none !important; }
         .rank-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -5517,37 +5518,40 @@
             .nav-links a.active{background:var(--bg-hover);color:var(--accent);font-weight:600}
 
         /* ===== 热门中转站流量排行 · 横向卡片 ===== */
-        .traffic-rank { margin: 0 0 30px; position: relative; }
-        .traffic-head { text-align: center; margin-bottom: 10px; }
-        .traffic-head h3 { font-size: 16px; font-weight: 600; color: var(--ui-link); margin: 0 0 4px; display: inline-flex; align-items: center; gap: 8px; }
-        .traffic-dot { display: inline-block; width: 8px; height: 8px; background: currentColor; border-radius: 50%; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 14%, transparent); animation: pulse 2s infinite; }
-        .traffic-head p { font-size: 11px; color: var(--text-secondary); margin: 4px 0 0; }
-        .traffic-scroll { display: flex; gap: 12px; overflow-x: auto; padding: 8px 2px 14px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
-        .traffic-scroll::-webkit-scrollbar { height: 6px; }
-        .traffic-scroll::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 999px; }
-        .traffic-scroll::-webkit-scrollbar-track { background: transparent; }
-        .traffic-card { position: relative; flex: 0 0 calc((100% - 24px) / 3); min-width: 0; min-height: 172px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; text-decoration: none; color: var(--text-primary); overflow: hidden; transition: transform .2s, box-shadow .2s, border-color .2s; }
-        .traffic-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #4ecdc4, #45b7d1); opacity: .75; }
-        .traffic-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent); text-decoration: none; }
-        .traffic-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .traffic-rank-no { font-size: 12px; font-weight: 700; color: #fff; background: #A1A1AA; border-radius: 7px; padding: 3px 10px; letter-spacing: .3px; }
-        .traffic-rank-no.top1 { background: linear-gradient(135deg, #F5B301, #E08900); }
-        .traffic-rank-no.top2 { background: linear-gradient(135deg, #9CA3AF, #6B7280); }
-        .traffic-rank-no.top3 { background: linear-gradient(135deg, #D08A5B, #A9603A); }
-        .traffic-visits { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
-        .traffic-visits strong { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-right: 2px; }
-        .traffic-name { font-size: 17px; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .traffic-domain { font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: -4px; }
-        .traffic-bar { height: 6px; border-radius: 999px; background: var(--bg-card-hover); overflow: hidden; }
-        .traffic-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #4ecdc4, #45b7d1); }
-        .traffic-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; font-size: 12px; font-weight: 600; color: var(--accent); }
-        [data-theme="dark"] .traffic-card { background: var(--bg-secondary); }
-        @media (max-width: 900px) {
-            .traffic-card { flex: 0 0 calc((100% - 12px) / 2); min-height: 158px; }
+        .traffic-rank { --blue: #175fb7; --line: #d4e5fa; --wash: #eff7ff; --columns: 4; margin-bottom: 22px; padding: 12px 14px; background: var(--wash); border: 1px solid var(--line); border-radius: 14px; font-variant-numeric: tabular-nums; }
+        [data-theme="dark"] .traffic-rank { --blue: #91c6ff; --line: #304766; --wash: #132338; }
+        .traffic-head, .traffic-nav, .traffic-card-top { display: flex; align-items: center; gap: 8px; }
+        .traffic-head { margin-bottom: 10px; flex-wrap: wrap; }
+        .traffic-head h3 { font-size: 16px; margin: 0; }
+        .traffic-head small { font-size: 11px; letter-spacing: .08em; color: var(--blue); }
+        .traffic-head p, .traffic-nav, .traffic-domain, .traffic-visits { margin: 0; font-size: 12px; color: var(--text-secondary); }
+        .traffic-nav { margin-left: auto; }
+        .traffic-nav button { width: 34px; height: 34px; background: var(--bg-card); color: var(--blue); border: 1px solid var(--line); border-radius: 50%; font: 24px/1 Arial; cursor: pointer; }
+        .traffic-nav button:disabled { opacity: .4; cursor: default; }
+        .traffic-scroll { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+        .traffic-scroll::-webkit-scrollbar { display: none; }
+        .traffic-card { flex: 0 0 calc((100% + 10px) / var(--columns) - 10px); min-width: 0; scroll-snap-align: start; padding: 10px 14px; background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--line); border-radius: 10px; text-decoration: none; }
+        .traffic-nav button:enabled:hover, .traffic-card:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+        .traffic-rank :focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+        .traffic-card-top { justify-content: space-between; }
+        .traffic-rank-no { font: 700 14px Consolas, monospace; color: var(--blue); }
+        .traffic-visits strong { font-size: 19px; color: var(--blue); margin-right: 3px; }
+        .traffic-name, .traffic-domain { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .traffic-name { font-size: 15px; font-weight: 700; }
+        .traffic-bar, .traffic-progress { height: 3px; background: var(--line); margin-top: 9px; border-radius: 4px; }
+        .traffic-bar span, .traffic-progress::before { content: ''; display: block; height: 100%; background: #529af0; border-radius: inherit; }
+        .traffic-progress { width: 96px; margin-inline: auto; }
+        .traffic-progress::before { background: var(--blue); width: var(--progress); }
+        @media (max-width: 960px) { .traffic-rank { --columns: 2; } }
+        @media (max-width: 600px) {
+            .traffic-rank { --columns: 1; padding: 10px; }
+            .traffic-head p { order: 3; width: 100%; }
+            .traffic-nav { gap: 5px; }
+            .traffic-nav button { width: 38px; height: 38px; }
         }
-        @media (max-width: 560px) {
-            .traffic-card { flex: 0 0 82%; min-height: 150px; padding: 16px; }
-            .traffic-name { font-size: 16px; }
+        @media (prefers-reduced-motion: no-preference) {
+            .traffic-scroll { scroll-behavior: smooth; }
+            .traffic-progress::before { transition: width .18s; }
         }
     </style>
 
@@ -5638,6 +5642,7 @@
 
 <body>
 <script src="assets/notice.js"></script>
+<script src="assets/station-filters.js"></script>
 
     <!-- Background Effects -->
 
@@ -5731,9 +5736,9 @@
 
                                 <a href="dead-sites.html" style="text-decoration: none; display: block;">
 
-                                    <div class="number" id="heroDeadCount" style="color: var(--red);">-</div>
+                                    <div class="number" id="heroDeadCount">-</div>
 
-                                    <div class="label" style="color: var(--red);">已失效</div>
+                                    <div class="label">官网待核实</div>
 
                                 </a>
 
@@ -5996,34 +6001,16 @@
 
     <!-- Dead Sites List Modal -->
 
-    <div class="dead-list-modal" id="deadListModal" onclick="if(event.target===this)this.classList.remove('active')">
-
-        <div class="dead-list-box">
-
-            <button class="dead-list-close" onclick="document.getElementById('deadListModal').classList.remove('active')">✕</button>
-
-            <div class="dead-list-header">
-                <div class="dead-list-header-row">
-                    <h3><span class="icon">⚠️</span> 已失效站点</h3>
-                    <span class="dead-count-badge" id="deadCountBadge">0 个站点</span>
-                </div>
-                <p class="dead-list-subtitle">以下站点无法访问或已停止服务，已从排行榜中隐藏</p>
-            </div>
-
-            <div class="dead-list-body">
-                <ul id="deadListContent">
-                    <li style="color:#666;">加载中...</li>
-                </ul>
-            </div>
-
-            <div class="dead-list-footer">
-                <a href="dead-sites.html">查看完整失效站点列表 →</a>
-                <span class="update-time">数据每日人工审核更新</span>
-            </div>
-
+    <link rel="stylesheet" href="assets/web-review.css">
+    <script src="assets/web-review.js"></script>
+    <dialog class="web-review" id="deadListModal" aria-labelledby="reviewHeading" onclick="if(event.target===this)this.close()">
+        <div class="wr-panel">
+            <button type="button" autofocus class="wr-close" aria-label="关闭复核窗口" onclick="this.closest('dialog').close()">×</button>
+            <h2 id="reviewHeading">官网访问复核</h2>
+            <div id="webReview">正在加载复核记录…</div>
+            <a href="dead-sites.html">查看完整复核记录 →</a>
         </div>
-
-    </div>
+    </dialog>
 
 <!-- Score Info Modal - 评分维度说明 -->
 <div class="section-modal-overlay" id="scoreInfoModal">
@@ -6254,15 +6241,21 @@
             <!-- 热门中转站流量排行榜 - 横向滑动卡片 -->
             <div id="trafficRankWidget" class="traffic-rank">
                 <div class="traffic-head">
-                    <h3><span class="traffic-dot"></span>热门中转站 · 流量排行</h3>
-                    <p>数据来源：SimilarWeb <span id="trafficMonth">2026年10月</span> · 月访问量估算 · 左右滑动查看 Top 10</p>
+                    <h3>流量排行 <small>TOP 10</small></h3>
+                    <p>SimilarWeb · <span id="trafficMonth">2026年10月</span> · 月访问量估算</p>
+                    <div class="traffic-nav">
+                        <output aria-live="polite"></output>
+                        <button type="button" aria-controls="trafficScroll" aria-label="流量排行上一页">‹</button>
+                        <button type="button" aria-controls="trafficScroll" aria-label="流量排行下一页">›</button>
+                    </div>
                 </div>
-                <div class="traffic-scroll" id="trafficScroll"></div>
+                <div class="traffic-scroll" id="trafficScroll" tabindex="0" role="region" aria-label="流量排行，使用左右方向键翻页"></div>
+                <div class="traffic-progress" aria-hidden="true"></div>
             </div>
 
             <div class="section-header">
 
-                <h2 class="section-title">综合排行榜 <span id="sectionDate">2026年10月</span> <span id="sectionCount" role="status" style="font-size:14px;color:var(--text-secondary);margin-left:8px;"></span> <button type="button" class="dead-badge" id="deadBadge" onclick="showDeadList()" style="cursor:pointer;display:none;" title="点击查看失效站点列表">0 已失效</button> <button type="button" class="score-info-btn" onclick="openSectionModal('scoreInfoModal')" title="查看评分维度与权重">评分说明</button> <a href="tools.html" class="creative-tools-btn" title="实用工具">实用工具</a></h2>
+                <h2 class="section-title">综合排行榜 <span id="sectionDate">2026年10月</span> <span id="sectionCount" role="status" style="font-size:14px;color:var(--text-secondary);margin-left:8px;"></span> <button type="button" class="dead-badge" id="deadBadge" onclick="showDeadList()" aria-haspopup="dialog" aria-controls="deadListModal" title="查看官网访问复核记录">官网复核</button> <button type="button" class="score-info-btn" onclick="openSectionModal('scoreInfoModal')" title="查看评分维度与权重">评分说明</button> <a href="tools.html" class="creative-tools-btn" title="实用工具">实用工具</a></h2>
 
                 <div class="search-box" style="max-width:280px;width:280px;">
                     <input type="text" id="searchInput" class="search-input" aria-label="搜索站名、简介或模型" placeholder="搜索站名、简介或模型" oninput="applyRankingFilters()" />
@@ -7573,7 +7566,7 @@
         <nav class="container foot-map" aria-label="站内链接">
             <div><strong>工具</strong><a href="tools.html">实用工具</a><a href="arena.html">模型竞技场</a><a href="status.html">测速状态地图</a><a href="ai-team.html">AI 团队</a><a href="astra.html">GPT-6.3 Astra</a><a href="img-prompt.html">反推提示词</a><a href="creative-tools.html">绘图与视频</a></div>
             <div><strong>选站</strong><a href="#finderModal">快速选站</a><a href="#guide">选站指南</a><a href="#submitModal">提交收录</a></div>
-            <div><strong>榜单</strong><a href="#ranking">排行榜</a><a href="all-stations.html">全部站点</a><a href="dead-sites.html">失效站点</a></div>
+            <div><strong>榜单</strong><a href="#ranking">排行榜</a><a href="all-stations.html">全部站点</a><a href="dead-sites.html">官网复核</a></div>
             <div><strong>资讯</strong><a href="news.html">新闻与指南</a><a href="news.html#archive">文章列表</a><a href="about.html">关于本站</a></div>
         </nav>
 
@@ -7701,16 +7694,11 @@
             const tab = document.querySelector('#ranking .filter-tab.active');
             const category = tab.dataset.filter;
             const more = document.getElementById('loadMoreBtn');
-            const limit = more && !query && !document.querySelector('#rankingList[data-personal]') ? 50 : Infinity;
+            const limit = more && category === 'all' && !query && !document.querySelector('#rankingList[data-personal]') ? 50 : Infinity;
             let count = 0;
             document.querySelectorAll('#rankingList .rank-card').forEach(card => {
-                const tags = (card.dataset.tags || '').toLowerCase().split(/[,\s]+/);
-                const matchesTag = category === 'all' || tags.includes(category) ||
-                    (category === 'domestic' && tags.includes('deepseek'));
-                const matches = !card.hasAttribute('data-excluded') && !card.classList.contains('dead') && matchesTag && (!query ||
-                    tags.some(tag => tag.includes(query)) ||
-                    ['.rank-name', '.rank-desc', '.rank-tags'].some(selector =>
-                        card.querySelector(selector)?.textContent.toLowerCase().includes(query)));
+                const matches = !card.hasAttribute('data-excluded') && !card.classList.contains('dead') &&
+                    stationFilters.matches(card, category, query);
                 if (matches) count++;
                 card.style.removeProperty('display');
                 card.hidden = !matches || count > limit;
@@ -9852,130 +9840,10 @@
             }
         }
 
-        // 加载爬虫检测的失效站点
+        // 官网响应与 API 排名分开处理。
         async function loadDeadSitesFromCrawler() {
-            try {
-                const deadSites = await fetchOnce('data/dead_sites.json');
-                if (!Array.isArray(deadSites) || deadSites.length === 0) return;
-
-                // 交叉验证：从 daily_check_cache.json 获取最新状态（使用缓存）
-                let cacheData = {};
-                try {
-                    const cacheResp = await fetchOnce('data/daily_check_cache.json');
-                    if (cacheResp) cacheData = cacheResp;
-                } catch(e) {}
-
-                // 获取 admin 标记的恢复站点列表
-                const recoveredFromAdmin = JSON.parse(localStorage.getItem('recoveredSites') || '[]');
-                const recoveredDomains = new Set();
-                recoveredFromAdmin.forEach(s => {
-                    const d = (s.domain || s.url || '').replace(/^https?:\/\//, '').replace(/\/$/, '').toLowerCase();
-                    if (d) recoveredDomains.add(d);
-                });
-
-                // 过滤掉已恢复的站点（包括缓存中和 admin 标记的）
-                const verifiedDead = deadSites.filter(site => {
-                    const domain = (site.domain || '').toLowerCase();
-                    if (cacheData[domain] && cacheData[domain].alive) return false;
-                    if (recoveredDomains.has(domain)) return false;
-                    return true;
-                });
-
-                // 补充：从缓存中找出新失效但不在 dead_sites.json 中的
-                const deadDomains = new Set(verifiedDead.map(s => (s.domain || '').toLowerCase()));
-                for (const [domain, info] of Object.entries(cacheData)) {
-                    if (!info.alive && !deadDomains.has(domain.toLowerCase())) {
-                        verifiedDead.push({
-                            url: 'https://' + domain,
-                            name: domain,
-                            domain: domain,
-                            reason: info.msg || '无法访问',
-                            status: 'dead'
-                        });
-                    }
-                }
-
-                if (verifiedDead.length === 0) return;
-
-                // 标记排行榜中的失效站点
-                let deadCount = 0;
-                const cards = document.querySelectorAll('.rank-card');
-                cards.forEach(card => {
-                    const links = card.querySelectorAll('a[href*="://"]');
-                    links.forEach(link => {
-                        const href = link.getAttribute('href');
-                        const domain = href.replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '').toLowerCase();
-                        for (const dead of verifiedDead) {
-                            const deadDomain = (dead.domain || (dead.url || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '')).toLowerCase();
-                            if (domain === deadDomain || domain.includes(deadDomain) || deadDomain.includes(domain)) {
-                                card.classList.add('dead');
-                                deadCount++;
-                                break;
-                            }
-                        }
-                    });
-                });
-
-                // 更新失效列表弹窗（清空后重新填充）
-                const deadListContent = document.getElementById('deadListContent');
-                if (deadListContent) {
-                    deadListContent.innerHTML = '';
-                    verifiedDead.forEach(site => {
-                        const name = site.name || site.domain || site.url;
-                        const reason = site.reason || '无法访问';
-                        const url = site.url || (site.domain ? 'https://' + site.domain : '#');
-                        const li = document.createElement('li');
-                        const nameLink = document.createElement('a');
-                        nameLink.className = 'dead-site-name';
-                        nameLink.href = url;
-                        nameLink.target = '_blank';
-                        nameLink.rel = 'noopener noreferrer';
-                        nameLink.style.textDecoration = 'none';
-                        nameLink.style.color = 'inherit';
-                        nameLink.style.display = 'flex';
-                        nameLink.style.alignItems = 'center';
-                        nameLink.style.gap = '6px';
-                        const dot = document.createElement('span');
-                        dot.className = 'dead-site-dot';
-                        nameLink.appendChild(dot);
-                        nameLink.appendChild(document.createTextNode(name));
-                        const arrow = document.createElement('span');
-                        arrow.textContent = '↗';
-                        arrow.style.fontSize = '12px';
-                        arrow.style.opacity = '0.6';
-                        nameLink.appendChild(arrow);
-                        const reasonSpan = document.createElement('span');
-                        reasonSpan.className = 'dead-reason';
-                        reasonSpan.textContent = reason;
-                        li.appendChild(nameLink);
-                        li.appendChild(reasonSpan);
-                        deadListContent.appendChild(li);
-                    });
-                }
-
-                // 更新徽章
-                const deadBadge = document.getElementById('deadBadge');
-                if (deadBadge) {
-                    deadBadge.textContent = verifiedDead.length + ' 已失效';
-                    deadBadge.style.display = 'inline-block';
-                }
-                // 更新弹窗内计数
-                const deadCountBadge = document.getElementById('deadCountBadge');
-                if (deadCountBadge) {
-                    deadCountBadge.textContent = verifiedDead.length + ' 个站点';
-                }
-                // 更新 hero 区域失效数字
-                const heroDeadCount = document.getElementById('heroDeadCount');
-                if (heroDeadCount) {
-                    heroDeadCount.textContent = verifiedDead.length;
-                }
-
-                // 重新排序
-                autoRank();
-                console.log('失效站点: ' + verifiedDead.length + ' 个（标记 ' + deadCount + ' 个卡片）');
-            } catch (e) {
-                console.log('加载失效站点数据失败:', e);
-            }
+            await window.mountWebReview();
+            autoRank();
         }
 
         // 加载站点状态（恢复的站点自动移除.dead类并添加到排行榜）
@@ -10952,13 +10820,7 @@
 
         function showDeadList() {
 
-            var modal = document.getElementById('deadListModal');
-
-            if (modal) {
-
-                modal.classList.add('active');
-
-            }
+            document.getElementById('deadListModal').showModal();
 
         }
 
@@ -11352,14 +11214,48 @@ document.addEventListener('DOMContentLoaded', function() {
             wrap.innerHTML = list.map((item, i) => `
                 <a class="traffic-card" href="${item.url}" target="_blank" rel="noopener noreferrer">
                     <div class="traffic-card-top">
-                        <span class="traffic-rank-no ${i < 3 ? 'top' + (i + 1) : ''}">TOP ${i + 1}</span>
+                        <span class="traffic-rank-no">#${String(i + 1).padStart(2, '0')}</span>
                         <span class="traffic-visits"><strong>${fmt(item.visits)}</strong>/月</span>
                     </div>
                     <div class="traffic-name" title="${item.name}">${item.name}</div>
                     <div class="traffic-domain" title="${item.domain}">${item.domain}</div>
                     <div class="traffic-bar"><span style="width:${Math.max(6, Math.round(item.visits / max * 100))}%"></span></div>
-                    <div class="traffic-foot"><span>访问站点</span><span>→</span></div>
                 </a>`).join('');
+
+            const widget = wrap.parentElement;
+            const [prev, next] = widget.querySelectorAll('.traffic-nav button');
+            const range = widget.querySelector('output');
+            const step = () => wrap.children[1].offsetLeft - wrap.children[0].offsetLeft;
+            const size = () => Math.round(wrap.clientWidth / step());
+            function update() {
+                if (!wrap.clientWidth) return;
+                const start = Math.round(wrap.scrollLeft / step());
+                const end = Math.min(start + size(), list.length);
+                const label = `${start + 1}–${end} / ${list.length}`;
+                if (range.value !== label) range.value = label;
+                prev.disabled = start === 0;
+                next.disabled = end === list.length;
+                widget.style.setProperty('--progress', `${end / list.length * 100}%`);
+            }
+            function move(direction) {
+                const target = Math.round(wrap.scrollLeft / step()) + direction * size();
+                const start = Math.max(0, Math.min(list.length - size(), target));
+                if (wrap.contains(document.activeElement) && document.activeElement !== wrap) {
+                    wrap.children[start].focus({ preventScroll: true });
+                }
+                wrap.scrollTo({ left: start * step() });
+            }
+            prev.onclick = () => move(-1);
+            next.onclick = () => move(1);
+            widget.addEventListener('keydown', event => {
+                const directions = { ArrowLeft: -1, ArrowRight: 1, Home: -list.length, End: list.length };
+                if (!directions[event.key] || event.altKey || event.ctrlKey || event.metaKey) return;
+                event.preventDefault();
+                move(directions[event.key]);
+            });
+            wrap.addEventListener('scroll', update, { passive: true });
+            new ResizeObserver(update).observe(wrap);
+            update();
         }
 
         // 页面加载完成后执行
@@ -11399,6 +11295,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 // 渲染底部「最新收录」（需在排序前调用，保持原有顺序）
                 renderRecentStations(stations);
 
+                stationFilters.load(stations);
                 // 获取已有硬编码卡片的URL集合，防止重复
                 const existingUrls = getExistingUrls();
 
