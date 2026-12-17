@@ -39,7 +39,7 @@
         bar.querySelector('a').href = new URL('index.html', root);
         const list = bar.querySelector('#sn-groups');
         const menu = bar.querySelector('.sn-menu');
-        const heading = document.querySelector('.section-title:has(#sectionCount)');
+        const heading = document.getElementById('sectionCount')?.closest('.section-title');
         if (heading && !heading.querySelector('.quick-tools')) {
             const quick = document.createElement('details');
             quick.className = 'quick-tools';
