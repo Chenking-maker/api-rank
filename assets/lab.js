@@ -10,35 +10,50 @@
     async function stations() {
         return (await load('stations_info')).filter(s => s.alive !== false && /^https:\/\//i.test(s.url));
     }
-    function calculator() {
-        const field = (label, value='', step='any') => `<label>${label}<input type="number" min="0" step="${step}" required value="${value}"></label>`;
-        root.innerHTML = `<section><div class="duo">${field('每次输入 token',1000,1)}${field('每次输出 token',500,1)}</div>${field('月调用次数',1000,1)}
-            <button id="add" class="primary">添加平台</button> 单价按每百万 token，差额以最低有效报价为基准。</section><div class="duo" id="quotes"></div>`;
+    function speed() {
+        const box = $('#controls');
+        box.innerHTML = `<section><b>我的 API · 单次测速</b><p>仅测试你有权使用的 HTTPS 接口。点击后直发一次「Reply OK」，最多生成 8 token，按平台规则可能收费。含网络和生成时间，30 秒超时。密钥仅本页使用，禁止跳转。</p>
+        <input type="url" autocomplete="off" placeholder="HTTPS Base URL，例如 https://example.com/v1">
+        <div class="duo"><input type="password" autocomplete="off" placeholder="API Key"><input placeholder="模型 ID"></div>
+        <p id="destination"></p><button class="primary" id="probe">开始测速</button><button id="cancel" hidden>取消</button><output></output></section>`;
+        const [url,key,model] = all('#controls input'), out = box.querySelector('output');
+        let address = '', request;
         function update() {
-            const values = node => Array.from(node.querySelectorAll('[type=number]'), el => el.validity.valid ? el.valueAsNumber : NaN);
-            const [x,y,n] = values(root.firstElementChild);
-            const rows = all('#quotes section').map(row => {
-                const [a,b,m] = values(row);
-                const cost = (x*a+y*b)*m/1e6;
-                return {out:row.querySelector('output'), cost, valid:Number.isFinite(cost*n)};
-            });
-            const low = Math.min(...rows.filter(r=>r.valid).map(r=>r.cost));
-            const fmt = v => Number(v.toPrecision(9));
-            for (const {out,cost,valid} of rows) out.textContent = valid ? `单次 ${fmt(cost)} · 月费 ${fmt(cost*n)} · 月差额 ${fmt((cost-low)*n)}` : '请补全非负用量和报价';
+            if (address !== url.value) key.value = '';
+            address = url.value;
+            $('#destination').textContent = '请求目标：' + (ChatAPI.endpoint(address.trim()) || '请填写 HTTPS 基础地址，不含 /chat/completions');
+            out.textContent = '';
         }
-        let count = 0;
-        function add() {
-            const row = document.createElement('section');
-            row.innerHTML = `<label>平台<input value="平台 ${++count}"></label><div class="duo">${field('输入单价')}${field('输出单价')}</div>${field('计费倍率',1)}<output></output><br><button>移除</button>`;
-            row.querySelector('button').onclick = () => { row.remove(); update(); };
-            $('#quotes').append(row);
-            update();
-        }
-        root.oninput = update;
-        $('#add').onclick = add;
-        add(); add();
+        box.oninput = update;
+        update();
+        $('#cancel').onclick = () => request.abort();
+        $('#probe').onclick = async () => {
+            if (address !== url.value) update();
+            const config = {target:ChatAPI.endpoint(address.trim()),key:key.value.trim(),model:model.value.trim()};
+            if (!config.target || !config.key || !config.model) { out.textContent = '请补全地址、密钥与模型'; return; }
+            request = new AbortController();
+            const timer = setTimeout(()=>request.abort('timeout'),30000);
+            const busy = active => {
+                all('#controls input,#probe').forEach(el=>el.disabled=active);
+                $('#cancel').hidden = !active;
+                document.body.classList.toggle('scanning',active);
+            };
+            busy(true);
+            out.textContent = '等待完整响应…';
+            const start = performance.now();
+            try {
+                await ChatAPI.send(config,[{role:'user',content:'Reply OK'}],request.signal,true);
+                out.textContent = '成功';
+            } catch (e) {
+                out.textContent = request.signal.aborted ? (request.signal.reason==='timeout'?'超时':'已取消') : '失败 · '+e.message;
+            } finally {
+                out.textContent += ` · ${Math.round(performance.now()-start)} ms`;
+                clearTimeout(timer);
+                busy(false);
+            }
+        };
     }
-    async function chat() {
+    async function chat(page) {
         const arena = page === 'arena';
         const config = i => `<section class="config"><b>连接 ${i}</b><label><input type="url" placeholder="HTTPS Base URL，如 https://example.com/v1" autocomplete="off"></label><input type="password" autocomplete="off" placeholder="API Key"><input placeholder="模型 ID"></section>`;
         root.innerHTML = `<p>仅限支持 CORS 的 OpenAI 兼容接口。密钥不保存，问题和密钥直接发送至所填地址，可能产生费用。只使用可信端点。</p>
@@ -94,6 +109,7 @@
                 } catch (e) { return {error:e.message}; }
             }));
             clearTimeout(timer);
+            if (!result.isConnected) return;
             busy(false);
             if (controller.signal.aborted) {
                 info.textContent = controller.signal.reason === 'timeout' ? '请求超时' : '已取消';
@@ -131,6 +147,7 @@
             $('#sample').textContent = {gpt:'请整理成任务表：周五前小林提交报价，小李负责审核，期限未定。',claude:'找出以下条款的歧义并改写：随时可退，付款七天后不接受退款。',gemini:'为杭州两日游设计步行和公交两套方案，每人预算 500 元。',deepseek:'用 Python 实现二分查找，解释空数组和重复值的处理。'}[page];
             $('#use').onclick = () => question.value = $('#sample').textContent;
             const matches = (await stations()).filter(s=>s.models?.some(m=>m.toLowerCase().includes(page))).slice(0,8);
+            if (!result.isConnected) return;
             for (const site of matches) {
                 const a = document.createElement('a');
                 a.href = site.url;
@@ -209,6 +226,20 @@
         $('#filter').oninput = render;
         render();
     }
-    if (page === 'calculator') calculator();
-    else (page === 'status' ? statusMap() : chat()).catch(()=>root.append('站库暂时不可用，请刷新。'));
+    const unavailable = () => root.append('站库暂时不可用，请刷新。');
+    if (page === 'status') {
+        speed();
+        statusMap().catch(unavailable);
+    } else {
+        const modes = {arena:'双模型盲评',gpt:'GPT',claude:'Claude',gemini:'Gemini',deepseek:'DeepSeek'};
+        function switchMode() {
+            const hash = location.hash.slice(1);
+            const mode = Object.hasOwn(modes,hash) ? hash : 'arena';
+            if ($('#stop') && !$('#stop').hidden) { $('#stop').click(); }
+            $('#controls').innerHTML = Object.entries(modes).map(([id,label])=>`<a href="#${id}" aria-current="${mode===id}">${label}</a>`).join('');
+            chat(mode).catch(unavailable);
+        }
+        window.addEventListener('hashchange',switchMode);
+        switchMode();
+    }
 })();

@@ -11,7 +11,16 @@
 .lab main *{box-sizing:border-box;min-width:0}
 .lab header,.lab section{position:relative;padding:clamp(16px,3vw,32px);background-color:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 36px #14529809;margin-bottom:16px}
 .lab header{padding-right:37%;overflow:hidden}
-.lab header:after{content:'';position:absolute;inset:0 0 0 63%;background:url(filament.svg) no-repeat center/contain}
+.hero:has(>.orbit){position:relative;isolation:isolate}
+.orbit{position:absolute;pointer-events:none;top:0;right:0;width:37%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.hero>.orbit{width:62%;opacity:.68;z-index:0}
+.hero:has(>.orbit) .hero-grid{position:relative;z-index:1}
+.lab #controls a{display:inline-block;margin:0 6px 8px 0}
+.lab main #controls a[aria-current=true]{background:#235cce;color:white;box-shadow:0 5px 16px #3167cf30}
+.lab #heat button:focus,.lab #heat button:hover{box-shadow:inset 0 0 0 2px var(--accent)}
+.lab #detail{scroll-margin:90px}
+@media(prefers-reduced-motion:no-preference){.lab #heat button,.lab #controls a{transition:transform .18s,background-color .18s}.lab #controls a:hover,.lab #heat button:hover{transform:translateY(-2px)}.lab #detail b,.lab #result section{display:block;animation:lab-rise .24s ease-out}@keyframes lab-rise{from{opacity:.3;transform:translateY(5px)}}}
+@media(max-width:700px){.hero>.orbit{width:100%;height:340px;opacity:.38}.lab main header:has(.orbit){padding-right:35%}.lab .orbit{width:34%}}
 .lab small,.lab output,.lab b{color:var(--accent);font-weight:650;letter-spacing:.04em}
 .lab h1{font-size:clamp(24px,4vw,38px);margin:4px 0;letter-spacing:-.04em}
 .lab p{margin:6px 0 12px}

@@ -3,7 +3,7 @@
     const groups = [
         ['榜单', [['排行榜', 'index.html#ranking'], ['全部站点', 'all-stations.html'], ['失效站点', 'dead-sites.html']]],
         ['选站', [['快速选站', 'index.html#finderModal'], ['选站指南', 'index.html#guide'], ['提交收录', 'index.html#submitModal']]],
-        ['AI工具', [['实用工具', 'tools.html'], ['模型竞技场', 'arena.html'], ['API 价格计算器', 'calculator.html'], ['官网状态地图', 'status.html'], ['GPT 体验', 'gpt.html'], ['Claude 体验', 'claude.html'], ['Gemini 体验', 'gemini.html'], ['DeepSeek 体验', 'deepseek.html'], ['AI 团队', 'ai-team.html'], ['GPT-6.3 Astra', 'astra.html'], ['反推提示词', 'img-prompt.html'], ['绘图与视频', 'creative-tools.html'], ['第三方服务', 'tools.html#services']]],
+        ['AI工具', [['实用工具', 'tools.html'], ['模型竞技场', 'arena.html'], ['测速状态地图', 'status.html'], ['AI 团队', 'ai-team.html'], ['GPT-6.3 Astra', 'astra.html'], ['反推提示词', 'img-prompt.html'], ['绘图与视频', 'creative-tools.html'], ['第三方服务', 'tools.html#services']]],
         ['新闻与指南', [['新闻与指南', 'news.html'], ['文章列表', 'news.html#archive']]]
     ];
     const icons = [
