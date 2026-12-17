@@ -3,7 +3,7 @@
     --text-primary: #102442;
     --text-secondary: #475b75;
     --text-muted: #596c85;
-    --accent: #164bc8;
+    --accent: var(--ui-blue);
     --accent-light: var(--accent);
     --bg-card: #fff;
     --bg-hover: #edf3ff;
@@ -31,8 +31,8 @@
 .navbar .nav-links a.active { color: var(--accent); background: var(--bg-hover); }
 .navbar .logo-icon, .hero .btn-primary, #ranking .btn-primary, #ranking .filter-tab.active {
     color: white;
-    background: #164bc8;
-    border-color: #164bc8;
+    background: var(--ui-blue);
+    border-color: var(--ui-blue);
     border-radius: 6px;
     box-shadow: none;
 }
@@ -50,7 +50,7 @@ body :is(.hero, #ranking, .section-modal, .rank-dialog, .modal) {
 .hero { padding: 118px 0 38px; }
 .hero::before, .hero::after, .hero .hero-stats-card::before { content: none; }
 .hero .hero-grid { gap: clamp(28px, 5vw, 76px); grid-template-columns: 1.06fr 1fr; }
-.hero .hero-left h1 { font-size: clamp(34px, 4.4vw, 60px); line-height: 1.16; letter-spacing: -.035em; margin: 16px 0; text-wrap: balance; }
+.hero .hero-left h1 { font-size: clamp(28px, 3.6vw, 52px); line-height: 1.16; letter-spacing: -.035em; margin: 16px 0; text-wrap: balance; }
 .hero .gradient-text { color: var(--accent); background: none; -webkit-text-fill-color: currentColor; }
 .hero .hero-left p { max-width: 31em; color: var(--ui-muted); font-size: clamp(15px, 1.25vw, 17px); line-height: 1.8; margin: 0; }
 .hero .hero-cta { margin-top: 24px; gap: 10px; }
@@ -99,13 +99,13 @@ body :is(.hero, #ranking, .section-modal, .rank-dialog, .modal) {
 [data-theme=dark] .hero .hero-stat a { --red: #ffacbe; }
 .hero .hero-stat { --purple: var(--ui-ink); }
 .hero .btn, #ranking .btn, .section-modal .btn, .modal .btn { border-radius: 10px; font-family: inherit; }
-.hero .btn { min-height: 46px; padding: 11px 20px; font-size: 15px; }
+.hero .btn { min-height: 42px; padding: 10px 18px; font-size: 13px; }
 .hero .btn-ghost { background: var(--ui-panel); border: 1px solid var(--ui-line); color: var(--ui-ink); box-shadow: var(--ui-shadow); }
 .hero .btn-ghost:hover { color: var(--ui-link); border-color: currentColor; }
 .hero .btn-primary, #ranking .btn-primary, #ranking .filter-tab.active, .section-modal .btn-primary, .modal .btn-primary, #ranking .compare-open {
-    background: var(--ui-blue); border-color: var(--ui-blue); color: white; border-radius: 10px; box-shadow: 0 3px 9px #2156d922;
+    background: var(--ui-blue); border-color: var(--ui-blue); color: white; border-radius: 10px; box-shadow: 0 3px 9px #4a90d922;
 }
-:is(.hero, #ranking, .section-modal, .modal) .btn-primary:hover { background: #1947b9; box-shadow: 0 5px 14px #2156d936; }
+:is(.hero, #ranking, .section-modal, .modal) .btn-primary:hover { background: var(--ui-hover); box-shadow: 0 5px 14px #4a90d936; }
 #ranking, #guide { scroll-margin-top: 80px; }
 #ranking { padding-block: 28px 56px; }
 #ranking.full-ranking { padding-top: 112px; }
@@ -115,8 +115,8 @@ body :is(.hero, #ranking, .section-modal, .rank-dialog, .modal) {
 #ranking .section-title::before, #ranking .rank-card::before { display: none; }
 #sectionDate, #ranking #sectionCount { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
 #ranking :is(.creative-tools-btn, .score-info-btn) { background: none; border: none; color: var(--accent); padding: 6px; margin: 0; box-shadow: none; cursor: pointer; }
-#ranking .section-title { font-size: clamp(23px, 2vw, 30px); letter-spacing: -.02em; color: var(--ui-ink); }
-#ranking.full-ranking .section-title { font-size: clamp(24px, 3vw, 38px); }
+#ranking .section-title { font-size: 24px; letter-spacing: -.02em; color: var(--ui-ink); }
+#ranking.full-ranking .section-title { font-size: clamp(20px, 2vw, 24px); }
 #ranking :is(.creative-tools-btn, .score-info-btn) { font: 600 13px/1.5 var(--ui-font); padding: 7px 11px; background: var(--ui-tint); border-radius: 10px; }
 #ranking :is(.creative-tools-btn, .score-info-btn):hover { color: white; background: var(--ui-blue); }
 #ranking .search-box { position: relative; }
@@ -162,7 +162,7 @@ body :is(.hero, #ranking, .section-modal, .rank-dialog, .modal) {
 }
 #rankingList .rank-card:is(:hover, :focus-within) {
     border-color: color-mix(in srgb, var(--ui-link) 45%, var(--ui-line));
-    box-shadow: 0 8px 26px #2156d913;
+    box-shadow: 0 8px 26px #4a90d913;
 }
 #rankingList .rank-card[hidden], #rankingList .rank-card.dead { display: none !important; }
 #rankingList .rank-number {
@@ -183,7 +183,7 @@ body :is(.hero, #ranking, .section-modal, .rank-dialog, .modal) {
 #rankingList .rank-number { grid-area: 1 / 1; position: static !important; }
 #rankingList .rank-action { grid-row: 2; }
 #rankingList .rank-info-top { flex-wrap: wrap; gap: 6px; }
-#rankingList .rank-name { white-space: normal; color: var(--text-primary); font-size: 18px; }
+#rankingList .rank-name { white-space: normal; color: var(--text-primary); font-size: 16px; }
 #rankingList .like-btn { opacity: 1; min-height: 28px; }
 #rankingList .rank-tags { margin-left: 4px; flex-wrap: wrap; }
 #rankingList .tag:not(.tag-official) { color: var(--ui-muted); background: var(--ui-bg); border: none; border-radius: 7px; padding: 4px 8px; }
@@ -207,7 +207,7 @@ body :is(.hero, #ranking, .section-modal, .rank-dialog, .modal) {
 .rank-tools, .rank-dialog header { justify-content: space-between; margin: 12px 0; }
 .rank-tools button, .rank-choices :is(a, button, label), .rank-dialog button {
     background: var(--bg-card); color: var(--text-secondary); font-family: inherit; line-height: 1.5;
-    font-size: 14px; padding: 6px 9px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
+    font-size: 12px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
     transition: color .16s, background-color .16s, border-color .16s;
 }
 .rank-choices input { accent-color: var(--accent); width: 16px; height: 16px; }
@@ -219,6 +219,7 @@ body :is(.hero, #ranking, .section-modal, .rank-dialog, .modal) {
     margin: auto; width: min(960px, 96vw); padding: 0 16px 16px; max-height: 88dvh;
     background: var(--bg-card); color: var(--text-primary); border: 0; border-radius: 12px;
 }
+body .section-modal-overlay { z-index: 1010; }
 .rank-dialog::backdrop, body .section-modal-overlay, body .modal-overlay { background: rgb(7 19 41 / 52%); backdrop-filter: blur(7px); }
 body :is(.rank-dialog, .section-modal, .modal) { border-radius: 18px; background: var(--ui-panel); border: 1px solid var(--ui-line); box-shadow: 0 24px 74px #0003; }
 .section-modal .section-modal-close, .rank-dialog button:hover, .rank-tools button[aria-pressed=true], .rank-choices :is([aria-pressed=true], label:has(:checked)) { background: var(--ui-tint); color: var(--ui-link); border-radius: 10px; }
@@ -238,9 +239,9 @@ body :is(.rank-dialog, .section-modal, .modal) { border-radius: 18px; background
 .rank-dialog table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
 .rank-dialog :is(th, td) { padding: 12px 8px; border-bottom: 1px solid var(--border); min-width: 132px; overflow-wrap: anywhere; }
 .rank-dialog tr > :first-child { min-width: 52px; position: sticky; left: 0; background: var(--bg-card); color: var(--text-secondary); }
-#rankingList .rank-score { color: var(--accent); font-size: 25px; font-variant-numeric: tabular-nums; }
+#rankingList .rank-score { color: var(--ui-link); font-size: 22px; font-variant-numeric: tabular-nums; }
 #rankingList .rank-score small { color: var(--text-muted); font-size: 12px; }
-#rankingList .btn-primary { padding: 9px 14px; font-size: 14px; min-height: 40px; }
+#rankingList .btn-primary { padding: 8px 13px; font-size: 12px; min-height: 36px; }
 @media (max-width: 1050px) {
     .navbar .nav-badge { display: none; }
     .navbar .nav-links a { padding-inline: 5px; font-size: 13px; }

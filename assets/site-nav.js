@@ -2,7 +2,7 @@
     const root = new URL('../', document.currentScript.src);
     const groups = [
         ['榜单', [['排行榜', 'index.html#ranking'], ['全部站点', 'all-stations.html'], ['失效站点', 'dead-sites.html']]],
-        ['选站', [['快速选站', 'index.html#finderModal'], ['选站指南', 'index.html#guide']]],
+        ['选站', [['快速选站', 'index.html#finderModal'], ['选站指南', 'index.html#guide'], ['提交收录', 'index.html#submitModal']]],
         ['AI工具', [['实用工具', 'tools.html'], ['反推提示词', 'img-prompt.html'], ['绘图与视频', 'creative-tools.html'], ['第三方服务', 'tools.html#services']]],
         ['新闻与指南', [['新闻与指南', 'news.html'], ['文章列表', 'news.html#archive']]],
         ['更多', [['关于本站', 'about.html'], ['GitHub 仓库', 'https://github.com/Chenking-maker/api-rank']]]
@@ -25,7 +25,6 @@
         if (document.querySelector('.site-nav')) return;
         const host = document.querySelector('body > nav.navbar, body > .mast, [data-site-nav]') || document.createElement('nav');
         const theme = host.querySelector('#theme, #themeToggle');
-        const finder = host.querySelector('a[onclick*="inder"]');
         const path = location.pathname.slice(root.pathname.length).replace(/\.html$/, '') || 'index';
         const bar = document.createElement('div');
         bar.className = 'sn-row';
@@ -75,9 +74,11 @@
                 if (path.startsWith('news/') && href === 'news.html' || path.startsWith('stations/') && href === 'all-stations.html') link.setAttribute('aria-current', 'location');
                 link.onclick = event => {
                     close();
-                    if (href.endsWith('#finderModal') && finder && !event.ctrlKey && !event.metaKey) {
+                    const id = link.hash.slice(1);
+                    if (['finderModal', 'submitModal'].includes(id) && document.getElementById(id) && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
                         event.preventDefault();
-                        finder.click();
+                        (menu.offsetWidth ? menu : group.firstElementChild).focus();
+                        window.openSectionModal(id);
                     }
                 };
                 group.lastChild.append(link);

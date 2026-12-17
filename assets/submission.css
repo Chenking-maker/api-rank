@@ -1,0 +1,83 @@
+#submitModal {
+    --submission-error: #b33535;
+    padding: 24px 14px;
+    overscroll-behavior: contain;
+}
+[data-theme="dark"] #submitModal { --submission-error: #ffa6a6; }
+#submitModal .section-modal {
+    max-width: 540px;
+    min-width: 0;
+    padding: clamp(18px, 5vw, 30px);
+    background: var(--ui-panel, var(--bg-card));
+    border: 1px solid var(--ui-line, var(--border));
+    border-radius: 18px;
+    color: var(--ui-ink, var(--text-primary));
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+#submitModal h2 { font-size: 20px; padding-right: 40px; line-height: 1.45; }
+#submitModal p, #submitModal dt, #submitModal .pending-url, #submitModal .pending-count {
+    color: var(--ui-muted, var(--text-secondary));
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+#submitModal form, #submitModal .pending-section {
+    border-top: 1px solid var(--ui-line, var(--border));
+    margin-top: 20px;
+    padding-top: 18px;
+}
+#submitModal label, #submitModal h3, #submitModal .pending-name { font-size: 13px; font-weight: 600; }
+#submitModal label span, #submitModal strong, #submitModal #submissionStatus { color: var(--ui-link, var(--ui-blue, #4A90D9)); }
+#submitModal label span { margin-left: 6px; font-weight: 400; }
+#submitModal input, #submitModal button { border-radius: 10px; }
+#submitModal input, #submitModal #submitBtn {
+    width: 100%;
+    padding: 11px 14px;
+    margin-top: 8px;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--ui-line, var(--border));
+}
+#submitModal :focus-visible { outline: 2px solid var(--ui-blue, #4A90D9); outline-offset: 2px; }
+#submitModal input[aria-invalid="true"] { border-color: var(--submission-error); }
+#submitModal input[aria-invalid="true"] ~ #submissionStatus, #submitModal .status-fail { color: var(--submission-error); }
+#submitModal .submission-preview {
+    margin: 16px 0 10px;
+    background: var(--ui-tint, var(--bg-secondary));
+    padding: 14px 16px;
+    border-radius: 18px;
+}
+#submitModal dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 16px; }
+#submitModal dd { margin: 6px 0 0; }
+#submitModal #submitBtn {
+    background: var(--ui-blue, #4A90D9);
+    color: white;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+#submitModal #submitBtn:hover { filter: brightness(.93); }
+#submitModal #submissionIssue:not([hidden]) {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    margin-top: 10px;
+    color: var(--ui-link, var(--ui-blue, #4A90D9));
+    border: 1px solid var(--ui-line, var(--border));
+    border-radius: 10px;
+    font-weight: 600;
+}
+#submitModal #submitBtn:disabled { opacity: .7; cursor: progress; }
+#submitModal .pending-item, #submitModal .pending-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#submitModal .pending-item { padding: 12px 0; background: transparent; }
+#submitModal .pending-info { min-width: 0; }
+#submitModal .pending-url { white-space: normal; }
+#submitModal .pending-status { font-size: 13px; flex: none; }
+@media (max-width: 520px) {
+    #submitModal { padding: 12px; }
+    #submitModal .pending-item { flex-direction: column; align-items: start; }
+    #submitModal .pending-info { max-width: 100%; }
+    #submitModal input { font-size: 16px; }
+}

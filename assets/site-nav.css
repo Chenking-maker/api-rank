@@ -1,12 +1,13 @@
 :root {
-    --ui-blue: #2156d9;
-    --ui-link: var(--ui-blue);
+    --ui-blue: #4a90d9;
+    --ui-link: #266ca9;
+    --ui-hover: #357fc5;
     --ui-bg: #f5f7fb;
     --ui-panel: #fff;
     --ui-ink: #12213a;
     --ui-muted: #53637b;
     --ui-line: #dfe6f0;
-    --ui-tint: #ebf1ff;
+    --ui-tint: #eaf5ff;
     --ui-shadow: 0 2px 4px #142e5804, 0 8px 26px #142e5808;
     --ui-font: 'Outfit', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
     --ui-radius: 18px;

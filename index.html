@@ -5630,6 +5630,7 @@
     </script>
 
     <link rel="stylesheet" href="assets/ranking.css">
+    <link rel="stylesheet" href="assets/finder.css">
     <script defer src="assets/compare.js"></script>
 <link rel="stylesheet" href="assets/site-nav.css">
 <script defer src="assets/site-nav.js"></script>
@@ -5768,287 +5769,87 @@
     <!-- Finder Modal - 快速选站 -->
 
     <div class="section-modal-overlay" id="finderModal">
-
-        <div class="section-modal">
-
-            <button class="section-modal-close" onclick="closeSectionModal('finderModal')">✕</button>
-
-            <div class="finder-header">
-
-                <h2>快速选站</h2>
-
-                <div style="margin-top: 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;">
-                    <a href="https://github.com/Chenking-maker/api-rank" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; background: #4A90D9; color: #fff; border-radius: 6px; text-decoration: none; font-weight: 600; white-space: nowrap; font-size: 13px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
-                        ⭐ 请多多Star 我的GitHub
-                    </a>
-                    <span style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px;">
-                        <span style="font-weight: 600; color: var(--text);">💛 资助打赏</span>
-                        <span style="background: var(--bg-main); padding: 3px 10px; border-radius: 4px; border: 1px solid var(--border); font-family: monospace; font-size: 12px; cursor: pointer; user-select: all;" onclick="navigator.clipboard.writeText('0x8F459Ac9A44206aa6E49Ca24Ea8a091f080FBE95');showToast('USDT地址已复制')" title="点击复制地址">
-                            USDT(BEP20): 0x8F459Ac9A44206aa6E49Ca24Ea8a091f080FBE95
-                        </span>
-                    </span>
+        <div class="section-modal" role="dialog" aria-modal="true" aria-labelledby="finderTitle">
+            <button class="section-modal-close" aria-label="关闭快速选站" onclick="closeSectionModal('finderModal')">
+                <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+            </button>
+            <h2 id="finderTitle">快速选站</h2>
+            <p>按站点资料筛选。月预算仅对应价位档，实际费用取决于用量。</p>
+            <form id="finderFilters" onsubmit="event.preventDefault(); startFinder()" onchange="document.getElementById('finderResults').hidden = true" onreset="document.getElementById('finderResults').hidden = true">
+                <label>使用模型<select id="finderModel">
+                    <option value="all">不限模型</option><option value="claude">Claude</option>
+                    <option value="gpt">GPT</option><option value="gemini">Gemini</option>
+                    <option value="domestic">国产模型</option><option value="multi">多模型（至少两种）</option>
+                </select></label>
+                <label>使用场景<select id="finderScene">
+                    <option value="coding">编程开发</option><option value="chat">对话与写作</option>
+                    <option value="api">API 调用</option><option value="enterprise">企业生产环境</option><option value="learning">学习测试</option>
+                </select></label>
+                <label>月预算<select id="finderBudget">
+                    <option value="low">50 元以内</option><option value="medium">50–200 元</option>
+                    <option value="high">200 元以上</option><option value="enterprise">企业级（充足）</option>
+                </select></label>
+                <label>并发需求<select id="finderConcurrency">
+                    <option value="low">低并发</option><option value="medium">中并发</option><option value="high">高并发</option>
+                </select></label>
+                <label>付费方式<select id="finderPayment">
+                    <option value="both">不限方式</option><option value="payg">按量计费</option><option value="monthly">包月套餐</option>
+                </select></label>
+                <label>特殊需求<select id="finderSpecial">
+                    <option value="none">不限需求</option><option value="direct">国内直连</option>
+                    <option value="stable">稳定性优先</option><option value="cheap">低价优先</option><option value="fast">响应速度优先</option>
+                </select></label>
+                <div class="finder-actions">
+                    <button type="reset">重置</button>
+                    <button type="button" onclick="randomPick()" id="randomPickBtn">随机选一站</button>
+                    <button type="submit">开始匹配</button>
                 </div>
-
+            </form>
+            <div id="finderResults" hidden aria-live="polite">
+                <h3></h3>
+                <div id="finderCards"></div>
+                <details id="finderReport"><summary>查看详细对比</summary><div id="reportContent"></div></details>
             </div>
-
-                
-
-                <div class="finder-form">
-
-                    <div class="form-row">
-
-                        <div class="form-group">
-
-                            <label class="form-label">使用模型 *</label>
-
-                            <select id="finderModel" class="form-select">
-
-                                <option value="all">不限</option>
-
-                                <option value="claude">Claude</option>
-
-                                <option value="gpt">GPT</option>
-
-                                <option value="gemini">Gemini</option>
-
-                                <option value="domestic">国产模型（DeepSeek/通义/豆包等）</option>
-
-                                <option value="multi">多模型都需要</option>
-
-                            </select>
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label class="form-label">月预算 *</label>
-
-                            <select id="finderBudget" class="form-select">
-
-                                <option value="low">低预算（50元以内）</option>
-
-                                <option value="medium">中等预算（50-200元）</option>
-
-                                <option value="high">高预算（200元以上）</option>
-
-                                <option value="enterprise">企业级（预算充足）</option>
-
-                            </select>
-
-                        </div>
-
-
-                    
-
-                    <div class="form-row">
-
-                        <div class="form-group">
-
-                            <label class="form-label">使用场景 *</label>
-
-                            <select id="finderScene" class="form-select">
-
-                                <option value="coding">编程开发（Claude Code/Cursor等）</option>
-
-                                <option value="chat">日常对话/写作</option>
-
-                                <option value="api">API调用/应用开发</option>
-
-                                <option value="enterprise">企业生产环境</option>
-
-                                <option value="learning">学习测试</option>
-
-                            </select>
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label class="form-label">特殊需求</label>
-
-                            <select id="finderSpecial" class="form-select">
-
-                                <option value="none">无特殊需求</option>
-
-                                <option value="direct">国内直连（无需翻墙）</option>
-
-                                <option value="stable">高稳定性（企业级SLA）</option>
-
-                                <option value="cheap">最低价格优先</option>
-
-                                <option value="fast">响应速度优先</option>
-
-                            </select>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <div class="form-row">
-
-                        <div class="form-group">
-
-                            <label class="form-label">并发需求</label>
-
-                            <select id="finderConcurrency" class="form-select">
-
-                                <option value="low">低并发（个人使用）</option>
-
-                                <option value="medium">中等并发（小团队）</option>
-
-                                <option value="high">高并发（企业/大流量）</option>
-
-                            </select>
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label class="form-label">付费方式偏好</label>
-
-                            <select id="finderPayment" class="form-select">
-
-                                <option value="both">都可以</option>
-
-                                <option value="payg">按量计费（用多少付多少）</option>
-
-                                <option value="monthly">包月套餐（固定费用）</option>
-
-                            </select>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: stretch;">
-
-                        <button class="submit-btn finder-btn" onclick="startFinder()" style="flex: 1; min-width: 180px; display: flex; align-items: center; justify-content: center; gap: 8px;">
-
-                            <span>🔍</span>
-
-                            <span>开始智能匹配</span>
-
-                        </button>
-
-                        <button onclick="randomPick()" id="randomPickBtn" style="flex: 1; min-width: 180px; background: var(--bg-card); border: 2px dashed var(--accent); color: var(--text-primary); padding: 12px 24px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s; position: relative; overflow: hidden;">
-
-                            <span style="font-size: 20px;">🎁</span>
-
-                            <span id="randomPickText">随机盲盒·试试手气</span>
-
-                            <span style="position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(74,144,217,0.15), transparent); transition: left 0.6s;" id="randomPickShine"></span>
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- Finder Results -->
-
-                <div class="finder-results" id="finderResults" style="display:none;">
-
-                    <div class="finder-results-header">
-
-                        <h3>📊 为您推荐以下中转站</h3>
-
-                    </div>
-
-
-
-                    <div class="finder-cards" id="finderCards">
-
-                        <!-- 结果卡片将通过JS动态生成 -->
-
-                    </div>
-
-
-
-                    <!-- 对比报告 -->
-
-                    <div class="finder-report" id="finderReport" style="display:none;">
-
-                        <h3>📋 详细对比分析报告</h3>
-
-                        <div class="report-content" id="reportContent">
-
-                            <!-- 报告内容将通过JS动态生成 -->
-
-                        </div>
-
-                    </div>
-
-                </div>
-
+            <div class="finder-links">
+                <a href="https://github.com/Chenking-maker/api-rank" target="_blank" rel="noopener noreferrer">GitHub Star</a>
+                <details><summary>资助项目 · USDT (BEP20)</summary>
+                    <button type="button" title="复制地址" onclick="navigator.clipboard.writeText(this.textContent).then(() => showToast('USDT 地址已复制')).catch(() => showToast('请手动复制地址'))">0x8F459Ac9A44206aa6E49Ca24Ea8a091f080FBE95</button>
+                </details>
             </div>
-
         </div>
-
     </div>
 
 
 
     <!-- Submit Modal - 提交收录 -->
 
+    <link rel="stylesheet" href="assets/submission.css">
     <div class="section-modal-overlay" id="submitModal">
-
-        <div class="section-modal">
-
-            <button class="section-modal-close" onclick="closeSectionModal('submitModal')">✕</button>
-
-            <div class="submit-header">
-
-                <h2>🔍 提交中转站收录</h2>
-
-                <p>输入中转站网址，系统将模拟检测其可用性（基于公开信息评估），审核通过后收录</p>
-
-            </div>
-
-                <div class="submit-form">
-
-                    <div class="form-group">
-
-                        <label class="form-label">中转站网址</label>
-
-                        <input type="url" id="siteUrl" class="form-input" placeholder="输入中转站网址，系统将自动识别名称、模型、特点等信息" />
-
-                    </div>
-
-                    <div class="submit-hint">
-
-                        <span>💡 只需填写网址即可，系统会自动：</span>
-
-                        <span>① 验证是否为中转站 → ② 识别名称和特点 → ③ 检测模型支持 → ④ 6维度评分 → ⑤ 提交审核</span>
-
-                    </div>
-
-                    <button class="submit-btn" id="submitBtn" onclick="submitSite()">
-
-                        <span>🚀</span>
-
-                        <span>提交并模拟评估</span>
-
-                    </button>
-
-                </div>
-
-
-
-                <!-- Pending Queue -->
-
-                <div class="pending-section" id="pendingSection" style="display:none;">
-
+        <div class="section-modal" role="dialog" aria-modal="true" aria-labelledby="submissionTitle">
+            <button class="section-modal-close" aria-label="关闭收录申请" onclick="closeSectionModal('submitModal')">×</button>
+            <h2 id="submissionTitle">提交中转站收录</h2>
+            <p>本地初评仅供参考。申请需在 GitHub 确认后公开发布，请勿填写隐私信息。</p>
+            <form novalidate onsubmit="event.preventDefault(); submitSite()">
+                <label for="siteUrl">中转站官网 <span>必填</span></label>
+                <input type="url" id="siteUrl" required inputmode="url" autocapitalize="none" spellcheck="false"
+                       placeholder="https://example.com" aria-describedby="submissionHelp submissionStatus"
+                       oninput="previewSubmission()">
+                <p id="submissionHelp">省略协议时默认使用 HTTPS。请勿填写密钥、登录链接或邀请码。</p>
+                <section class="submission-preview" aria-label="提交预览">
+                    <strong>提交预览</strong>
+                    <dl>
+                        <dt>检测地址</dt><dd id="submissionAddress">输入官网网址后显示</dd>
+                        <dt>公开官网</dt><dd id="submissionPublic">仅预填官网根地址</dd>
+                    </dl>
+                </section>
+                <p id="submissionStatus" role="status" aria-live="polite"></p>
+                <button type="submit" id="submitBtn"><span>检测并保存到本地</span></button>
+                <a id="submissionIssue" target="_blank" rel="noopener noreferrer" hidden>前往 GitHub 确认申请</a>
+            </form>
+            <div class="pending-section" id="pendingSection" style="display:none;">
                     <div class="pending-header">
-
-                        <h3>📋 检测队列</h3>
-
-                        <span class="pending-count" id="pendingCount">0 个待检测</span>
+                        <h3>检测记录</h3>
+                        <span class="pending-count" id="pendingCount">0 条记录</span>
 
                     </div>
 
@@ -7943,13 +7744,19 @@
             if (el) {
                 el.classList.remove('active');
                 document.body.style.overflow = '';
-                el.returnFocus?.focus();
+                if (location.hash === '#' + id) history.replaceState(history.state, '', location.pathname + location.search);
+                el.returnFocus?.focus({preventScroll: true});
             }
         }
 
 
 
-        if (location.hash === '#finderModal') openSectionModal('finderModal');
+        function openLinkedSection() {
+            const id = location.hash.slice(1);
+            if (['finderModal', 'submitModal'].includes(id)) openSectionModal(id);
+        }
+        window.addEventListener('hashchange', openLinkedSection);
+        window.addEventListener('DOMContentLoaded', openLinkedSection);
 
         // 点击遮罩层关闭弹窗
 
@@ -8144,342 +7951,71 @@
 
 
 
-        function startFinder() {
-
-            const model = document.getElementById('finderModel').value;
-
-            const budget = document.getElementById('finderBudget').value;
-
-            const scene = document.getElementById('finderScene').value;
-
-            const special = document.getElementById('finderSpecial').value;
-
-            const concurrency = document.getElementById('finderConcurrency').value;
-
-            const payment = document.getElementById('finderPayment').value;
-
-
-
-            // 只从带邀请链接的站点中筛选
-
-            const candidates = stationDatabase.filter(s => s.link && (s.link.includes('aff=') || s.link.includes('invite=') || s.link.includes('ref=') || s.link.includes('aff_code=') || s.link.includes('code=')));
-
-
-
-            // 计算匹配分数
-
-            const results = candidates.map(station => {
-
-                let score = station.score;
-
-                
-
-                // 模型匹配
-
-                if (model !== 'all' && !station.models.includes(model) && !station.models.includes('domestic')) {
-
-                    score -= 3;
-
-                }
-
-                
-
-                // 预算匹配
-
-                if (budget === 'low' && station.price === 'high') score -= 2;
-
-                if (budget === 'high' && station.price === 'low') score += 0.5;
-
-                if (budget === 'enterprise' && station.concurrency !== 'high') score -= 1;
-
-                
-
-                // 场景匹配
-
-                if (!station.scene.includes(scene)) score -= 1;
-
-                
-
-                // 特殊需求
-
-                if (special !== 'none' && !station.special.includes(special)) score -= 1.5;
-
-                
-
-                // 并发匹配
-
-                if (concurrency === 'high' && station.concurrency !== 'high') score -= 1;
-
-                
-
-                // 付费方式
-
-                if (payment !== 'both' && station.payment !== payment && station.payment !== 'both') score -= 0.5;
-
-
-
-                return { ...station, matchScore: Math.max(score, 5).toFixed(2) };
-
-            }).sort((a, b) => b.matchScore - a.matchScore).slice(0, 5);
-
-
-
-            // 显示结果
-
-            displayFinderResults(results);
-
-        }
-
-
-
-        // 随机盲选
-
         function randomPick() {
-
-            const candidates = stationDatabase.filter(s => s.link && (s.link.includes('aff=') || s.link.includes('invite=') || s.link.includes('ref=') || s.link.includes('aff_code=') || s.link.includes('code=')));
-
-
-
-            const btn = document.getElementById('randomPickBtn');
-
-            const btnText = document.getElementById('randomPickText');
-
-            const shine = document.getElementById('randomPickShine');
-
-            const originalText = btnText.textContent;
-
-            const originalBorder = btn.style.border;
-
-
-
-            // 禁用按钮
-
-            btn.style.pointerEvents = 'none';
-
-            btn.style.opacity = '0.9';
-
-
-
-            // 添加闪光循环
-
-            let shineCount = 0;
-
-            const shineInterval = setInterval(() => {
-
-                shine.style.left = '100%';
-
-                setTimeout(() => { shine.style.left = '-100%'; }, 50);
-
-                shineCount++;
-
-            }, 400);
-
-
-
-            // 滚动动画效果
-
-            let count = 0;
-
-            const totalCount = 25;
-
-            const interval = setInterval(() => {
-
-                const randomIdx = Math.floor(Math.random() * candidates.length);
-
-                const randomStation = candidates[randomIdx];
-
-                btnText.textContent = '🎁 ' + randomStation.name;
-
-                btn.style.transform = 'scale(' + (1 + Math.sin(count * 0.5) * 0.03) + ')';
-
-                btn.style.border = '2px solid ' + (count % 2 === 0 ? 'var(--accent)' : 'var(--green)');
-
-                count++;
-
-
-
-                if (count >= totalCount) {
-
-                    clearInterval(interval);
-
-                    clearInterval(shineInterval);
-
-
-
-                    // 最终选中
-
-                    const finalIdx = Math.floor(Math.random() * candidates.length);
-
-                    const winner = candidates[finalIdx];
-
-
-
-                    btnText.textContent = '🎉 恭喜抽中：' + winner.name;
-
-                    btn.style.transform = 'scale(1)';
-
-                    btn.style.border = '2px solid var(--green)';
-
-                    btn.style.pointerEvents = '';
-
-                    btn.style.opacity = '';
-
-                    shine.style.left = '-100%';
-
-
-
-                    // 显示结果
-
-                    const results = [{ ...winner, matchScore: winner.score.toFixed(2) }];
-
-                    displayFinderResults(results, true);
-
-
-
-                    // 5秒后恢复按钮文字和样式
-
-                    setTimeout(() => {
-
-                        btnText.textContent = originalText;
-
-                        btn.style.border = originalBorder;
-
-                    }, 5000);
-
-                }
-
-            }, 80);
-
+            startFinder(true);
         }
 
+        function startFinder(random = false) {
+            const filters = document.getElementById('finderFilters').elements;
+            const model = filters.finderModel.value;
+            const scene = filters.finderScene.value;
+            const special = filters.finderSpecial.value;
+            const payment = filters.finderPayment.value;
+            const levels = { low: 1, medium: 2, high: 3, enterprise: 4 };
+            const domestic = ['domestic', 'deepseek', 'qwen', 'kimi', 'glm', 'doubao'];
+            const names = { domestic: '国产模型', deepseek: 'DeepSeek', qwen: '通义千问', kimi: 'Kimi', glm: 'GLM', doubao: '豆包', claude: 'Claude', gpt: 'GPT', gemini: 'Gemini', codex: 'Codex', grok: 'Grok' };
+            const prices = { low: '低价位', medium: '中价位', high: '高价位' };
+            const billing = { payg: '按量', monthly: '包月', both: '按量 / 包月' };
+            const capacity = { low: '低并发', medium: '中并发', high: '高并发' };
+            const tags = { direct: '国内直连', stable: '稳定', fast: '快速响应', cheap: '低价' };
+            const candidates = [];
+            for (const s of stationDatabase) {
+                if (!/^https:\/\/[^/]+\/(?:i\/|r\/|invite\/|.*[?&](?:i|aff|invite|ref|aff_code|code)=)/.test(s.link)) continue;
+                if (!s.scene.includes(scene) || levels[s.price] > levels[filters.finderBudget.value]) continue;
+                if (levels[s.concurrency] < levels[filters.finderConcurrency.value]) continue;
+                if (payment !== 'both' && s.payment !== 'both' && s.payment !== payment) continue;
+                if (special !== 'none' && !s.special.includes(special) && !(special === 'direct' && s.features.includes('国内直连'))) continue;
 
+                let models = [...new Set(s.models)];
+                if (model === 'domestic') models = models.filter(m => domestic.includes(m));
+                else if (model === 'multi') models = models.filter(m => m !== 'domestic');
+                else if (model !== 'all') models = models.filter(m => m === model);
+                if (models.length < (model === 'multi' ? 2 : 1)) continue;
 
-        function displayFinderResults(results, isRandom) {
-
-            document.getElementById('finderResults').style.display = 'block';
-
-            
-
-            const header = document.querySelector('#finderResults .finder-results-header h3');
-
-            if (header) {
-
-                header.textContent = isRandom ? '🎲 随机盲选结果' : '📊 为您推荐以下 ' + results.length + ' 个中转站';
-
+                const reasons = [models.slice(0, 2).map(m => names[m] || m).join(' / '), filters.finderScene.selectedOptions[0].text,
+                    prices[s.price], capacity[s.concurrency], billing[s.payment]];
+                if (tags[special]) reasons.push(tags[special]);
+                candidates.push({ ...s, reason: reasons.join(' · ') });
             }
-
-            
-
-            const cardsHtml = results.map((station, index) => `
-
-                <div class="finder-card" style="cursor: pointer;" onclick="window.open('${station.link || '#'}', '_blank')">
-
-                    <div class="finder-card-rank rank-${index + 1}">${index + 1}</div>
-
-                    <div class="finder-card-info">
-
-                        <h4>${escapeHtml(station.name)} <span style="font-size: 12px; color: #4A90D9;">↗ 点击访问</span></h4>
-
-                        <p>${escapeHtml(station.features.slice(0, 3).join(' · '))}</p>
-
-                    </div>
-
-                    <div class="finder-card-score">
-
-                        <div class="score">${escapeHtml(station.matchScore)}</div>
-
-                        <div class="label">匹配分</div>
-
-                    </div>
-
-                </div>
-
-            `).join('');
-
-
-
-            document.getElementById('finderCards').innerHTML = cardsHtml;
-
-
-
-            // 生成报告
-
-            generateReport(results);
-
-
-
-            // 滚动到结果
-
-            document.getElementById('finderResults').scrollIntoView({ behavior: 'smooth' });
-
+            candidates.sort((a, b) => {
+                if (special === 'fast') return b.speed - a.speed || b.score - a.score;
+                if (special === 'stable') return b.stability - a.stability || b.score - a.score;
+                if (special === 'cheap') return levels[a.price] - levels[b.price] || b.score - a.score;
+                return b.score - a.score;
+            });
+            const results = random && candidates.length ? [candidates[Math.floor(Math.random() * candidates.length)]] : candidates.slice(0, 5);
+            displayFinderResults(results, candidates.length, random);
         }
 
-
-
-        function generateReport(results) {
-
-            const topStation = results[0];
-
-            const reportContent = document.getElementById('reportContent');
-            reportContent.innerHTML = '';
-
-            const section1 = document.createElement('div');
-            section1.className = 'report-section';
-            section1.innerHTML = `<h4>🏆 最佳推荐：${escapeHtml(topStation.name)}</h4><p>根据您的需求，<strong>${escapeHtml(topStation.name)}</strong>是最匹配的选择，综合匹配度 ${escapeHtml(topStation.matchScore)} 分。</p><p>核心优势：${escapeHtml(topStation.features.join('、'))}</p>`;
-            reportContent.appendChild(section1);
-
-            const section2 = document.createElement('div');
-            section2.className = 'report-section';
-            const speedUl = document.createElement('ul');
-            results.forEach(s => {
-                const li = document.createElement('li');
-                li.textContent = `${s.name}：${s.speed >= 9 ? '极快' : s.speed >= 8 ? '较快' : '一般'} (${s.speed}/10)`;
-                speedUl.appendChild(li);
-            });
-            section2.innerHTML = '<h4>⚡ 响应速度对比</h4>';
-            section2.appendChild(speedUl);
-            reportContent.appendChild(section2);
-
-            const section3 = document.createElement('div');
-            section3.className = 'report-section';
-            const priceUl = document.createElement('ul');
-            results.forEach(s => {
-                const li = document.createElement('li');
-                li.textContent = `${s.name}：${s.price === 'low' ? '低价实惠' : s.price === 'medium' ? '中等价位' : '高端定位'}`;
-                priceUl.appendChild(li);
-            });
-            section3.innerHTML = '<h4>💰 价格定位</h4>';
-            section3.appendChild(priceUl);
-            reportContent.appendChild(section3);
-
-            const section4 = document.createElement('div');
-            section4.className = 'report-section';
-            const stabUl = document.createElement('ul');
-            results.forEach(s => {
-                const li = document.createElement('li');
-                li.textContent = `${s.name}：稳定性 ${s.stability}/10 · 售后评分 ${s.support}/10`;
-                stabUl.appendChild(li);
-            });
-            section4.innerHTML = '<h4>🛡️ 稳定性与口碑</h4>';
-            section4.appendChild(stabUl);
-            reportContent.appendChild(section4);
-
-            const section5 = document.createElement('div');
-            section5.className = 'report-section';
-            const freeUl = document.createElement('ul');
-            results.forEach(s => {
-                const li = document.createElement('li');
-                li.textContent = `${s.name}：${s.freeAmount}`;
-                freeUl.appendChild(li);
-            });
-            const freeP = document.createElement('p');
-            freeP.style.cssText = 'margin-top: 12px; color: var(--green);';
-            freeP.innerHTML = '<strong>推荐白嫖党：</strong>硅基流动（每日免费）、DeepSeek官方（每月免费）、OpenRouter（新用户$1）';
-            section5.innerHTML = '<h4>🎁 免费额度/新用户优惠</h4>';
-            section5.appendChild(freeUl);
-            section5.appendChild(freeP);
-            reportContent.appendChild(section5);
-
+        function displayFinderResults(results, total, random) {
+            const panel = document.getElementById('finderResults');
+            const report = document.getElementById('finderReport');
+            report.open = false;
+            report.hidden = !total;
+            panel.querySelector('h3').textContent = !total ? '暂无符合条件的站点' :
+                `符合条件 ${total} 站` + (random ? ' · 随机选取 1 站' : total > results.length ? ' · 展示前 5 站' : '');
+            document.getElementById('finderCards').innerHTML = results.map(s => `
+                <a href="${escapeHtml(s.link)}" target="_blank" rel="noopener noreferrer">
+                    <strong>${escapeHtml(s.name)}</strong><span>站库评分 ${s.score.toFixed(2)}</span>
+                    <small>${escapeHtml(s.reason)}</small><b>访问站点 ↗</b>
+                </a>`).join('') || '<p>可放宽付费方式、特殊需求或预算后再试。</p>';
+            document.getElementById('reportContent').innerHTML = results.map(s => `
+                <div><strong>${escapeHtml(s.name)}</strong>
+                    <p>站库评分（十分制） · 速度 ${s.speed} · 稳定性 ${s.stability} · 售后 ${s.support}</p>
+                    <p>收录信息 · ${escapeHtml(s.features.join('、'))}${s.freeAmount ? ' · ' + escapeHtml(s.freeAmount) : ''}</p>
+                </div>`).join('');
+            panel.hidden = false;
+            panel.querySelector('h3').scrollIntoView({ block: 'nearest' });
         }
 
 
@@ -9326,114 +8862,114 @@
 
         
 
-        // 检查站点是否已存在（去重）
-        async function checkSiteDuplicate(url) {
-            let testUrl = url;
-            if (!testUrl.startsWith('http')) testUrl = 'https://' + testUrl;
-            const urlNorm = testUrl.replace(/^https?:\/\//, '').replace(/\/$/, '').replace(/^www\./, '').toLowerCase();
-            const domain = urlNorm.split('/')[0];
-            
-            // 1. 检查是否已在审核队列中
-            const queue = JSON.parse(localStorage.getItem('reviewQueue') || '[]');
-            for (const item of queue) {
-                const itemUrl = (item.url || '').replace(/^https?:\/\//, '').replace(/\/$/, '').replace(/^www\./, '').toLowerCase();
-                if (itemUrl === urlNorm || itemUrl.includes(domain) || domain.includes(itemUrl.split('/')[0])) {
-                    return { exists: true, reason: '该站点已在审核队列中，请勿重复提交。' };
-                }
-            }
-            
-            // 2. 检查是否已被拒绝过
-            const rejected = JSON.parse(localStorage.getItem('rejectedSites') || '[]');
-            for (const item of rejected) {
-                const itemUrl = (item.url || '').replace(/^https?:\/\//, '').replace(/\/$/, '').replace(/^www\./, '').toLowerCase();
-                if (itemUrl === urlNorm || itemUrl.includes(domain) || domain.includes(itemUrl.split('/')[0])) {
-                    return { exists: true, reason: '该站点此前已被拒绝收录，请勿重复提交。' };
-                }
-            }
-            
-            // 3. 检查是否已在 stations_info.json 中（已收录）
+        function submissionUrl(value) {
+            if (!value || /[\s\\]/.test(value) || /^\//.test(value)) return null;
             try {
-                const stations = await fetchOnce('data/stations_info.json');
-                if (Array.isArray(stations)) {
-                    for (const s of stations) {
-                        const sUrl = (s.url || '').replace(/^https?:\/\//, '').replace(/\/$/, '').replace(/^www\./, '').toLowerCase();
-                        const sDomain = (s.domain || '').replace(/^www\./, '').toLowerCase();
-                        if (sUrl === urlNorm || sUrl.includes(domain) || domain.includes(sDomain) || sDomain === domain.split('/')[0]) {
-                            return { exists: true, reason: '该站点已被收录在排行榜中，请勿重复提交。' };
-                        }
-                    }
-                }
-            } catch(e) {}
-            
-            return { exists: false };
+                const url = new URL(/^https?:\/\//i.test(value) ? value : 'https://' + value);
+                url.hostname = url.hostname.replace(/\.$/, '');
+                if (!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]+$/i.test(url.hostname)) return null;
+                return url;
+            } catch { return null; }
         }
 
-        // 提交站点（只需网址）
-        function submitSite() {
+        function submissionDomain(value) {
+            return submissionUrl(value)?.hostname.replace(/^www\./, '');
+        }
 
-            const url = document.getElementById('siteUrl').value.trim();
+        async function checkSiteDuplicate(url) {
+            const domain = submissionDomain(url);
+            const matches = item => [item?.domain, item?.url].some(value => value && submissionDomain(value) === domain);
+            const stations = await fetchOnce('data/stations_info.json');
+            if (!Array.isArray(stations)) throw new Error('目录不可用');
+            if (stations.some(matches)) return '该域名已收录，可在排行榜中搜索。';
+            const input = document.getElementById('siteUrl');
+            if (submissionUrl(input.value.trim())?.href === url) {
+                const issue = document.getElementById('submissionIssue');
+                const draft = new URL('https://github.com/Chenking-maker/api-rank/issues/new');
+                draft.searchParams.set('title', '申请收录中转站 ' + domain);
+                draft.searchParams.set('body', '中转站官网：' + new URL(url).origin + '/');
+                issue.href = draft.href;
+                issue.hidden = false;
+            }
+            const queue = JSON.parse(localStorage.getItem('reviewQueue') || '[]');
+            const rejected = JSON.parse(localStorage.getItem('rejectedSites') || '[]');
+            const existing = queue.find(matches);
+            if (existing?.status === 'rejected' || rejected.some(matches)) return '该域名此前未通过审核，请勿重复提交。';
+            if (existing?.status === 'approved') return '该域名已通过审核，无需再次提交。';
+            if (existing) return '该域名已在本地待审核队列中，请勿重复提交。';
+            return '';
+        }
 
-            if (!url) { alert('请填写中转站网址'); return; }
+        let submissionTimer;
+        function previewSubmission(submitting = false) {
+            clearTimeout(submissionTimer);
+            const issue = document.getElementById('submissionIssue');
+            issue.hidden = true;
+            issue.removeAttribute('href');
+            const input = document.getElementById('siteUrl');
+            const status = document.getElementById('submissionStatus');
+            const value = input.value.trim();
+            const url = submissionUrl(value);
+            let error = '';
+            if (!value) error = submitting ? '请填写中转站官网网址。' : '';
+            else if (!url) error = '请输入有效域名或 HTTP、HTTPS 官网地址。';
+            else if (url.username || url.password || /[?#]/.test(value)) error = '请移除账号、密码、查询参数和页面锚点后再提交。';
+            document.getElementById('submissionAddress').textContent = error || !url ? '输入官网网址后显示' : url.href;
+            input.setAttribute('aria-invalid', String(Boolean(error)));
+            status.textContent = error;
+            document.getElementById('submissionPublic').textContent = error || !url ? '仅预填官网根地址' : url.origin + '/';
+            if (error || !url) return;
+            status.textContent = '正在核对收录记录…';
+            if (!submitting) {
+                submissionTimer = setTimeout(async () => {
+                    let message;
+                    try { message = await checkSiteDuplicate(url.href); }
+                    catch { message = '暂时无法核对收录记录，提交时将重试。'; }
+                    if (input.value.trim() === value && !input.readOnly) status.textContent = message;
+                }, 350);
+            }
+            return url.href;
+        }
 
-            // 去重检查
-            checkSiteDuplicate(url).then(function(dup) {
-                if (dup.exists) {
-                    alert(dup.reason);
+        async function submitSite() {
+            const btn = document.getElementById('submitBtn');
+            if (btn.disabled) return;
+            const input = document.getElementById('siteUrl');
+            const status = document.getElementById('submissionStatus');
+            const url = previewSubmission(true);
+            if (!url) return input.focus();
+            btn.disabled = input.readOnly = true;
+            const label = btn.querySelector('span');
+            label.textContent = '正在核对收录记录…';
+            let itemId;
+            let failure = '无法核对收录记录，请检查网络和浏览器存储后重试。';
+            try {
+                const duplicate = await checkSiteDuplicate(url);
+                if (duplicate) {
+                    status.textContent = duplicate;
                     return;
                 }
-                proceedSubmitSite(url);
-            });
-        }
-        
-        function proceedSubmitSite(url) {
-            document.getElementById('pendingSection').style.display = 'block';
-
-            const itemId = 'pending_' + Date.now();
-
-            
-
-            addToPendingList({ url: url, id: itemId, status: 'testing', name: '检测中...' });
-
-            
-
-            const btn = document.getElementById('submitBtn');
-
-            btn.disabled = true;
-
-            btn.querySelector('span:last-child').textContent = '正在分析...';
-
-            
-
-            // 开始全自动检测流程
-
-            fullAutoDetect(url, itemId, function(result) {
-
-                btn.disabled = false;
-
-                btn.querySelector('span:last-child').textContent = '提交并自动检测';
-
-                
-
-                if (result.pass) {
-
-                    updatePendingItem(itemId, 'pass', result.score, result.name);
-
-                    // 保存到待审核队列（不是直接加入排行榜）
-
-                    saveToReviewQueue(result);
-
-                    alert('检测完成！' + result.name + ' 已提交审核，请在后台管理页面查看。');
-
-                    document.getElementById('siteUrl').value = '';
-
-                } else {
-
-                    updatePendingItem(itemId, 'fail', 0, result.name || '');
-
+                label.textContent = '正在检测官网…';
+                document.getElementById('pendingSection').style.display = 'block';
+                itemId = 'pending_' + Date.now();
+                addToPendingList({ url, id: itemId, status: 'testing', name: new URL(url).hostname });
+                failure = '检测未完成，请稍后重试。';
+                const result = await new Promise(resolve => fullAutoDetect(url, itemId, resolve));
+                if (!result.pass) {
+                    failure = result.reason || failure;
+                    throw new Error(failure);
                 }
-
-            });
-
+                failure = '无法保存到本地审核队列，请检查浏览器存储后重试。';
+                saveToReviewQueue(result);
+                updatePendingItem(itemId, 'pass', result.score, result.name);
+                status.textContent = '初评结果已保存到当前浏览器，申请尚未发送。';
+            } catch {
+                if (itemId) updatePendingItem(itemId, 'fail');
+                status.textContent = failure;
+            } finally {
+                btn.disabled = input.readOnly = false;
+                label.textContent = '检测并保存到本地';
+            }
         }
 
         
@@ -10025,13 +9561,13 @@
 
                 statusEl.className = 'pending-status status-pass';
 
-                statusEl.textContent = '待管理员审核 (' + score + '分)';
+                statusEl.textContent = '本地待审核 · 初评 ' + score + ' 分';
 
             } else if (status === 'fail') {
 
                 statusEl.className = 'pending-status status-fail';
 
-                statusEl.textContent = '未通过审核';
+                statusEl.textContent = '未入队';
 
             }
 
@@ -10055,9 +9591,8 @@
 
                 <div class="pending-info">
 
-                    <div class="pending-name">${site.name || site.url}</div>
-
-                    <div class="pending-url">${site.url}</div>
+                    <div class="pending-name"></div>
+                    <div class="pending-url"></div>
 
                 </div>
 
@@ -10065,6 +9600,8 @@
 
             `;
 
+            item.querySelector('.pending-name').textContent = site.name || site.url;
+            item.querySelector('.pending-url').textContent = site.url;
             pendingList.insertBefore(item, pendingList.firstChild);
 
             const count = pendingList.children.length;

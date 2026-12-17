@@ -4,7 +4,7 @@
     window.__siteNoticeLoaded = true;
 
     var CSS = [
-        '#siteNoticeBanner{position:relative;z-index:1002;background:var(--ui-blue,#2156d9);color:#fff;',
+        '#siteNoticeBanner{position:relative;z-index:1002;background:var(--ui-blue,#4a90d9);color:#fff;',
         'font-weight:600;font-size:13.5px;line-height:1.5;padding:9px 16px;text-align:center;',
         'letter-spacing:.2px;',
         'animation:siteNoticeIn .4s ease both}',

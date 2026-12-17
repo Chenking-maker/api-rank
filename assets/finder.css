@@ -1,0 +1,80 @@
+#finderModal {
+    --ui-blue: #4A90D9;
+    --ui-link: #2367a9;
+    --ui-tint: #eef6ff;
+    --ui-muted: #576b81;
+    --ui-panel: #fff;
+    --ui-line: #dbe4ef;
+    --ui-ink: #182c42;
+    padding: 14px;
+    color: var(--ui-ink);
+    font-size: 13px;
+    line-height: 1.55;
+}
+[data-theme="dark"] #finderModal {
+    color-scheme: dark;
+    --ui-link: #91c6ff;
+    --ui-tint: #20354d;
+    --ui-muted: #adbed2;
+    --ui-panel: #141f2d;
+    --ui-line: #334559;
+    --ui-ink: #eef5ff;
+}
+#finderModal .section-modal {
+    max-width: 680px;
+    padding: 22px 24px 16px;
+    border: 1px solid var(--ui-line);
+    border-radius: 18px;
+    background: var(--ui-panel);
+    max-height: calc(100dvh - 28px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+#finderTitle { font-size: 20px; line-height: 32px; margin: 0 44px 6px 0; }
+#finderModal p { margin: 0; color: var(--ui-muted); font-size: 13px; }
+#finderModal :is(a, summary) { color: var(--ui-link); cursor: pointer; text-decoration: none; }
+#finderModal :is(button, select) {
+    font: inherit;
+    cursor: pointer;
+    background: var(--ui-panel);
+    color: var(--ui-ink);
+    border: 1px solid var(--ui-line);
+    border-radius: 10px;
+    transition: border-color .15s, background-color .15s;
+}
+#finderModal :is(select, button, a, summary):focus-visible { outline: 2px solid var(--ui-blue); outline-offset: 2px; }
+#finderModal :is(button, select):hover { border-color: var(--ui-blue); }
+#finderFilters { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 18px 0 14px; }
+#finderFilters label { color: var(--ui-muted); }
+#finderFilters select { display: block; width: 100%; height: 38px; padding: 0 8px; margin-top: 4px; }
+#finderModal .finder-actions { grid-column: 1/-1; display: flex; gap: 8px; margin-top: 4px; }
+#finderFilters button { min-height: 38px; padding: 0 16px; color: var(--ui-link); font-weight: 600; }
+#finderFilters button[type=reset] { margin-right: auto; padding: 0 6px; border-color: transparent; color: var(--ui-muted); }
+#finderFilters button[type=submit] { background: var(--ui-blue); border-color: var(--ui-blue); color: white; min-width: 126px; }
+#finderFilters button[type=submit]:hover { background: color-mix(in srgb, var(--ui-blue), black 18%); }
+#finderResults { border-top: 1px solid var(--ui-line); padding: 12px 0; }
+#finderResults h3 { font-size: 13px; margin: 0 0 6px; scroll-margin-bottom: 100px; }
+#finderCards a { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; padding: 10px 8px; align-items: center; overflow-wrap: anywhere; }
+#finderCards a + a { border-top: 1px solid var(--ui-line); }
+#finderCards a:hover { background: var(--ui-tint); }
+#finderCards strong { color: var(--ui-ink); }
+#finderCards span { font-variant-numeric: tabular-nums; }
+#finderCards :is(b,span) { text-align: right; white-space: nowrap; }
+#finderCards small { font-size: inherit; color: var(--ui-muted); }
+#finderReport summary { padding: 8px 0 0; }
+#reportContent > div { padding: 8px 0; }
+#finderModal .finder-links { display: flex; justify-content: space-between; align-items: start; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--ui-line); padding-top: 12px; }
+#finderModal .finder-links details { text-align: right; min-width: 0; }
+#finderModal .finder-links button { margin-top: 6px; padding: 8px; overflow-wrap: anywhere; user-select: all; }
+@media (max-width: 560px) {
+    #finderModal { padding: 8px; }
+    #finderModal .section-modal { padding: 16px 14px 12px; }
+    #finderFilters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    #finderFilters button, #finderFilters button[type=submit] { min-width: 0; padding: 0 10px; }
+    #finderFilters :is(select, button) { height: 42px; }
+    #finderCards a { padding: 10px 0; gap: 4px 8px; }
+    #finderCards small { grid-column: 1/-1; }
+    #finderCards b { grid-column: 2; grid-row: 1; }
+    #finderCards span { grid-row: 3; text-align: left; }
+}
