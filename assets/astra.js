@@ -1,6 +1,39 @@
 (() => {
     const $ = s => document.querySelector(s);
     const history = [], log = $('#history'), status = $('#status'), prompt = $('#prompt');
+    const scenes = [
+        ['01　序列', '用 Python 给整数列表去重，保留首次出现的顺序。用 [3, 1, 3, 2] 验证。', 'def unique(items):\n    return list(dict.fromkeys(items))\n\nassert unique([3, 1, 3, 2]) == [3, 1, 2]'],
+        ['02　回声', '失联十年的探测器发回一张家门口的照片。以第一人称写一个故事开头，用声音制造悬念。', '照片传完时，耳机里响了三下敲门声。\n我认得门上那块歪斜的铜牌，也认得父亲敲门的节奏。十年前，我把他的骨灰装进探测器，亲手封死了舱门。\n第四声，是从走廊里传来的。'],
+        ['03　潮汐', '上周 800 人访问、40 人注册，本周 1200 人访问、48 人注册。注册表现变好了吗？给出下一步建议。', '注册人数增长 20%，但转化率从 40/800 = 5% 降至 48/1200 = 4%，下降 1 个百分点。\n按上周转化率，本周应有 60 人注册，比实际多 12 人。先按渠道拆分流量和转化率，再判断是流量结构变化还是注册流程出了问题。']
+    ];
+    const modes = [...document.querySelectorAll('[data-scene]')];
+    const selected = new URLSearchParams(location.search).get('scene');
+    function selectScene(index) {
+        const [title, question, answer] = scenes[index];
+        $('#figure').textContent = title;
+        $('#question').textContent = question;
+        $('#answer').textContent = answer;
+        $('#sky').dataset.index = index;
+        modes.forEach((button,i) => button.setAttribute('aria-pressed', i === index));
+    }
+    modes.forEach((button,i) => button.onclick = () => selectScene(i));
+    selectScene(Math.max(0, modes.findIndex(b => b.dataset.scene === selected)));
+    $('#use').onclick = () => {
+        if (prompt.disabled) return;
+        if (prompt.value.trim() && !confirm('替换当前未发送的草稿？')) return;
+        prompt.value = $('#question').textContent;
+        $('#chat').scrollIntoView();
+        prompt.focus({preventScroll:true});
+    };
+    $('#share').onclick = async () => {
+        const url = new URL(location.pathname, location.origin);
+        url.searchParams.set('scene', modes[$('#sky').dataset.index].dataset.scene);
+        try {
+            await navigator.clipboard.writeText(url.href);
+            $('#share').textContent = '链接已复制';
+            setTimeout(() => $('#share').textContent = '分享场景 ↗', 1800);
+        } catch { window.prompt('复制场景链接', url.href); }
+    };
     let controller;
     function clear() {
         controller?.abort();

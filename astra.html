@@ -4,22 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>GPT-6.3 Astra 接入体验 · API排行榜</title>
+<title>GPT-6.3 Astra 模型体验｜编程、写作、数据分析与 API 接入 · API排行榜</title>
+<meta name="description" content="从 Python 去重、科幻短篇和转化率分析三个预置示例开始，了解如何配置兼容 Chat Completions 的 API 多轮对话，查阅 GPT-6.3 Astra 的平台来源与核实方法。">
+<link rel="canonical" href="https://api-rank-lake.vercel.app/astra.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://api-rank-lake.vercel.app/astra.html">
+<meta property="og:title" content="GPT-6.3 Astra · 交互模型体验">
+<meta property="og:description" content="探索编程、写作与分析的三种提问方式，带着示例连接自己的 API。">
+<meta property="og:image" content="https://api-rank-lake.vercel.app/assets/astra-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site-nav.css">
 <link rel="stylesheet" href="assets/chat.css">
+<link rel="stylesheet" href="assets/astra.css">
 <script defer src="assets/site-nav.js"></script>
 <script defer src="assets/chat-api.js"></script>
 <script defer src="assets/astra.js"></script>
+<script defer src="assets/astra-art.js"></script>
 </head>
 <body>
 <nav data-site-nav></nav>
 <main>
-<header class="astra">
-<strong>AI 助手 / 接入体验</strong>
-<h1>GPT-6.3 Astra</h1>
-<p>我可以帮你拆解编程问题、起草故事，或把零散笔记整理成行动清单。选一个示例，告诉我你想怎么改。</p>
-<small>这是独立接入页，标题仅指目标型号。实际回复由你配置的模型生成。</small>
+<header id="sky">
+<canvas aria-hidden="true"></canvas>
+<div class="intro">
+<div class="caption">✦　MODEL EXPLORER　 /　独立体验</div>
+<h1>GPT-6.3 <em>Astra</em></h1>
+<p>从一段代码、一封来信或一组数字开始。<br>切换场景，看看怎样把问题问得更具体。</p>
+<div class="row"><a class="primary" href="#chat">连接 API　↗</a><a href="#guide">了解模型　↓</a></div>
+</div>
+<div class="orbit"><span id="figure"></span><button id="motion">暂停</button></div>
 </header>
+<section id="studio" aria-label="场景体验">
+<div class="row modes">
+<button data-scene="code">编程</button><button data-scene="write">写作</button><button data-scene="analysis">分析</button>
+<button id="share" aria-live="polite">分享场景 ↗</button></div>
+<div class="sample" aria-live="polite">
+<div><div class="caption">输入　/　PROMPT</div><p id="question"></p><button id="use">带入对话　→</button></div>
+<div><div class="caption">预置示例输出　/　非实时生成</div><p id="answer"></p></div>
+</div>
+</section>
+<article id="guide">
+<h2>GPT-6.3 Astra 是什么？</h2>
+<p>这里的 GPT-6.3 Astra 是用于检索平台资料的目标型号。本站提供独立的文本对话体验，并非官方发布页。实际响应由你填写的模型 ID 和服务商路由决定。</p>
+<details open><summary>如何判断模型适不适合我的工作？</summary><p>给编程任务补一个空输入测试，检查代码能否运行；让写作保留同一个情节，换成不同视角，比较语气；分析时要求列出分母，再自己复算。用同一批问题在<a href="ai-team.html">多模型协作页</a>对照答案，重要结论要回到原始资料核验。</p></details>
+<details><summary>如何接入？为什么测试成功仍不能确认型号？</summary><p>从可信服务商控制台复制 HTTPS 接口根地址（按文档保留 /v1）、密钥和模型 ID。测试成功只说明接口返回了文本，无法验证底层模型身份。若浏览器跨域受限，请联系服务商确认支持范围。</p></details>
+<details><summary>上下文有多长？如何估算费用？</summary><p>本站没有可核实的官方上下文、价格或性能参数。请在<a href="all-stations.html">平台目录</a>找到服务商，核对限额和计费规则。多轮会重复发送历史，可参考<a href="news/api-budget-per-task.html">单次任务预算指南</a>估算费用。不要发送机密资料。</p></details>
+</article>
 <article id="chat">
 <div class="row"><h2>连接你的模型</h2><a href="#platforms">查看平台资料</a></div>
 <div class="grid">
