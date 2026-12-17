@@ -216,7 +216,8 @@
         guide.querySelector('button').onclick = () => guide.close();
         trigger.onclick = () => {
             const choices = [...list.querySelectorAll('.rank-ready:not(.dead):not([hidden])')].map(card => records.get(card));
-            select.replaceChildren(new Option(choices.length ? '请选择当前榜单中的站点' : '暂无站点，请先调整筛选', ''));
+            select.length = 0;
+            select.add(new Option(choices.length ? '请选择当前榜单中的站点' : '暂无站点，请先调整筛选', ''));
             choices.forEach((r, i) => select.add(new Option(r.name, i)));
             select.onchange = () => {
                 const record = choices[select.value];
