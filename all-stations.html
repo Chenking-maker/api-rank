@@ -4763,7 +4763,7 @@
     <div class="section-modal" style="max-width: 560px;">
         <button class="section-modal-close" onclick="closeSectionModal('scoreInfoModal')">✕</button>
         <div class="score-info-content">
-            <h3>📊 评分维度与权重</h3>
+            <h3><svg class="rank-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg> 评分维度与权重</h3>
             <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;">综合评分由以下7个维度加权计算，每日自动检测更新</p>
             
             <div class="score-dimension">
@@ -9565,7 +9565,7 @@ function renderAllLikeButtons() {
         btn.className = 'like-btn' + (likeData.liked ? ' liked' : '');
         btn.setAttribute('data-like-name', name);
         btn.onclick = function(e) { toggleLike(name, e); };
-        btn.innerHTML = '<span class="like-icon">👍</span><span class="like-count">' + likeData.count + '</span>';
+        btn.innerHTML = '<svg class="like-icon rank-icon" viewBox="0 0 24 24" aria-label="点赞"><path d="M7 10H3v11h4zm0 0 5-8q4 0 2 7h5q3 0 2 4l-2 7q0 1-3 1H7"/></svg><span class="like-count">' + likeData.count + '</span>';
         // 插入到 rank-name 后面，而不是 rank-info-top 末尾
         nameEl.after(btn);
     });

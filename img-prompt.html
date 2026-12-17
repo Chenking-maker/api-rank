@@ -681,6 +681,7 @@
         .nav-links a.active{background:var(--bg-hover);color:var(--accent);font-weight:600}
     </style>
 <link rel="stylesheet" href="assets/site-nav.css">
+<link rel="stylesheet" href="assets/tools.css">
 <script defer src="assets/site-nav.js"></script>
 </head>
 <body>
@@ -710,9 +711,9 @@
 
     <!-- Hero -->
     <section class="hero">
-        <a href="tools.html" class="hero-back">← 返回实用工具</a>
+        <a href="tools.html" class="hero-back"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回实用工具</a>
         <div class="hero-badge">
-            <span>🖼️</span>
+            <span><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l5-5 4 4 4-5 5 6M9 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></span>
             <span>图片反推提示词</span>
         </div>
         <h1>图片反推提示词</h1>
@@ -727,22 +728,22 @@
                 <div class="tool-inputs">
                     <!-- 上传 -->
                     <div class="field">
-                        <label class="flabel">上传图片</label>
+                        <label for="fileInput" class="flabel">上传图片</label>
                         <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
                             <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" style="display:none">
                             <div id="dzEmpty">
-                                <div class="dz-icon">🖼️</div>
+                                <div class="dz-icon"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l5-5 4 4 4-5 5 6M9 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></div>
                                 <div class="dz-main">拖拽 / 点击 / 粘贴上传</div>
                                 <div class="dz-sub">支持 JPG / PNG / WebP，≤ 10MB</div>
                             </div>
                             <img id="dzPreview" class="preview" style="display:none" alt="预览图">
-                            <button class="dz-remove" id="dzRemove" onclick="event.stopPropagation();clearImage()" title="移除图片">✕</button>
+                            <button class="dz-remove" id="dzRemove" onclick="event.stopPropagation();clearImage()" title="移除图片"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
                         </div>
                     </div>
 
                     <!-- URL -->
                     <div class="field">
-                        <label class="flabel">或输入图片链接</label>
+                        <label for="imageUrl" class="flabel">或输入图片链接</label>
                         <div class="url-row">
                             <input type="text" id="imageUrl" placeholder="https://example.com/image.jpg">
                             <button class="btn-mini" onclick="loadImageUrl()" title="载入图片">载入</button>
@@ -752,14 +753,14 @@
                     <!-- 模式 -->
                     <div class="field row-two">
                         <div>
-                            <label class="flabel">分析模式</label>
+                            <label for="detailMode" class="flabel">分析模式</label>
                             <select id="detailMode">
                                 <option value="detailed">详细版（含九维拆解）</option>
                                 <option value="brief">简洁版（仅提示词）</option>
                             </select>
                         </div>
                         <div>
-                            <label class="flabel">输出语言</label>
+                            <label for="outLang" class="flabel">输出语言</label>
                             <select id="outLang">
                                 <option value="zh">简体中文</option>
                                 <option value="en">English</option>
@@ -771,11 +772,11 @@
                     <div class="field">
                         <label class="flabel">目标格式</label>
                         <div class="fmt-chips" id="fmtChips">
-                            <div class="fmt-chip active" data-fmt="gpt" title="自然语言段落，适配 GPT Image 2.5 / DALL-E 3">🤖<small>GPT生图</small></div>
-                            <div class="fmt-chip" data-fmt="mj" title="关键词 + --ar 参数，适配 Midjourney V7">🌊<small>MJ</small></div>
-                            <div class="fmt-chip" data-fmt="sd" title="标签 + 权重标记，适配 Stable Diffusion 4">🎨<small>SD</small></div>
-                            <div class="fmt-chip" data-fmt="flux" title="自然语言短语，适配 Flux 2">⚡<small>Flux</small></div>
-                            <div class="fmt-chip" data-fmt="generic" title="通用关键词，适配任意AI绘画工具">🔑<small>通用</small></div>
+                            <button type="button" class="fmt-chip active" data-fmt="gpt" title="自然语言段落，适配 GPT Image 2.5 / DALL-E 3"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM12 3v4m-4 5v2m8-2v2"/></svg><small>GPT生图</small></button>
+                            <button type="button" class="fmt-chip" data-fmt="mj" title="关键词 + --ar 参数，适配 Midjourney V7"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8q5-5 10 0t10 0M2 15q5-5 10 0t10 0"/></svg><small>MJ</small></button>
+                            <button type="button" class="fmt-chip" data-fmt="sd" title="标签 + 权重标记，适配 Stable Diffusion 4"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg><small>SD</small></button>
+                            <button type="button" class="fmt-chip" data-fmt="flux" title="自然语言短语，适配 Flux 2"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg><small>Flux</small></button>
+                            <button type="button" class="fmt-chip" data-fmt="generic" title="通用关键词，适配任意AI绘画工具"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 12a6 6 0 1 1 3 2l-7 7H3v-5l4-4z"/></svg><small>通用</small></button>
                         </div>
                     </div>
 
@@ -783,15 +784,15 @@
                     <div class="field">
                         <div class="api-box">
                             <div class="api-head">
-                                <span>⚙️ API 配置</span>
+                                <span><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg> API 配置</span>
                                 <span class="hint">Key 仅存本地浏览器</span>
                             </div>
                             <div>
-                                <label class="flabel">API Key</label>
+                                <label for="apiKey" class="flabel">API Key</label>
                                 <div class="key-row">
                                     <input type="password" id="apiKey" placeholder="sk-...">
-                                    <button class="btn-mini" id="eyeBtn" onclick="toggleKeyVisible()" title="显示/隐藏">👁</button>
-                                    <button class="btn-mini" onclick="testConnection()" title="测试连接">🔗</button>
+                                    <button class="btn-mini" id="eyeBtn" onclick="toggleKeyVisible()" title="显示/隐藏"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
+                                    <button class="btn-mini" onclick="testConnection()" title="测试连接"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 7l3-3a5 5 0 0 1 7 7l-3 3M7 10l-3 3a5 5 0 0 0 7 7l3-3M8 16l8-8"/></svg></button>
                                 </div>
                                 <label class="checkbox-label" style="margin-top:6px;">
                                     <input type="checkbox" id="saveKey"> 记住 API Key（保存在本地）
@@ -799,7 +800,7 @@
                                 <div class="key-status" id="keyStatus"></div>
                             </div>
                             <div>
-                                <label class="flabel">Base URL</label>
+                                <label for="baseUrlSelect" class="flabel">Base URL</label>
                                 <select id="baseUrlSelect" onchange="handleBaseUrlChange()">
                                     <option value="">选择平台...</option>
                                     <option value="https://api.savebill.store">省钱AI (savebill.store)</option>
@@ -814,14 +815,14 @@
                                 <div style="font-size:11px;color:var(--text-muted);margin-top:5px;">选择你拥有 Key 的平台，不确定请查看该平台「API文档」页获取 Base URL。</div>
                             </div>
                             <div>
-                                <label class="flabel">模型名称</label>
+                                <label for="modelName" class="flabel">模型名称</label>
                                 <input type="text" id="modelName" placeholder="例如 gpt-5-mini / gemini-3-flash（需支持视觉）">
                             </div>
                         </div>
                     </div>
 
                     <button class="gen-btn" id="genBtn" onclick="generate()">
-                        <span>✨ 开始反推</span>
+                        <span><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4l2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5zM19 2v6m-3-3h6"/></svg> 开始反推</span>
                     </button>
                 </div>
 
@@ -830,14 +831,14 @@
                     <div class="output-head">
                         <span>反推结果</span>
                         <div class="output-actions">
-                            <button class="btn-act" id="btnCopyAll" onclick="copyAll()" disabled>📋 复制全部</button>
-                            <button class="btn-act" id="btnExpTxt" onclick="exportTxt()" disabled>⬇️ TXT</button>
-                            <button class="btn-act" id="btnExpMd" onclick="exportMd()" disabled>⬇️ MD</button>
+                            <button class="btn-act" id="btnCopyAll" onclick="copyAll()" disabled><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h12"/></svg> 复制全部</button>
+                            <button class="btn-act" id="btnExpTxt" onclick="exportTxt()" disabled><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> TXT</button>
+                            <button class="btn-act" id="btnExpMd" onclick="exportMd()" disabled><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> MD</button>
                         </div>
                     </div>
 
                     <div class="empty-state" id="emptyState">
-                        <div class="es-icon">🪄</div>
+                        <div class="es-icon"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4l2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5zM19 2v6m-3-3h6"/></svg></div>
                         <div class="es-title">上传图片后点击「开始反推」</div>
                         <div class="es-sub">AI 将从主体、场景、风格、姿态、镜头、色彩、构图、光线、质感九个维度完整拆解你的图片，生成可直接使用的绘图提示词。</div>
                     </div>
@@ -847,14 +848,14 @@
                     <div class="prompt-boxes" id="promptBoxes">
                         <div class="prompt-box pos">
                             <div class="pb-head">
-                                <span class="pb-title">✅ 正面提示词</span>
+                                <span class="pb-title"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> 正面提示词</span>
                                 <button class="pb-copy" onclick="copyPos()">复制</button>
                             </div>
                             <div class="pb-body" id="posBody"></div>
                         </div>
                         <div class="prompt-box neg">
                             <div class="pb-head">
-                                <span class="pb-title">🚫 负面提示词</span>
+                                <span class="pb-title"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18"/></svg> 负面提示词</span>
                                 <button class="pb-copy" onclick="copyNeg()">复制</button>
                             </div>
                             <div class="pb-body" id="negBody"></div>
@@ -870,8 +871,8 @@
     <!-- History -->
     <section class="history-section">
         <div class="history-head">
-            <h2>🕘 历史记录 <span class="h-count" id="hCount"></span></h2>
-            <button class="btn-clear" id="btnClearHis" onclick="clearHistory()" style="display:none;">🗑 清空记录</button>
+            <h2><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2"/></svg> 历史记录 <span class="h-count" id="hCount"></span></h2>
+            <button class="btn-clear" id="btnClearHis" onclick="clearHistory()" style="display:none;"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg> 清空记录</button>
         </div>
         <div class="history-grid" id="historyGrid"></div>
     </section>
@@ -880,7 +881,7 @@
     <section class="tips-section">
         <div class="tips-grid">
             <div class="tip-card">
-                <h3>💡 使用技巧</h3>
+                <h3><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4-4 8zM10 21h4"/></svg> 使用技巧</h3>
                 <ul>
                     <li>分析需使用<b>支持视觉的模型</b>（如 GPT-5-mini、Gemini、Claude 系列），图像生成模型（GPT Image 2.5 等）无法识别图片。</li>
                     <li>GPT 生图格式输出自然语言段落，可直接粘贴到 GPT Image 2.5 / DALL-E 3 中使用，比例用文字描述。</li>
@@ -890,7 +891,7 @@
                 </ul>
             </div>
             <div class="tip-card">
-                <h3>🔐 隐私与安全</h3>
+                <h3><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg> 隐私与安全</h3>
                 <ul>
                     <li>API Key 与历史记录全部保存在本地浏览器，本站不存储、不上传。</li>
                     <li>请求由你的浏览器直接发往你所选的 API 平台，不经过第三方服务器。</li>
@@ -905,7 +906,7 @@
                 <span class="pro-badge">PRO</span>
                 <strong>高级版规划中：</strong>批量图片反推 · 历史云同步 · 专属高速模型通道 · 无限次数。当前版本全部功能免费使用。
             </div>
-            <a href="https://github.com/Chenking-maker/api-rank" target="_blank" rel="noopener noreferrer" class="btn-act" style="flex-shrink:0;">🔔 关注更新</a>
+            <a href="https://github.com/Chenking-maker/api-rank" target="_blank" rel="noopener noreferrer" class="btn-act" style="flex-shrink:0;"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17h18l-2-4V9a7 7 0 0 0-14 0v4zM10 21h4"/></svg> 关注更新</a>
         </div>
     </section>
 
@@ -923,7 +924,30 @@
         </div>
     </footer>
 
+    <dialog class="tool-dialog" aria-labelledby="toolTitle" aria-describedby="toolMessage">
+        <form method="dialog">
+            <h2 id="toolTitle">操作提示</h2>
+            <p id="toolMessage"></p>
+            <div class="dialog-actions">
+                <button value="cancel" autofocus>知道了</button>
+                <button value="clear" hidden>清空记录</button>
+            </div>
+        </form>
+    </dialog>
+
     <script>
+        function toolMessage(message, field, onConfirm) {
+            const dialog = document.querySelector('.tool-dialog');
+            document.getElementById('toolMessage').textContent = message;
+            dialog.querySelector('[value="clear"]').hidden = !onConfirm;
+            dialog.querySelector('[value="cancel"]').textContent = onConfirm ? '取消' : '知道了';
+            dialog.returnValue = '';
+            dialog.onclose = () => {
+                if (onConfirm && dialog.returnValue === 'clear') onConfirm();
+                if (field) field.focus();
+            };
+            dialog.showModal();
+        }
         // ================= 基础 UI =================
         function toggleMobileMenu() {
             const navLinks = document.getElementById('navLinks');
@@ -1031,8 +1055,8 @@
         });
 
         function handleFile(file) {
-            if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { alert('仅支持 JPG / PNG / WebP 格式图片'); return; }
-            if (file.size > 10 * 1024 * 1024) { alert('图片大小不能超过 10MB'); return; }
+            if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { toolMessage('仅支持 JPG / PNG / WebP 格式图片'); return; }
+            if (file.size > 10 * 1024 * 1024) { toolMessage('图片大小不能超过 10MB'); return; }
             const reader = new FileReader();
             reader.onload = e => {
                 imageDataUrl = e.target.result;
@@ -1061,8 +1085,8 @@
 
         function loadImageUrl() {
             const url = document.getElementById('imageUrl').value.trim();
-            if (!url) { alert('请输入图片链接'); return; }
-            if (!/^https?:\/\//i.test(url)) { alert('请输入以 http(s):// 开头的图片链接'); return; }
+            if (!url) { toolMessage('请输入图片链接'); return; }
+            if (!/^https?:\/\//i.test(url)) { toolMessage('请输入以 http(s):// 开头的图片链接'); return; }
             currentImage = { url: url };
             imageDataUrl = null;
             showPreview(url);
@@ -1157,15 +1181,15 @@ ${langLine}
 
         async function testConnection() {
             const key = getKey(), base = getBaseUrl();
-            if (!key) { alert('请先填写 API Key'); return; }
-            if (!base) { alert('请先选择 Base URL 平台'); return; }
-            setKeyStatus('⏳ 正在测试连接...', '');
+            if (!key) { toolMessage('请先填写 API Key'); return; }
+            if (!base) { toolMessage('请先选择 Base URL 平台'); return; }
+            setKeyStatus('正在测试连接...', '');
             try {
                 const r = await fetch(base + '/models', { headers: { 'Authorization': 'Bearer ' + key } });
-                if (r.ok) { setKeyStatus('✅ 连接成功', 'ok'); }
-                else setKeyStatus('❌ 连接失败（HTTP ' + r.status + '），请检查 Key 与 Base URL', 'err');
+                if (r.ok) { setKeyStatus('连接成功', 'ok'); }
+                else setKeyStatus('连接失败（HTTP ' + r.status + '），请检查 Key 与 Base URL', 'err');
             } catch (e) {
-                setKeyStatus('❌ 网络错误或跨域受限，请检查 Base URL', 'err');
+                setKeyStatus('网络错误或跨域受限，请检查 Base URL', 'err');
             }
         }
 
@@ -1219,10 +1243,10 @@ ${langLine}
             if (generating) { abortCtrl && abortCtrl.abort(); return; }
 
             const key = getKey(), base = getBaseUrl(), model = getModel();
-            if (!currentImage) { alert('请先上传图片或输入图片链接'); return; }
-            if (!key) { alert('请先填写 API Key'); document.getElementById('apiKey').focus(); return; }
-            if (!base) { alert('请先选择 Base URL 平台'); return; }
-            if (!model) { alert('请填写模型名称（需支持视觉，如 gpt-5-mini / gemini-3-flash）'); document.getElementById('modelName').focus(); return; }
+            if (!currentImage) { toolMessage('请先上传图片或输入图片链接'); return; }
+            if (!key) { toolMessage('请先填写 API Key', document.getElementById('apiKey')); return; }
+            if (!base) { toolMessage('请先选择 Base URL 平台'); return; }
+            if (!model) { toolMessage('请填写模型名称（需支持视觉，如 gpt-5-mini / gemini-3-flash）', document.getElementById('modelName')); return; }
 
             generating = true;
             const btn = document.getElementById('genBtn');
@@ -1297,7 +1321,7 @@ ${langLine}
                 if (err.name === 'AbortError') {
                     finishGeneration(true);
                 } else {
-                    box.textContent = lastRaw + '\n\n❌ 生成失败：' + err.message;
+                    box.textContent = lastRaw + '\n\n生成失败：' + err.message;
                     resetGenBtn();
                 }
             }
@@ -1330,7 +1354,7 @@ ${langLine}
             generating = false;
             const btn = document.getElementById('genBtn');
             btn.classList.remove('stop');
-            btn.innerHTML = '<span>✨ 开始反推</span>';
+            btn.innerHTML = '<span><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4l2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5zM19 2v6m-3-3h6"/></svg> 开始反推</span>';
         }
 
         function parsePrompts() {
@@ -1344,8 +1368,8 @@ ${langLine}
         function copyText(text, tip) {
             navigator.clipboard.writeText(text).then(() => {
                 const el = event && event.target;
-                if (el) { const old = el.textContent; el.textContent = '✓ 已复制'; setTimeout(() => el.textContent = old, 1200); }
-            }).catch(() => alert('复制失败，请手动选择文本复制'));
+                if (el) { const old = el.innerHTML; el.textContent = '已复制'; setTimeout(() => el.innerHTML = old, 1200); }
+            }).catch(() => toolMessage('复制失败，请手动选择文本复制'));
         }
         function copyPos() { lastPos && copyText(lastPos); }
         function copyNeg() { lastNeg && copyText(lastNeg); }
@@ -1395,7 +1419,7 @@ ${langLine}
             document.getElementById('hCount').textContent = list.length ? '（' + list.length + '/20）' : '';
             document.getElementById('btnClearHis').style.display = list.length ? 'inline-flex' : 'none';
             if (!list.length) {
-                grid.innerHTML = '<div class="history-empty" style="grid-column:1/-1;">暂无历史记录，上传图片开始第一次反推吧 🚀</div>';
+                grid.innerHTML = '<div class="history-empty" style="grid-column:1/-1;">暂无历史记录，上传图片开始第一次反推吧</div>';
                 return;
             }
             grid.innerHTML = list.map((h, i) => `
@@ -1408,7 +1432,7 @@ ${langLine}
                             <span class="h-tag">${h.lang === 'zh' ? '中文' : 'EN'}</span>
                         </div>
                     </div>
-                    <button class="h-del" onclick="event.stopPropagation();deleteHistory(${i})" title="删除">✕</button>
+                    <button class="h-del" onclick="event.stopPropagation();deleteHistory(${i})" title="删除"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
                 </div>
             `).join('');
         }
@@ -1445,9 +1469,10 @@ ${langLine}
         }
 
         function clearHistory() {
-            if (!confirm('确定清空全部历史记录吗？')) return;
-            localStorage.removeItem(LS.history);
-            renderHistory();
+            toolMessage('确定清空全部历史记录吗？', null, () => {
+                localStorage.removeItem(LS.history);
+                renderHistory();
+            });
         }
 
         renderHistory();

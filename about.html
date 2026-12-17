@@ -221,6 +221,40 @@
         }
             .nav-links a.active{background:var(--bg-hover);color:var(--accent);font-weight:600}
         .nav-badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--accent-50,#EFF6FF);color:var(--accent)}
+        body {
+            --bg-primary: var(--ui-bg); --bg-card: var(--ui-panel); --border: var(--ui-line);
+            --text-primary: var(--ui-ink); --text-secondary: var(--ui-muted); --text-muted: var(--ui-muted);
+            --accent: var(--ui-link); --bg-hover: var(--ui-tint); font-family: var(--ui-font);
+        }
+        .about-hero, .about-content { max-width: 1152px; width: calc(100% - 48px); padding-inline: 0; overflow-wrap: anywhere; }
+        .about-hero { text-align: left; padding-block: 32px 20px; }
+        .about-hero h1 { font-size: clamp(24px, 2.5vw, 30px); margin-bottom: 4px; }
+        .about-hero p { font-size: 16px; margin: 0; }
+        .section { background: var(--ui-panel); border: 1px solid var(--ui-line); border-radius: var(--ui-radius); box-shadow: var(--ui-shadow); padding: clamp(16px, 2.5vw, 32px); }
+        .section:hover { border-color: var(--ui-line); }
+        .section h2 { font-size: clamp(19px, 2vw, 23px); }
+        .section svg { width: 22px; height: 22px; color: var(--ui-link); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; flex: none; }
+        .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .feature-card { background: var(--ui-tint); border: none; text-align: left; }
+        .feature-card:hover { transform: none; }
+        .feature-card p { font-size: 14px; }
+        .section .icon { display: block; margin-bottom: 10px; }
+        .step-list li::before, .btn-primary { background: var(--ui-blue); }
+        .bookmark-box > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .section :is(.btn-primary,.btn-secondary) { border-radius: var(--ui-control); margin: 0; justify-content: center; min-height: 44px; }
+        .btn-primary:hover { opacity: 1; filter: brightness(.9); }
+        .section :focus-visible { outline: 3px solid var(--ui-link); outline-offset: 3px; }
+        .donation-box > span { min-width: 0; }
+        @media (max-width: 880px) {
+            .about-hero, .about-content { width: calc(100% - 32px); }
+            .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .feature-card, .donation-box { padding: 12px; }
+            .section { margin-bottom: 16px; }
+        }
+        @media (max-width: 520px) {
+            .about-hero { padding-block: 20px 16px; }
+            .section :is(.btn-primary,.btn-secondary) { width: 100%; padding-inline: 8px; }
+        }
     </style>
 <link rel="stylesheet" href="assets/site-nav.css">
 <script defer src="assets/site-nav.js"></script>
@@ -263,39 +297,39 @@
 
         <!-- 什么是API排行榜 -->
         <div class="section">
-            <h2>📋 API排行榜是什么？</h2>
+            <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>API排行榜是什么？</h2>
             <p><strong>API排行榜</strong>是一个专门收录和评测 AI API 中转站的平台。我们对市面上所有的 Claude/GPT/Gemini/DeepSeek API 中转服务进行多维度评分和实时排行，帮助开发者、企业和个人用户快速找到最适合自己的 API 中转站。</p>
             <p>我们不仅提供评分排名，还附带每个站点的<strong>邀请链接</strong>，让你注册即享优惠。所有评分保留两位小数，确保排名精准区分。</p>
 
             <h3>我们评测的维度</h3>
             <div class="feature-grid">
                 <div class="feature-card">
-                    <div class="icon">⚡</div>
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg>
                     <h4>响应速度</h4>
                     <p>API延迟测试</p>
                 </div>
                 <div class="feature-card">
-                    <div class="icon">💰</div>
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 7 4 5 4-5m-7 5h6m-6 3h6m-3-3v6"/></svg>
                     <h4>价格水平</h4>
                     <p>按量/包月对比</p>
                 </div>
                 <div class="feature-card">
-                    <div class="icon">🛡️</div>
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></svg>
                     <h4>稳定性</h4>
                     <p>可用率监测</p>
                 </div>
                 <div class="feature-card">
-                    <div class="icon">✅</div>
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>
                     <h4>模型真实性</h4>
                     <p>验真检测</p>
                 </div>
                 <div class="feature-card">
-                    <div class="icon">📞</div>
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v13H9l-6 4zM8 10h8m-8 4h5"/></svg>
                     <h4>售后服务</h4>
                     <p>客服响应评价</p>
                 </div>
                 <div class="feature-card">
-                    <div class="icon">🔄</div>
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 4v6h-6m6 0a9 9 0 1 0 0 5"/></svg>
                     <h4>更新频率</h4>
                     <p>新模型同步速度</p>
                 </div>
@@ -304,7 +338,7 @@
 
         <!-- 怎么用 -->
         <div class="section">
-            <h2>🎮 怎么玩怎么用？</h2>
+            <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>怎么玩怎么用？</h2>
             <ol class="step-list">
                 <li>
                     <strong>查看排行榜</strong>：打开首页，默认按评分从高到低展示所有中转站。每张卡片包含站点名称、评分、特色标签、介绍和访问按钮。
@@ -332,7 +366,7 @@
 
         <!-- 核心功能 -->
         <div class="section">
-            <h2>✨ 核心功能</h2>
+            <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>核心功能</h2>
             <ul>
                 <li><strong>实时排行榜</strong>：139+ 中转站按综合评分排序，评分保留2位小数确保精准排名</li>
                 <li><strong>快速选站器</strong>：免费智能匹配，根据你的需求推荐最合适的5个站点</li>
@@ -347,20 +381,20 @@
 
         <!-- 收藏提示 -->
         <div class="section bookmark-box">
-            <h2>⭐ 请收藏本网页</h2>
+            <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></svg>请收藏本网页</h2>
             <p style="text-align:center; margin-bottom:20px;">把本站加入书签，随时打开就能查看最新排行榜、快速选站、随机盲选，找到最划算的 AI API 中转服务。</p>
             <div style="text-align:center;">
                 <a href="index.html" class="btn-primary">前往排行榜 →</a>
-                <a href="javascript:void(0)" class="btn-secondary" onclick="bookmarkSite()">⭐ 加入收藏夹</a>
+                <a href="javascript:void(0)" class="btn-secondary" onclick="bookmarkSite()">加入收藏夹</a>
             </div>
         </div>
 
         <!-- 支持我们 -->
         <div class="section">
-            <h2>💛 支持我们</h2>
+            <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 4 13C-2 6 7 0 12 6c5-6 14 0 8 7z"/></svg>支持我们</h2>
             <p>本站完全免费运营，如果你觉得有帮助，可以通过以下方式支持我们：</p>
             <div class="donation-box">
-                <a href="https://github.com/Chenking-maker/api-rank" target="_blank" rel="noopener noreferrer" class="btn-primary">⭐ Star GitHub仓库</a>
+                <a href="https://github.com/Chenking-maker/api-rank" target="_blank" rel="noopener noreferrer" class="btn-primary">Star GitHub仓库</a>
                 <span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;">
                     <span style="font-weight:600;">USDT (BEP20):</span>
                     <span class="usdt-addr" onclick="navigator.clipboard.writeText('0x8F459Ac9A44206aa6E49Ca24Ea8a091f080FBE95');alert('USDT地址已复制')" title="点击复制">0x8F459Ac9A44206aa6E49Ca24Ea8a091f080FBE95</span>

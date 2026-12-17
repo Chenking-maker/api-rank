@@ -413,6 +413,39 @@
             .dead-item .reason { font-size: 11px; padding: 3px 8px; }
         }
             .nav-links a.active{background:var(--bg-hover);color:var(--accent);font-weight:600}
+        body {
+            --bg-primary: var(--ui-bg); --bg-card: var(--ui-panel); --border: var(--ui-line);
+            --text-primary: var(--ui-ink); --text-secondary: var(--ui-muted); --text-muted: var(--ui-muted);
+            --accent: var(--ui-link); --red: #b52a36; font-family: var(--ui-font);
+        }
+        [data-theme=dark] body { --red: #ffaba9; }
+        body > .container { width: min(1152px, 100% - 48px); padding: 0; }
+        .page-header { padding: 32px 0 20px; }
+        .page-header h1 { font-size: clamp(24px, 2.5vw, 30px); }
+        .page-badge { margin-bottom: 12px; padding: 4px 12px; }
+        .stats-bar { padding-top: 16px; gap: 40px; }
+        .stat-item { flex-direction: row; align-items: baseline; gap: 8px; }
+        .stat-item .num { font-family: inherit; font-variant-numeric: tabular-nums; }
+        .dead-grid, .tip-card { padding: 12px 24px; border: 1px solid var(--ui-line); background: var(--ui-panel); border-radius: var(--ui-radius); box-shadow: var(--ui-shadow); }
+        .dead-grid { gap: 0 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .dead-item { min-width: 0; border: none; border-radius: 0; padding: 14px 4px; overflow-wrap: anywhere; }
+        .dead-item:nth-child(n+3) { border-top: 1px solid var(--ui-line); }
+        .dead-item:hover { background: var(--ui-tint); }
+        .dead-item .site-name { opacity: 1; white-space: normal; overflow: visible; font-size: 15px; }
+        .dead-item .site-name::after { color: var(--ui-link); opacity: 1; font-size: 16px; }
+        .dead-item .reason { max-width: 48%; white-space: normal; border-radius: 8px; font-size: 12px; }
+        .tip-card { margin-top: 20px; padding-block: 18px; font-size: 14px; }
+        .back-link { padding: 11px 20px; color: white; background: var(--ui-blue); border-radius: var(--ui-control); font-weight: 600; margin-top: 20px; }
+        .back-link:hover { gap: 6px; filter: brightness(.9); }
+        .dead-section :focus-visible { outline: 3px solid var(--ui-link); outline-offset: 3px; }
+        @media (max-width: 880px) {
+            body > .container { width: calc(100% - 32px); }
+            .dead-grid { grid-template-columns: minmax(0,1fr); padding: 6px 14px; }
+            .dead-item + .dead-item { border-top: 1px solid var(--ui-line); }
+            .stats-bar { gap: 10px 24px; }
+            .page-header { padding-block: 20px 16px; }
+            .tip-card { padding: 16px; }
+        }
     </style>
 <link rel="stylesheet" href="assets/site-nav.css">
 <script defer src="assets/site-nav.js"></script>

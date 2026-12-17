@@ -7,7 +7,21 @@
         ['新闻与指南', [['新闻与指南', 'news.html'], ['文章列表', 'news.html#archive']]],
         ['更多', [['关于本站', 'about.html'], ['GitHub 仓库', 'https://github.com/Chenking-maker/api-rank']]]
     ];
+    const icons = [
+        'M4 20v-8h5v8M9 20V4h6v16m0-12h5v12M2 20h20',
+        'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM16 8l-2.5 5.5L8 16l2.5-5.5Z',
+        'M3 3h7v7H3zM3 14h7v7H3zM14 14h7v7h-7zM17.5 3v7M14 6.5h7',
+        'M3 20V4h15v14a2 2 0 0 0 4 0V8M3 20h17M7 9h7M7 13h4',
+        'M5 12h.5m6.25 0h.5m6.25 0h.5'
+    ];
+    const icon = path => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
     function mount() {
+        if (document.querySelector('.article-wrap')) {
+            const style = document.createElement('link');
+            style.rel = 'stylesheet';
+            style.href = new URL('assets/articles.css', root);
+            document.head.append(style);
+        }
         if (document.querySelector('.site-nav')) return;
         const host = document.querySelector('body > nav.navbar, body > .mast, [data-site-nav]') || document.createElement('nav');
         const theme = host.querySelector('#theme, #themeToggle');
@@ -15,9 +29,15 @@
         const path = location.pathname.slice(root.pathname.length).replace(/\.html$/, '') || 'index';
         const bar = document.createElement('div');
         bar.className = 'sn-row';
-        bar.innerHTML = `<a class="sn-brand" href="index.html"><b>A</b>API<span>排行榜</span></a>
-            <button type="button" class="sn-menu" aria-expanded="false" aria-controls="sn-groups">菜单</button>
-            <div id="sn-groups"></div><button type="button" class="sn-theme" aria-label="切换明暗主题"></button>`;
+        const mark = new URL('assets/rank-mark.svg', root);
+        const favicon = document.querySelector('link[rel="icon"]') || document.createElement('link');
+        favicon.rel = 'icon';
+        favicon.type = 'image/svg+xml';
+        favicon.href = mark;
+        if (!favicon.isConnected) document.head.append(favicon);
+        bar.innerHTML = `<a class="sn-brand" href="index.html"><img src="${mark}" width="36" height="36" alt=""><span>API</span>排行榜</a>
+            <button type="button" class="sn-menu" aria-label="菜单" aria-expanded="false" aria-controls="sn-groups">${icon('M4 6h16M4 12h16M4 18h16')}</button>
+            <div id="sn-groups"></div><button type="button" class="sn-theme" aria-label="切换明暗主题">${icon('M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z')}${icon('M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5')}</button>`;
         bar.querySelector('a').href = new URL('index.html', root);
         const list = bar.querySelector('#sn-groups');
         const menu = bar.querySelector('.sn-menu');
@@ -39,7 +59,7 @@
         };
         for (const [label, links] of groups) {
             const group = document.createElement('details');
-            group.innerHTML = `<summary>${label}</summary><div></div>`;
+            group.innerHTML = `<summary>${icon(icons[list.childElementCount])}${label}</summary><div></div>`;
             group.ontoggle = () => {
                 if (group.open) for (const other of list.children) if (other !== group) other.open = false;
             };

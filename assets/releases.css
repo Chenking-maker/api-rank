@@ -3,10 +3,10 @@
 .releases h2 { font-size:21px }
 .releases :is(#release-date,small) { font-size:13px; color:var(--soft); font-variant-numeric:tabular-nums }
 #release-list { overflow-wrap:anywhere; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
-#release-list a:not([hidden]) { display:flex; flex-direction:column; gap:5px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; line-height:1.55 }
+#release-list a:not([hidden]) { display:flex; flex-direction:column; gap:5px; background:var(--panel); border:1px solid var(--line); border-radius:var(--ui-radius); box-shadow:var(--ui-shadow); padding:16px 18px; line-height:1.55 }
 #release-list a:hover { border-color:var(--blue) }
 #release-list strong { font-size:16px }
 #release-list span { font-size:14px; color:var(--soft); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
-.releases button { color:var(--blue); background:none; border:none; font-size:14px; margin-top:8px; padding:6px 0 }
-.releases button:hover { color:var(--blue); text-decoration:underline }
+.releases button { color:var(--ui-link); background:var(--ui-panel); border:1px solid var(--ui-line); font-size:14px; margin-top:14px; padding:8px 18px; min-height:44px; font-weight:600 }
+.releases button:hover { background:var(--ui-blue); color:white; border-color:var(--ui-blue) }
 @media(max-width:780px) { #release-list { grid-template-columns:1fr; gap:8px } #release-list a:not([hidden]) {padding:12px 16px} #release-list span { -webkit-line-clamp:2 } }

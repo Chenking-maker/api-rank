@@ -5519,8 +5519,8 @@
         /* ===== 热门中转站流量排行 · 横向卡片 ===== */
         .traffic-rank { margin: 0 0 30px; position: relative; }
         .traffic-head { text-align: center; margin-bottom: 10px; }
-        .traffic-head h3 { font-size: 16px; font-weight: 600; color: #4ecdc4; margin: 0 0 4px; display: inline-flex; align-items: center; gap: 8px; }
-        .traffic-dot { display: inline-block; width: 8px; height: 8px; background: #4ecdc4; border-radius: 50%; box-shadow: 0 0 8px #4ecdc4; animation: pulse 2s infinite; }
+        .traffic-head h3 { font-size: 16px; font-weight: 600; color: var(--ui-link); margin: 0 0 4px; display: inline-flex; align-items: center; gap: 8px; }
+        .traffic-dot { display: inline-block; width: 8px; height: 8px; background: currentColor; border-radius: 50%; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 14%, transparent); animation: pulse 2s infinite; }
         .traffic-head p { font-size: 11px; color: var(--text-secondary); margin: 4px 0 0; }
         .traffic-scroll { display: flex; gap: 12px; overflow-x: auto; padding: 8px 2px 14px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
         .traffic-scroll::-webkit-scrollbar { height: 6px; }
@@ -5703,7 +5703,7 @@
                     <p>基于延迟、价格、稳定性、模型真实性等 7 大维度自动评测，帮你快速筛选性价比最高的 API 中转服务。</p>
 
                     <div class="hero-cta">
-                        <a href="#ranking" class="btn btn-primary">查看排行榜 →</a>
+                        <a href="#ranking" class="btn btn-primary">查看排行榜<svg class="rank-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                         <button class="btn btn-ghost" onclick="openSectionModal('finderModal')">快速选站</button>
                     </div>
 
@@ -5713,7 +5713,7 @@
 
                     <div class="hero-stats-card">
 
-                        <div class="hero-card-title">实时数据概览</div>
+                        <div class="hero-card-title"><svg class="rank-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>实时数据概览</div>
 
                         <div class="hero-stats">
 
@@ -6228,7 +6228,7 @@
     <div class="section-modal" style="max-width: 560px;">
         <button class="section-modal-close" onclick="closeSectionModal('scoreInfoModal')">✕</button>
         <div class="score-info-content">
-            <h3>📊 评分维度与权重</h3>
+            <h3><svg class="rank-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg> 评分维度与权重</h3>
             <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;">综合评分由以下7个维度加权计算（基于公开信息评估），每日更新</p>
             
             <div class="score-dimension">
@@ -11465,7 +11465,7 @@ function renderAllLikeButtons() {
         btn.className = 'like-btn' + (likeData.liked ? ' liked' : '');
         btn.setAttribute('data-like-name', name);
         btn.onclick = function(e) { toggleLike(name, e); };
-        btn.innerHTML = '<span class="like-icon">👍</span><span class="like-count">' + likeData.count + '</span>';
+        btn.innerHTML = '<svg class="like-icon rank-icon" viewBox="0 0 24 24" aria-label="点赞"><path d="M7 10H3v11h4zm0 0 5-8q4 0 2 7h5q3 0 2 4l-2 7q0 1-3 1H7"/></svg><span class="like-count">' + likeData.count + '</span>';
         // 插入到 rank-name 后面，而不是 rank-info-top 末尾
         nameEl.after(btn);
     });

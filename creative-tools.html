@@ -1089,6 +1089,7 @@
 }
 </script>
 <link rel="stylesheet" href="assets/site-nav.css">
+<link rel="stylesheet" href="assets/tools.css">
 <script defer src="assets/site-nav.js"></script>
 </head>
 <body>
@@ -1118,9 +1119,9 @@
 
     <!-- Hero -->
     <section class="hero">
-        <a href="tools.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-muted);text-decoration:none;margin-bottom:18px;padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--bg-card);transition:all 0.2s;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.color='var(--text-muted)';this.style.borderColor='var(--border)'">← 返回实用工具</a>
+        <a href="tools.html" class="hero-back"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg> 返回实用工具</a>
         <div class="hero-badge">
-            <span>🎨</span>
+            <span><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg></span>
             <span>在线绘图 / 视频专区</span>
         </div>
         <h1>AI 绘图 / 视频生成</h1>
@@ -1133,12 +1134,12 @@
             <!-- 顶部模式切换 -->
             <div class="mode-toggle-bar">
                 <button class="mode-toggle-btn active" id="btnImage" onclick="switchMode('image')">
-                    <span class="toggle-icon">🎨</span>
+                    <span class="toggle-icon"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg></span>
                     <span class="toggle-label">图片生成</span>
                 </button>
                 <div class="toggle-divider"></div>
                 <button class="mode-toggle-btn" id="btnVideo" onclick="switchMode('video')">
-                    <span class="toggle-icon">🎬</span>
+                    <span class="toggle-icon"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h12v14H3zM15 10l6-4v12l-6-4"/></svg></span>
                     <span class="toggle-label">视频生成</span>
                 </button>
             </div>
@@ -1149,12 +1150,12 @@
                     <!-- API Key -->
                     <div class="gen-field">
                         <div class="field-header">
-                            <label>API Key</label>
-                            <span class="field-hint" onclick="toggleKeyHelp()">如何获取？</span>
+                            <label for="apiKey">API Key</label>
+                            <button class="field-hint" onclick="toggleKeyHelp()">如何获取？</button>
                         </div>
                         <div class="key-row">
                             <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxxxxxxxx" oninput="saveApiKey()">
-                            <button class="btn-key-toggle" onclick="toggleKeyVisibility()" title="显示/隐藏">👁️</button>
+                            <button class="btn-key-toggle" onclick="toggleKeyVisibility()" title="显示/隐藏"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button>
                         </div>
                         <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
                             <label class="checkbox-label">
@@ -1164,14 +1165,14 @@
                             <span id="keyStatus" class="key-status"></span>
                         </div>
                         <div id="keyHelp" class="key-help" style="display:none;">
-                            用邀请链接注册平台 → 个人中心 → 复制 API Key 粘贴此处
+                            用邀请链接注册平台 &rarr; 个人中心 &rarr; 复制 API Key 粘贴此处
                         </div>
                     </div>
 
                     <!-- 模型选择 + 尺寸 -->
                     <div class="gen-row-two">
                         <div class="gen-field">
-                            <label id="modelLabel">图片模型</label>
+                            <label for="modelSelect" id="modelLabel">图片模型</label>
                             <select id="modelSelect">
                                 <option value="gpt-image-2" data-type="image">GPT-Image-2</option>
                                 <option value="nano-banana-2" data-type="image">Nano Banana 2</option>
@@ -1188,7 +1189,7 @@
                             </select>
                         </div>
                         <div class="gen-field">
-                            <label id="sizeLabel">尺寸</label>
+                            <label for="sizeSelect" id="sizeLabel">尺寸</label>
                             <select id="sizeSelect">
                                 <option value="1024x1024" data-type="image">1024 × 1024（方形）</option>
                                 <option value="1024x1792" data-type="image">1024 × 1792（竖屏）</option>
@@ -1203,7 +1204,7 @@
                     <!-- Base URL -->
                     <div class="gen-field">
                         <div class="field-header">
-                            <label>Base URL</label>
+                            <label for="baseUrlSelect">Base URL</label>
                             <span class="field-hint" onclick="toggleUrlHelp()">如何选择？</span>
                         </div>
                         <select id="baseUrlSelect" onchange="handleBaseUrlChange()">
@@ -1224,19 +1225,19 @@
 
                     <!-- Prompt -->
                     <div class="gen-field">
-                        <label id="promptLabel">描述画面（Prompt）</label>
+                        <label for="promptInput" id="promptLabel">描述画面（Prompt）</label>
                         <textarea id="promptInput" rows="3" placeholder="描述你想要的画面，例如：一只橘猫在窗台上晒太阳，吉卜力风格"></textarea>
                     </div>
 
                     <!-- 负面提示词 -->
                     <div class="gen-field" id="negativeField">
-                        <label>负面提示（Negative Prompt）<span class="field-hint">可选</span></label>
+                        <label for="negativeInput">负面提示（Negative Prompt）<span class="field-hint">可选</span></label>
                         <input type="text" id="negativeInput" placeholder="不想出现的内容，如：模糊、变形">
                     </div>
 
                     <!-- 生成按钮 -->
                     <button class="gen-btn" id="generateBtn" onclick="generateImage()">
-                        <span id="genIcon">🎨</span>
+                        <span id="genIcon"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg></span>
                         <span id="genText">生成图片</span>
                     </button>
                 </div>
@@ -1244,7 +1245,7 @@
                 <!-- 右栏：结果 -->
                 <div class="gen-result">
                     <div class="result-placeholder" id="resultPlaceholder">
-                        <div class="placeholder-icon">✨</div>
+                        <div class="placeholder-icon"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4l2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5zM19 2v6m-3-3h6"/></svg></div>
                         <p class="placeholder-text">填写左侧参数，点击生成</p>
                     </div>
 
@@ -1255,15 +1256,15 @@
                     </div>
 
                     <div class="result-error" id="resultError" style="display:none;">
-                        <div class="error-icon">⚠️</div>
+                        <div class="error-icon"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 21h20zM12 10v4m0 3h.1"/></svg></div>
                         <p id="errorMessage">出错了</p>
                         <span class="error-retry" onclick="retryGenerate()">重试</span>
                     </div>
 
                     <div class="result-success" id="resultSuccess" style="display:none;">
                         <div class="result-actions">
-                            <a id="downloadLink" href="#" download="generated.png" class="btn-result">💾 下载</a>
-                            <button class="btn-result" onclick="resetResult()">🔄 重新生成</button>
+                            <a id="downloadLink" href="#" download="generated.png" class="btn-result"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> 下载</a>
+                            <button class="btn-result" onclick="resetResult()"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg> 重新生成</button>
                         </div>
                         <div class="result-media">
                             <img id="resultImage" src="" alt="生成的图片" style="display:none;">
@@ -1281,8 +1282,8 @@
     <section class="filter-section">
         <div class="filter-tabs">
             <button class="filter-tab active" onclick="filterTools('all', this)">全部</button>
-            <button class="filter-tab" onclick="filterTools('image', this)">🎨 AI绘图</button>
-            <button class="filter-tab" onclick="filterTools('video', this)">🎬 AI视频</button>
+            <button class="filter-tab" onclick="filterTools('image', this)"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg> AI绘图</button>
+            <button class="filter-tab" onclick="filterTools('video', this)"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h12v14H3zM15 10l6-4v12l-6-4"/></svg> AI视频</button>
             <button class="filter-tab" onclick="filterTools('both', this)">绘图+视频</button>
         </div>
     </section>
@@ -1290,7 +1291,7 @@
     <!-- Cards -->
     <section class="cards-container">
         <h2 class="section-title">
-            <span>🔥</span>
+            <span><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 17l7-7 5 5 8-9m-7 0h7v7"/></svg></span>
             <span>推荐平台</span>
         </h2>
         <div class="cards-grid" id="toolsGrid">
@@ -1299,7 +1300,7 @@
             <div class="tool-card image-tool" data-type="image">
                 <div class="card-header">
                     <div class="card-title">
-                        <div class="card-icon image">🎨</div>
+                        <div class="card-icon image"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg></div>
                         <div>
                             <div class="card-name">灵犀万相 (Hurrai)</div>
                             <div class="card-domain">hurrai.cn</div>
@@ -1312,7 +1313,7 @@
                 </div>
                 <div class="card-desc">AI设计工作台，专注电商场景AI绘图。支持一键生成电商主图与多屏详情页套图、参考图风格复刻、SKU替换、产品精修。提示词、参考图、画板排版一体化。</div>
                 <div class="card-features">
-                    <span class="feature-tag image-tag">🎨 AI绘图</span>
+                    <span class="feature-tag image-tag"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg> AI绘图</span>
                     <span class="feature-tag highlight">电商套图</span>
                     <span class="feature-tag">风格复刻</span>
                     <span class="feature-tag">SKU替换</span>
@@ -1327,7 +1328,7 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <a href="https://www.hurrai.cn/login?redirect=%2Fcredits&invite=LX-U_528FC1ADF4B9" target="_blank" class="btn btn-primary">立即查看 →</a>
+                    <a href="https://www.hurrai.cn/login?redirect=%2Fcredits&invite=LX-U_528FC1ADF4B9" target="_blank" class="btn btn-primary">立即查看 <svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                 </div>
             </div>
 
@@ -1335,7 +1336,7 @@
             <div class="tool-card both-tool" data-type="both">
                 <div class="card-header">
                     <div class="card-title">
-                        <div class="card-icon both">🎨</div>
+                        <div class="card-icon both"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg></div>
                         <div>
                             <div class="card-name">省钱AI (Save AI)</div>
                             <div class="card-domain">savebill.store</div>
@@ -1348,7 +1349,7 @@
                 </div>
                 <div class="card-desc">6个对话+3个生图模型一站解锁。Claude Opus 4.7/GPT-5.5/Gemini 3/Grok 4。按真实token消耗扣费，余额有效期1年。支持GPT-Image-2最新绘图模型。</div>
                 <div class="card-features">
-                    <span class="feature-tag image-tag">🎨 AI绘图</span>
+                    <span class="feature-tag image-tag"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg> AI绘图</span>
                     <span class="feature-tag highlight">对话+生图</span>
                     <span class="feature-tag">余额1年有效</span>
                     <span class="feature-tag">按token计费</span>
@@ -1363,7 +1364,7 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <a href="https://savebill.store/chat?ref=611" target="_blank" class="btn btn-primary">立即查看 →</a>
+                    <a href="https://savebill.store/chat?ref=611" target="_blank" class="btn btn-primary">立即查看 <svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                 </div>
             </div>
 
@@ -1371,7 +1372,7 @@
             <div class="tool-card image-tool" data-type="image">
                 <div class="card-header">
                     <div class="card-title">
-                        <div class="card-icon image">🍵</div>
+                        <div class="card-icon image"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M7 3v3m5-3v3"/></svg></div>
                         <div>
                             <div class="card-name">TeaAI</div>
                             <div class="card-domain">teaai.cc</div>
@@ -1384,7 +1385,7 @@
                 </div>
                 <div class="card-desc">专注AI绘画的API中转平台，支持GPT-Image-2、Midjourney V7、Flux 2等最新绘画模型，界面简洁易用，适合设计师和创作者快速生成图片。</div>
                 <div class="card-features">
-                    <span class="feature-tag image-tag">🎨 AI绘图</span>
+                    <span class="feature-tag image-tag"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg> AI绘图</span>
                     <span class="feature-tag highlight">GPT-Image-2</span>
                     <span class="feature-tag">界面简洁</span>
                 </div>
@@ -1397,7 +1398,7 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <a href="https://teaai.cc/register?ref=58KKJDQP" target="_blank" class="btn btn-primary">立即查看 →</a>
+                    <a href="https://teaai.cc/register?ref=58KKJDQP" target="_blank" class="btn btn-primary">立即查看 <svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                 </div>
             </div>
 
@@ -1405,7 +1406,7 @@
             <div class="tool-card image-tool" data-type="image">
                 <div class="card-header">
                     <div class="card-title">
-                        <div class="card-icon image">🖼️</div>
+                        <div class="card-icon image"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l5-5 4 4 4-5 5 6M9 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></div>
                         <div>
                             <div class="card-name">造图局</div>
                             <div class="card-domain">zaotu.vip</div>
@@ -1418,7 +1419,7 @@
                 </div>
                 <div class="card-desc">专业的AI绘图平台，支持GPT-Image-2、Midjourney V7、Flux 2等最新模型，提供高质量的图像生成服务，适合各种创作场景。</div>
                 <div class="card-features">
-                    <span class="feature-tag image-tag">🎨 AI绘图</span>
+                    <span class="feature-tag image-tag"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg> AI绘图</span>
                     <span class="feature-tag highlight">GPT-Image-2</span>
                     <span class="feature-tag">多种风格</span>
                 </div>
@@ -1431,7 +1432,7 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <a href="https://zaotu.vip/?invite=yuyTxd3t" target="_blank" class="btn btn-primary">立即查看 →</a>
+                    <a href="https://zaotu.vip/?invite=yuyTxd3t" target="_blank" class="btn btn-primary">立即查看 <svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                 </div>
             </div>
 
@@ -1439,7 +1440,7 @@
             <div class="tool-card both-tool" data-type="both">
                 <div class="card-header">
                     <div class="card-title">
-                        <div class="card-icon both">🚀</div>
+                        <div class="card-icon both"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10l18-7-7 18-3-8zM11 13 21 3"/></svg></div>
                         <div>
                             <div class="card-name">PoloAPI</div>
                             <div class="card-domain">poloapi.com</div>
@@ -1452,8 +1453,8 @@
                 </div>
                 <div class="card-desc">多模型支持的API中转站，涵盖GPT-5.5、Claude等主流模型，同时支持GPT-Image-2绘图和Seedance 2.0视频生成，适合多种AI创作场景。</div>
                 <div class="card-features">
-                    <span class="feature-tag image-tag">🎨 AI绘图</span>
-                    <span class="feature-tag video-tag">🎬 AI视频</span>
+                    <span class="feature-tag image-tag"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg> AI绘图</span>
+                    <span class="feature-tag video-tag"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h12v14H3zM15 10l6-4v12l-6-4"/></svg> AI视频</span>
                     <span class="feature-tag highlight">GPT-Image-2</span>
                 </div>
                 <div class="card-models">
@@ -1466,7 +1467,7 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <a href="https://poloapi.com" target="_blank" class="btn btn-primary">立即查看 →</a>
+                    <a href="https://poloapi.com" target="_blank" class="btn btn-primary">立即查看 <svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                 </div>
             </div>
 
@@ -1474,7 +1475,7 @@
             <div class="tool-card both-tool" data-type="both">
                 <div class="card-header">
                     <div class="card-title">
-                        <div class="card-icon both">⚡</div>
+                        <div class="card-icon both"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg></div>
                         <div>
                             <div class="card-name">大模型API (DMXAPI)</div>
                             <div class="card-domain">dmxapi.com</div>
@@ -1487,8 +1488,8 @@
                 </div>
                 <div class="card-desc">文本/图像/视频多模态能力整合全面，支持GPT-Image-2绘图、Seedance 2.0视频生成，适合企业项目集成。API文档完善。</div>
                 <div class="card-features">
-                    <span class="feature-tag image-tag">🎨 AI绘图</span>
-                    <span class="feature-tag video-tag">🎬 AI视频</span>
+                    <span class="feature-tag image-tag"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg> AI绘图</span>
+                    <span class="feature-tag video-tag"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h12v14H3zM15 10l6-4v12l-6-4"/></svg> AI视频</span>
                     <span class="feature-tag highlight">多模态</span>
                     <span class="feature-tag">企业友好</span>
                 </div>
@@ -1502,7 +1503,7 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <a href="https://www.dmxapi.com/register?aff=Az9t" target="_blank" class="btn btn-primary">立即查看 →</a>
+                    <a href="https://www.dmxapi.com/register?aff=Az9t" target="_blank" class="btn btn-primary">立即查看 <svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                 </div>
             </div>
 
@@ -1510,7 +1511,7 @@
             <div class="tool-card image-tool" data-type="image">
                 <div class="card-header">
                     <div class="card-title">
-                        <div class="card-icon image">🐱</div>
+                        <div class="card-icon image"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3l5 4h6l5-4 1 11c0 10-18 10-18 0zM8 13v1m8-1v1m-5 3h2"/></svg></div>
                         <div>
                             <div class="card-name">GPT猫 (GPTCat)</div>
                             <div class="card-domain">gptcat.cc</div>
@@ -1523,7 +1524,7 @@
                 </div>
                 <div class="card-desc">支持多种模型的API中转站，包含GPT-Image-2图像生成功能，价格亲民，适合个人用户和小型项目。</div>
                 <div class="card-features">
-                    <span class="feature-tag image-tag">🎨 AI绘图</span>
+                    <span class="feature-tag image-tag"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg> AI绘图</span>
                     <span class="feature-tag highlight">GPT-Image-2</span>
                     <span class="feature-tag">价格亲民</span>
                 </div>
@@ -1536,7 +1537,7 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <a href="https://gptcat.cc" target="_blank" class="btn btn-primary">立即查看 →</a>
+                    <a href="https://gptcat.cc" target="_blank" class="btn btn-primary">立即查看 <svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                 </div>
             </div>
 
@@ -1544,7 +1545,7 @@
             <div class="tool-card image-tool" data-type="image">
                 <div class="card-header">
                     <div class="card-title">
-                        <div class="card-icon image">✨</div>
+                        <div class="card-icon image"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4l2.5 6.5L19 13l-6.5 2.5L10 22l-2.5-6.5L1 13l6.5-2.5zM19 2v6m-3-3h6"/></svg></div>
                         <div>
                             <div class="card-name">Seede AI</div>
                             <div class="card-domain">seede.ai</div>
@@ -1557,7 +1558,7 @@
                 </div>
                 <div class="card-desc">内容优先的AI设计工作台，不是文生图，而是生成完全可编辑的设计。粘贴内容即可自动生成海报、PPT、社媒图文、电商详情页等，所有元素分层可编辑。支持15+种AI风格转换、背景移除、高清放大。</div>
                 <div class="card-features">
-                    <span class="feature-tag image-tag">🎨 AI设计</span>
+                    <span class="feature-tag image-tag"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg> AI设计</span>
                     <span class="feature-tag highlight">分层可编辑</span>
                     <span class="feature-tag">15+模板</span>
                     <span class="feature-tag">清华/腾讯客户</span>
@@ -1572,7 +1573,7 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <a href="https://seede.ai/invite/JZIIR7" target="_blank" class="btn btn-primary">立即查看 →</a>
+                    <a href="https://seede.ai/invite/JZIIR7" target="_blank" class="btn btn-primary">立即查看 <svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                 </div>
             </div>
 
@@ -1580,7 +1581,7 @@
             <div class="tool-card image-tool" data-type="image">
                 <div class="card-header">
                     <div class="card-title">
-                        <div class="card-icon image">🛍️</div>
+                        <div class="card-icon image"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 10V6a4 4 0 0 1 8 0v4"/></svg></div>
                         <div>
                             <div class="card-name">叮当次元袋</div>
                             <div class="card-domain">ding-ai.com</div>
@@ -1593,7 +1594,7 @@
                 </div>
                 <div class="card-desc">专注电商场景的AI绘图平台，智能生成电商主图和详情页。支持多种商品类目，输入商品信息即可快速生成专业级电商视觉素材，适合电商卖家批量出图。</div>
                 <div class="card-features">
-                    <span class="feature-tag image-tag">🎨 AI绘图</span>
+                    <span class="feature-tag image-tag"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg> AI绘图</span>
                     <span class="feature-tag highlight">电商主图</span>
                     <span class="feature-tag">详情页生成</span>
                     <span class="feature-tag">批量出图</span>
@@ -1607,7 +1608,7 @@
                     </div>
                 </div>
                 <div class="card-footer">
-                    <a href="https://dingdang.ding-ai.com/register?invite_code=IDrGXOLHq" target="_blank" class="btn btn-primary">立即查看 →</a>
+                    <a href="https://dingdang.ding-ai.com/register?invite_code=IDrGXOLHq" target="_blank" class="btn btn-primary">立即查看 <svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
                 </div>
             </div>
 
@@ -1618,7 +1619,7 @@
     <section class="info-section">
         <div class="info-grid">
             <div class="info-card">
-                <h3><span>🎨</span> 2026最新AI绘图模型</h3>
+                <h3><span><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg></span> 2026最新AI绘图模型</h3>
                 <ul>
                     <li><strong>GPT-Image-2</strong> - OpenAI 2026.4发布，Arena评分断层第一</li>
                     <li><strong>Nano Banana 2</strong> - 轻量高效，移动端友好</li>
@@ -1629,7 +1630,7 @@
                 </ul>
             </div>
             <div class="info-card">
-                <h3><span>🎬</span> 2026最新AI视频模型</h3>
+                <h3><span><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h12v14H3zM15 10l6-4v12l-6-4"/></svg></span> 2026最新AI视频模型</h3>
                 <ul>
                     <li><strong>Veo 3</strong> - Google 2026.5发布，物理模拟增强</li>
                     <li><strong>Seedance 2.0</strong> - 字节跳动，1080p电影级叙事</li>
@@ -1640,7 +1641,7 @@
                 </ul>
             </div>
             <div class="info-card">
-                <h3><span>💡</span> 使用建议</h3>
+                <h3><span><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4-4 8zM10 21h4"/></svg></span> 使用建议</h3>
                 <p>选择API中转站时，建议先使用免费额度测试图像/视频质量。关注模型的响应速度、生成质量和价格。对于商业项目，优先选择支持企业级服务的平台。</p>
             </div>
         </div>
@@ -1675,7 +1676,25 @@
         </div>
     </footer>
 
+    <dialog class="tool-dialog" aria-labelledby="toolTitle" aria-describedby="toolMessage">
+        <form method="dialog">
+            <h2 id="toolTitle">操作提示</h2>
+            <p id="toolMessage"></p>
+            <div class="dialog-actions">
+                <button value="cancel" autofocus>知道了</button>
+            </div>
+        </form>
+    </dialog>
+
     <script>
+        function toolMessage(message, field) {
+            const dialog = document.querySelector('.tool-dialog');
+            document.getElementById('toolMessage').textContent = message;
+            dialog.onclose = () => {
+                if (field) field.focus();
+            };
+            dialog.showModal();
+        }
         // ===== 筛选 =====
         function filterTools(type, btn) {
             document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
@@ -1697,7 +1716,7 @@
                 const saved = localStorage.getItem(STORAGE_KEY);
                 if (saved) {
                     document.getElementById('apiKey').value = saved;
-                    document.getElementById('keyStatus').textContent = '✓ 已加载';
+                    document.getElementById('keyStatus').textContent = '已加载';
                 }
             }
         }
@@ -1708,7 +1727,7 @@
             if (shouldSave && key) {
                 localStorage.setItem(STORAGE_KEY, key);
                 localStorage.setItem(STORAGE_SAVE_FLAG, 'true');
-                document.getElementById('keyStatus').textContent = '✓ 已保存';
+                document.getElementById('keyStatus').textContent = '已保存';
             } else {
                 localStorage.removeItem(STORAGE_KEY);
                 localStorage.setItem(STORAGE_SAVE_FLAG, 'false');
@@ -1773,12 +1792,12 @@
             // 更新标签和按钮
             if (mode === 'image') {
                 document.getElementById('promptLabel').textContent = '描述画面（Prompt）';
-                document.getElementById('genIcon').textContent = '🎨';
+                document.getElementById('genIcon').innerHTML = '<svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg>';
                 document.getElementById('genText').textContent = '生成图片';
                 document.getElementById('negativeField').style.display = '';
             } else {
                 document.getElementById('promptLabel').textContent = '描述视频内容（Prompt）';
-                document.getElementById('genIcon').textContent = '🎬';
+                document.getElementById('genIcon').innerHTML = '<svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h12v14H3zM15 10l6-4v12l-6-4"/></svg>';
                 document.getElementById('genText').textContent = '生成视频';
                 document.getElementById('negativeField').style.display = 'none';
             }
@@ -1828,7 +1847,7 @@
                 // 设置下载属性
                 downloadLink.download = `generated_${Date.now()}.png`;
                 downloadLink.href = dataUrl;
-                downloadLink.textContent = '💾 下载图片';
+                downloadLink.innerHTML = '<svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> 下载图片';
                 downloadLink.onclick = function(e) {
                     // 使用 Blob 方式下载，更可靠
                     e.preventDefault();
@@ -1842,7 +1861,7 @@
                 img.style.display = 'none';
                 downloadLink.download = `generated_${Date.now()}.mp4`;
                 downloadLink.href = dataUrl;
-                downloadLink.textContent = '💾 下载视频';
+                downloadLink.innerHTML = '<svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> 下载视频';
                 downloadLink.onclick = function(e) {
                     e.preventDefault();
                     downloadBase64File(dataUrl, downloadLink.download);
@@ -1865,7 +1884,7 @@
                 }, 100);
             } catch (err) {
                 console.error('下载失败:', err);
-                alert('下载失败，请右键点击图片/视频选择"另存为"');
+                toolMessage('下载失败，请右键点击图片/视频选择"另存为"');
             }
         }
 
@@ -1885,16 +1904,16 @@
             const generateBtn = document.getElementById('generateBtn');
             const baseUrlSelect = document.getElementById('baseUrlSelect');
 
-            if (!apiKey) { alert('请输入 API Key'); return; }
-            if (!baseUrlSelect.value) { alert('请选择 Base URL 平台'); baseUrlSelect.focus(); return; }
-            if (!modelName) { alert('请选择模型'); return; }
-            if (!prompt) { alert('请输入描述内容'); return; }
+            if (!apiKey) { toolMessage('请输入 API Key'); return; }
+            if (!baseUrlSelect.value) { toolMessage('请选择 Base URL 平台', baseUrlSelect); return; }
+            if (!modelName) { toolMessage('请选择模型'); return; }
+            if (!prompt) { toolMessage('请输入描述内容'); return; }
 
             // 获取 base URL
             let baseUrl = '';
             if (baseUrlSelect.value === 'custom') {
                 baseUrl = document.getElementById('customUrl').value.trim();
-                if (!baseUrl) { alert('请输入自定义 Base URL'); return; }
+                if (!baseUrl) { toolMessage('请输入自定义 Base URL'); return; }
             } else {
                 baseUrl = baseUrlSelect.value;
             }
