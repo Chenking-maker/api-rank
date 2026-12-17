@@ -1,5 +1,5 @@
 (() => {
-    const host = document.querySelector('.lab main header, .hero:has(.hero-grid)');
+    const host = document.querySelector('.lab main header') || document.querySelector('.hero .hero-grid')?.closest('.hero');
     if (!host) return;
     const mode = document.body.dataset.page;
     const canvas = document.createElement('canvas');
