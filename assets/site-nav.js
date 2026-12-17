@@ -110,6 +110,62 @@
             if (notice) notice.after(host);
             else document.body.prepend(host);
         }
+        if (path === 'tools') {
+            const services = document.querySelector('#services');
+            const local = document.querySelector('.tools-group:not(#services)');
+            if (services && local) {
+                services.before(local);
+                services.querySelector('.tools-grid').append(...local.querySelectorAll('a.tool-card[href^="https:"]'));
+                if (location.hash === '#services') requestAnimationFrame(() => services.scrollIntoView());
+            }
+        }
+        const body = document.body;
+        if (body.classList.contains('desk')) {
+            const main = body.querySelector('main');
+            const page = body.dataset.page;
+            const tabs = document.createElement('div');
+            tabs.className = 'desk-tabs';
+            const names = {arena:['对话','连接配置'],status:['API 测速','站点地图'],team:['任务','成员与结果']};
+            const select = index => {
+                body.classList.toggle('inspect', index === 1);
+                Array.from(tabs.children).forEach((btn,i)=>btn.setAttribute('aria-pressed', String(index === i)));
+            };
+            names[page].forEach((label,i)=>{
+                const button = document.createElement('button');
+                button.textContent = label;
+                button.onclick = () => select(i);
+                tabs.append(button);
+            });
+            select(0);
+            main.prepend(tabs);
+            if (page === 'team') {
+                const panel = document.createElement('section');
+                panel.className = 'team-panel';
+                const members = main.querySelector('#members');
+                members.before(panel);
+                panel.append(panel.previousElementSibling.previousElementSibling, panel.previousElementSibling, members);
+                main.querySelector('#run').addEventListener('click',()=>{
+                    if (main.querySelector('#task').value.trim()) select(1);
+                });
+            }
+            const measure = () => main.style.setProperty('--chrome', Math.max(0,host.getBoundingClientRect().bottom)+'px');
+            const observer = new ResizeObserver(measure);
+            observer.observe(host);
+            const notice = document.querySelector('#siteNoticeBanner');
+            if (notice) observer.observe(notice);
+            measure();
+        }
+        if (!document.querySelector('canvas,.orbit') && !body.classList.contains('lab') && path !== 'astra') {
+            const glow = document.createElement('div');
+            glow.className = 'sn-glow';
+            glow.setAttribute('aria-hidden','true');
+            body.append(glow);
+            const motion = matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)');
+            const follow = e => glow.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
+            const sync = () => window[motion.matches?'addEventListener':'removeEventListener']('pointermove',follow);
+            motion.addEventListener('change',sync);
+            sync();
+        }
         document.addEventListener('click', event => { if (!host.contains(event.target)) close(); });
         document.addEventListener('focusin', event => { if (!host.contains(event.target)) close(); });
         host.addEventListener('keydown', event => {
