@@ -1,0 +1,16 @@
+# API Rank · AI API 中转站排行榜
+
+> 面向开发者的第三方 LLM API 目录，提供站点资料、条件筛选、API 请求测速和模型回答对比。收录与评分仅供参考，不代表模型厂商背书或实时可用性保证。
+
+## 选站与测试
+
+- [主站](https://api-rank-lake.vercel.app/): 排行榜、最新收录与快速选站。快速选站仅匹配可识别的邀请链接，邀请方可能获得奖励。
+- [全部站点](https://api-rank-lake.vercel.app/all-stations.html): 浏览目录并比较站点信息。
+- [测速状态地图](https://api-rank-lake.vercel.app/status.html): 自带密钥测量 API 请求耗时。官网历史延迟与 API 响应时间是不同指标。
+- [模型竞技场](https://api-rank-lake.vercel.app/arena.html): 使用自行配置的接口对比两路回答。请求可能产生费用。
+- [开发者文章](https://api-rank-lake.vercel.app/news.html): 接口接入、成本估算与故障排查。
+
+## 项目与贡献
+
+- [提交收录](https://api-rank-lake.vercel.app/submit.html): 生成公开站点资料并通过 GitHub Pull Request 申请审核。
+- [GitHub repository and developer guide](https://github.com/Chenking-maker/api-rank): Source, local setup and contribution workflow.

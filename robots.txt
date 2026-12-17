@@ -1,6 +1,15 @@
 User-agent: *
 Allow: /
+Allow: /data/stations_info.json
+Allow: /data/site_status.json
+Allow: /data/dead_sites.json
+Allow: /data/portal-history.json
+Allow: /data/news-feed.json
+Allow: /data/web-review.json
 Disallow: /data/
+Disallow: /api/
+Disallow: /scripts/
+Disallow: /submissions/
 Disallow: /admin/
 
 Sitemap: https://api-rank-lake.vercel.app/sitemap.xml
