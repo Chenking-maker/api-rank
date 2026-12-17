@@ -20,7 +20,7 @@
 
     <title>API排行榜 - AI API中转站性价比实时排行 | Claude/GPT/Gemini/DeepSeek API 评测 2026</title>
 
-    <meta name="description" content="2026年最全的AI API中转站排行榜，收录139+平台。自动测试延迟、价格、稳定性、模型真实性，帮你找到性价比最高的Claude/GPT/Gemini/DeepSeek API中转服务。每日更新，实时检测可用性。">
+    <meta name="description" content="2026年最全的AI API中转站排行榜，收录多家平台。自动测试延迟、价格、稳定性、模型真实性，帮你找到性价比最高的Claude/GPT/Gemini/DeepSeek API中转服务。每日更新，实时检测可用性。">
 
     <meta name="keywords" content="AI API中转站,API中转站排行,Claude API中转,GPT API中转,Gemini API中转,DeepSeek API,API代理,API聚合平台,AI API gateway,OpenAI中转,Claude Code,API性价比,中转站评测,API检测,便宜API,低价API,ai-developer-tools,llm api,api aggregator,api proxy,claude api proxy,gpt api proxy,ai api price comparison">
 
@@ -30,9 +30,9 @@
 
     <meta name="google-site-verification" content="gbK1n6jffIPEX0RnOjnZMQZJ3xsOqL36UTOSzjhlJ7M">
 
-    <meta property="og:title" content="API排行榜 - 2026年最全AI API中转站性价比排行 | 139+平台评测">
+    <meta property="og:title" content="API排行榜 - 2026年最全AI API中转站性价比排行 | 多家平台评测">
 
-    <meta property="og:description" content="自动测试+实时排行，收录139+平台，帮你找到性价比最高的AI API中转站。支持Claude/GPT/Gemini/DeepSeek等模型。">
+    <meta property="og:description" content="自动测试+实时排行，收录多家平台，帮你找到性价比最高的AI API中转站。支持Claude/GPT/Gemini/DeepSeek等模型。">
 
     <meta property="og:type" content="website">
 
@@ -48,9 +48,9 @@
 
     <meta name="twitter:card" content="summary_large_image">
 
-    <meta name="twitter:title" content="AI API中转站排行榜 - 2026年139+平台实时评测排行">
+    <meta name="twitter:title" content="AI API中转站排行榜 - 2026 年多平台评测排行">
 
-    <meta name="twitter:description" content="实时可用性检测、多维度评分、邀请链接优惠，收录139+平台，每日更新">
+    <meta name="twitter:description" content="实时可用性检测、多维度评分、邀请链接优惠，收录多家平台，每日更新">
 
     <meta name="twitter:image" content="https://api-rank-lake.vercel.app/og-image.png">
 
@@ -5445,6 +5445,11 @@
             }
         }
 
+        .journal-links {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr)); gap:24px}
+        .journal-links a {border-top:2px solid var(--border); padding-top:12px; font-size:17px; font-weight:600; color:var(--text-primary)}
+        .journal-links a:hover {border-color:var(--accent);color:var(--accent)}
+        .journal-links small {display:block; color:var(--text-secondary); margin-bottom:5px; font-weight:500}
+        #journalTitle a {color:inherit}
         /* ===== 最新收录 ===== */
         .recent-section {
             padding: 56px 0 28px;
@@ -5553,7 +5558,7 @@
         "name": "AI API中转站排行榜",
         "alternateName": "API排行榜",
         "url": "https://api-rank-lake.vercel.app/",
-        "description": "2026年最全面的AI大模型API平台评测与排行，实时可用性检测、多维度评分、邀请链接优惠，收录139+平台",
+        "description": "2026年最全面的AI大模型API平台评测与排行，实时可用性检测、多维度评分、邀请链接优惠，收录多家平台",
         "potentialAction": {
             "@type": "SearchAction",
             "target": "https://api-rank-lake.vercel.app/all-stations.html?q={search_term_string}",
@@ -5580,7 +5585,7 @@
                 "name": "如何选择最适合的API中转站？",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "选择API中转站时需要考虑：1)支持的模型种类，2)价格与性价比，3)响应速度与延迟，4)稳定性与可用率，5)是否提供免费额度，6)数据安全与隐私保护。本站提供139+平台的实时评测排行，帮助您快速筛选。"
+                    "text": "选择API中转站时需要考虑：1)支持的模型种类，2)价格与性价比，3)响应速度与延迟，4)稳定性与可用率，5)是否提供免费额度，6)数据安全与隐私保护。本站提供多家平台的实时评测排行，帮助您快速筛选。"
                 }
             },
             {
@@ -5624,6 +5629,7 @@
     }
     </script>
 
+    <link rel="stylesheet" href="assets/ranking.css">
 </head>
 
 <body>
@@ -5653,7 +5659,7 @@
 
             </a>
 
-            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="菜单">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="菜单" aria-controls="navLinks" aria-expanded="false">
 
                 <span></span><span></span><span></span>
 
@@ -5661,13 +5667,13 @@
 
             <ul class="nav-links" id="navLinks">
 <li><a href="#ranking" class="active">排行榜</a></li>
-<li class="hide-m"><a href="tools.html">🔥 实用工具</a></li>
-<li class="hide-m"><a href="javascript:void(0)" onclick="openSectionModal('finderModal')">🎯 快速选站（适合你）</a></li>
+<li><a href="all-stations.html">全部站点</a></li>
+<li class="hide-m"><a href="tools.html">实用工具</a></li>
+<li class="hide-m"><a href="javascript:void(0)" onclick="openSectionModal('finderModal')">快速选站</a></li>
 <li><a href="#guide">选站指南</a></li>
 <li><a href="about.html">关于本站</a></li>
-<li><a href="news.html">相关新闻</a></li>
-<li class="hide-m"><span class="nav-badge">实时更新</span></li>
-<li><button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" title="切换深色/浅色模式">🌙</button></li>
+<li><a href="news.html">新闻与指南</a></li>
+<li><button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" aria-label="切换明暗主题" title="切换深色/浅色模式">🌙</button></li>
 <li><a href="https://github.com/Chenking-maker/api-rank" target="_blank" rel="noopener noreferrer" title="GitHub仓库" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;flex-shrink:0;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);transition:all 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:var(--text-primary);"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a></li>
 </ul>
 
@@ -5687,7 +5693,7 @@
 
                 <div class="hero-left">
 
-                    <div class="hero-badge" id="heroBadge">已收录 <span id="totalCount">-</span>+ 中转站 · <span id="updateDate">加载中</span> 更新</div>
+                    <div class="hero-badge" id="heroBadge">有效站点 <span id="totalCount">-</span> 个 · <span id="updateDate">加载中</span> 更新</div>
 
                     <h1>找到最适合你的<br><span class="gradient-text">AI API 中转站</span></h1>
 
@@ -5766,7 +5772,7 @@
 
             <div class="finder-header">
 
-                <h2>🎯 快速选站（适合你）</h2>
+                <h2>快速选站</h2>
 
                 <div style="margin-top: 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;">
                     <a href="https://github.com/Chenking-maker/api-rank" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; background: #4A90D9; color: #fff; border-radius: 6px; text-decoration: none; font-weight: 600; white-space: nowrap; font-size: 13px; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
@@ -6451,40 +6457,41 @@
 
             <div class="section-header">
 
-                <h2 class="section-title">综合排行榜 <span id="sectionDate">2026年10月</span> <span id="sectionCount" style="font-size:14px;color:var(--text-secondary);margin-left:8px;"></span> <span class="dead-badge" id="deadBadge" onclick="showDeadList()" style="cursor:pointer;display:none;" title="点击查看失效站点列表">0 已失效</span> <span class="score-info-btn" onclick="openSectionModal('scoreInfoModal')" title="查看评分维度与权重">📊 评分说明</span> <a href="tools.html" class="creative-tools-btn" title="实用工具">🔥 实用工具</a></h2>
+                <h2 class="section-title">综合排行榜 <span id="sectionDate">2026年10月</span> <span id="sectionCount" role="status" style="font-size:14px;color:var(--text-secondary);margin-left:8px;"></span> <button type="button" class="dead-badge" id="deadBadge" onclick="showDeadList()" style="cursor:pointer;display:none;" title="点击查看失效站点列表">0 已失效</button> <button type="button" class="score-info-btn" onclick="openSectionModal('scoreInfoModal')" title="查看评分维度与权重">评分说明</button> <a href="tools.html" class="creative-tools-btn" title="实用工具">实用工具</a></h2>
 
                 <div class="search-box" style="max-width:280px;width:280px;">
-                    <input type="text" id="searchInput" class="search-input" placeholder="搜索中转站名称..." oninput="searchCards(this.value)" onfocus="showClearBtn()" onblur="hideClearBtn()" />
+                    <input type="text" id="searchInput" class="search-input" aria-label="搜索站名、简介或模型" placeholder="搜索站名、简介或模型" oninput="applyRankingFilters()" />
                     <button id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()" style="display:none;" title="清除搜索">✕</button>
                     <span class="search-kbd">Ctrl K</span>
                 </div>
 
             </div>
 
-            <div class="filter-tabs">
+            <div class="filter-tabs" role="group" aria-label="筛选站点">
 
-                <button class="filter-tab active" onclick="filterCards('all', this)">全部</button>
+                <button class="filter-tab active" data-filter="all" aria-pressed="true" onclick="filterCards(this)">全部</button>
 
-                <button class="filter-tab" onclick="filterCards('claude', this)">Claude</button>
+                <button class="filter-tab" data-filter="claude" aria-pressed="false" onclick="filterCards(this)">Claude</button>
 
-                <button class="filter-tab" onclick="filterCards('gpt', this)">GPT</button>
+                <button class="filter-tab" data-filter="gpt" aria-pressed="false" onclick="filterCards(this)">GPT</button>
 
-                <button class="filter-tab" onclick="filterCards('gemini', this)">Gemini</button>
+                <button class="filter-tab" data-filter="gemini" aria-pressed="false" onclick="filterCards(this)">Gemini</button>
 
-                <button class="filter-tab" onclick="filterCards('domestic', this)">国产模型</button>
+                <button class="filter-tab" data-filter="domestic" aria-pressed="false" onclick="filterCards(this)">国产模型</button>
 
-                <button class="filter-tab" onclick="filterCards('cheap', this)">最低价</button>
+                <button class="filter-tab" data-filter="cheap" aria-pressed="false" onclick="filterCards(this)">最低价</button>
 
-                <button class="filter-tab" onclick="filterCards('enterprise', this)">企业级</button>
+                <button class="filter-tab" data-filter="enterprise" aria-pressed="false" onclick="filterCards(this)">企业级</button>
 
-                <button class="filter-tab" onclick="filterCards('image', this)">&#127912; 绘图</button>
+                <button class="filter-tab" data-filter="image" aria-pressed="false" onclick="filterCards(this)">绘图</button>
 
             </div>
 
             <div class="search-empty" id="searchEmpty" style="display:none;margin:12px 0;">
                 <div class="search-empty-icon">&#128269;</div>
                 <div class="search-empty-text">未找到匹配的中转站</div>
-                <a href="#submit" class="btn btn-primary btn-sm" onclick="document.getElementById('siteName').focus()">提交收录新中转站 &#8594;</a>
+                <button type="button" class="btn btn-ghost" onclick="document.querySelector('#ranking .filter-tab').click();clearSearch()">重置筛选</button>
+                <button type="button" class="btn btn-primary" onclick="openSectionModal('submitModal')">提交收录新中转站</button>
             </div>
             <div class="search-result-info" id="searchResultInfo" style="display:none;margin:8px 0;"></div>
 
@@ -7612,7 +7619,7 @@
 
             </div>
 
-            <div id="loadMoreBtn" style="display:none;"></div>
+            <div id="loadMoreBtn" style="display:none;"><a href="all-stations.html" class="load-more-banner">查看全部站点 →</a></div>
 
         </div>
 
@@ -7718,6 +7725,20 @@
     </section>
 
 
+
+    <section class="recent-section" aria-labelledby="journalTitle">
+        <div class="container">
+            <div class="recent-head">
+                <h2 id="journalTitle"><a href="news.html">API 中转站<span>新闻与指南</span></a></h2>
+                <p><a href="news.html#archive">浏览全部文章 →</a></p>
+            </div>
+            <div class="journal-links">
+                <a href="news/api-relay-december-2026.html"><small>12 月收录观察</small>本月新增 21 家中转站，哪些模型最常一起出现？</a>
+                <a href="news/prompt-cache-bill.html"><small>费用核算</small>提示缓存能省多少钱？算清读写成本</a>
+                <a href="news/sse-stream-interrupt.html"><small>接口实战</small>流式输出中途断开，如何定位问题？</a>
+            </div>
+        </div>
+    </section>
 
     <!-- 最新收录 -->
 
@@ -7848,251 +7869,53 @@
 
 
         // ===== Search Clear Button =====
-        function showClearBtn() {
-            const input = document.getElementById('searchInput');
-            const btn = document.getElementById('clearSearchBtn');
-            if (input.value.trim().length > 0) {
-                btn.style.display = 'block';
-            }
-        }
-
-        function hideClearBtn() {
-            // 延迟隐藏，确保点击清除按钮时不会立即消失
-            setTimeout(() => {
-                const btn = document.getElementById('clearSearchBtn');
-                const input = document.getElementById('searchInput');
-                if (document.activeElement !== input) {
-                    btn.style.display = 'none';
-                }
-            }, 150);
-        }
-
         function clearSearch() {
             const input = document.getElementById('searchInput');
-            const btn = document.getElementById('clearSearchBtn');
             input.value = '';
-            btn.style.display = 'none';
+            applyRankingFilters();
             input.focus();
-            searchCards('');
         }
 
-        // ===== Search =====
+        function filterCards(btn) {
+            document.querySelectorAll('#ranking .filter-tab').forEach(tab => {
+                tab.classList.toggle('active', tab === btn);
+                tab.setAttribute('aria-pressed', String(tab === btn));
+            });
+            applyRankingFilters();
+        }
 
-        function searchCards(keyword) {
-
-            const cards = document.querySelectorAll('#rankingList .rank-card');
-
-            const emptyEl = document.getElementById('searchEmpty');
-
-            const infoEl = document.getElementById('searchResultInfo');
-
-            const trimmed = keyword.trim().toLowerCase();
-
-
-
-            // Reset filter tabs
-
-            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-
-            document.querySelector('.filter-tab').classList.add('active');
-
-
-
-            if (!trimmed) {
-
-                cards.forEach(c => {
-                    // 失效站点不显示
-                    if (c.classList.contains('dead')) {
-                        c.style.display = 'none';
-                    } else {
-                        c.style.display = '';
-                    }
-                });
-
-                // 搜索清空时重新应用50个限制
-                let resetIndex = 0;
-                cards.forEach(c => {
-                    if (c.style.display !== 'none' && !c.classList.contains('dead')) {
-                        resetIndex++;
-                        if (resetIndex > 50) {
-                            c.style.display = 'none';
-                            c.setAttribute('data-hidden-by-limit', 'true');
-                        } else {
-                            c.removeAttribute('data-hidden-by-limit');
-                        }
-                    }
-                });
-
-                emptyEl.style.display = 'none';
-
-                infoEl.style.display = 'none';
-
-                document.getElementById('sectionDate').textContent = new Date().getFullYear() + '年' + (new Date().getMonth() + 1) + '月';
-
-                // 显示"查看更多"按钮
-                const loadMoreBtnReset = document.getElementById('loadMoreBtn');
-                if (loadMoreBtnReset) loadMoreBtnReset.style.display = '';
-
-                updateStats();
-
-                return;
-
-            }
-
-
-
+        function applyRankingFilters() {
+            const input = document.getElementById('searchInput');
+            const query = input.value.trim().toLowerCase();
+            const tab = document.querySelector('#ranking .filter-tab.active');
+            const category = tab.dataset.filter;
+            const more = document.getElementById('loadMoreBtn');
+            const limit = more && !query ? 50 : Infinity;
             let count = 0;
-
-            cards.forEach(card => {
-
-                const name = card.querySelector('.rank-name');
-                const desc = card.querySelector('.rank-desc');
-                const text = (name ? name.textContent : '') + (desc ? desc.textContent : '');
-                const match = text.toLowerCase().includes(trimmed);
-                const isDead = card.classList.contains('dead');
-
-                card.style.display = (match && !isDead) ? '' : 'none';
-
-                if (match && !isDead) count++;
-
+            document.querySelectorAll('#rankingList .rank-card').forEach(card => {
+                const tags = (card.dataset.tags || '').toLowerCase().split(/[,\s]+/);
+                const matchesTag = category === 'all' || tags.includes(category) ||
+                    (category === 'domestic' && tags.includes('deepseek'));
+                const matches = !card.classList.contains('dead') && matchesTag && (!query ||
+                    tags.some(tag => tag.includes(query)) ||
+                    ['.rank-name', '.rank-desc', '.rank-tags'].some(selector =>
+                        card.querySelector(selector)?.textContent.toLowerCase().includes(query)));
+                if (matches) count++;
+                card.style.display = matches && count <= limit ? '' : 'none';
             });
-
-
-
-            if (count > 0) {
-
-                emptyEl.style.display = 'none';
-
-                infoEl.style.display = 'block';
-
-                infoEl.textContent = `找到 ${count} 个匹配结果`;
-
-                document.getElementById('sectionDate').textContent = `搜索"${keyword.trim()}"`;
-                document.getElementById('sectionCount').textContent = `· ${count}个`;
-
-                // 搜索时隐藏"查看更多"按钮（搜索结果不受限制）
-                const loadMoreBtnSearch = document.getElementById('loadMoreBtn');
-                if (loadMoreBtnSearch) loadMoreBtnSearch.style.display = 'none';
-
-            } else {
-
-                emptyEl.style.display = 'block';
-
-                infoEl.style.display = 'none';
-
-                document.getElementById('sectionDate').textContent = `搜索"${keyword.trim()}"`;
-                document.getElementById('sectionCount').textContent = '· 无结果';
-
+            document.getElementById('clearSearchBtn').style.display = input.value ? 'flex' : 'none';
+            document.getElementById('searchEmpty').style.display = count ? 'none' : 'block';
+            document.getElementById('sectionCount').textContent = `· ${count} 个${count > limit ? '，展示前 50 个' : ''}`;
+            const info = document.getElementById('searchResultInfo');
+            info.style.display = query && count ? 'block' : 'none';
+            info.textContent = `${tab.textContent.trim()} · 搜索“${input.value.trim()}”`;
+            if (more) {
+                more.style.display = count > limit ? '' : 'none';
+                const link = more.querySelector('a');
+                link.href = category === 'all' ? 'all-stations.html' : `all-stations.html?filter=${category}`;
+                link.textContent = `查看全部 ${count} 个匹配站点 →`;
             }
-
         }
-
-
-
-        // ===== Filter Cards =====
-
-        function filterCards(type, btn) {
-
-            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-
-            btn.classList.add('active');
-
-            const cards = document.querySelectorAll('#rankingList .rank-card');
-
-            let visibleCount = 0;
-
-            cards.forEach(card => {
-
-                const tags = card.getAttribute('data-tags') || '';
-
-                // 失效站点在"全部"下也不显示
-                const isDead = card.classList.contains('dead');
-
-                let show = false;
-
-                if (type === 'all') {
-
-                    show = !isDead;
-
-                } else if (type === 'cheap') {
-
-                    show = tags.includes('cheap') && !isDead;
-
-                } else if (type === 'enterprise') {
-
-                    show = tags.includes('enterprise') && !isDead;
-
-                } else if (type === 'image') {
-
-                    show = tags.includes('image') && !isDead;
-
-                } else {
-
-                    show = tags.includes(type) && !isDead;
-
-                }
-
-                card.style.display = show ? '' : 'none';
-
-                if (show) visibleCount++;
-
-            });
-
-            // 分类筛选也限制前50个
-            let visibleIndex = 0;
-            cards.forEach(card => {
-                if (card.style.display !== 'none' && !card.classList.contains('dead')) {
-                    visibleIndex++;
-                    if (visibleIndex > 50) {
-                        card.style.display = 'none';
-                        card.setAttribute('data-hidden-by-limit', 'true');
-                    } else {
-                        card.removeAttribute('data-hidden-by-limit');
-                    }
-                }
-            });
-
-            // Update section title to show count
-
-            const sectionDateEl = document.getElementById('sectionDate');
-
-            const sectionCountEl = document.getElementById('sectionCount');
-
-            if (sectionDateEl && sectionCountEl) {
-
-                const labels = {
-
-                    all: new Date().getFullYear() + '年' + (new Date().getMonth() + 1) + '月',
-
-                    claude: 'Claude 专区',
-
-                    gpt: 'GPT 专区',
-
-                    gemini: 'Gemini 专区',
-
-                    domestic: '国产模型',
-
-                    cheap: '最低价',
-
-                    enterprise: '企业级',
-
-                    image: '绘图'
-
-                };
-
-                sectionDateEl.textContent = labels[type] || type;
-
-                sectionCountEl.textContent = '· ' + (visibleCount > 50 ? '50+' : visibleCount + '个');
-
-            }
-
-            // 显示/隐藏"查看更多"按钮
-            const loadMoreBtn = document.getElementById('loadMoreBtn');
-            if (loadMoreBtn) loadMoreBtn.style.display = visibleCount > 50 ? '' : 'none';
-
-        }
-
-
 
         // ===== Section Modal System =====
 
@@ -8100,8 +7923,11 @@
 
             const el = document.getElementById(id);
             if (el) {
+                if (document.querySelector('#navLinks.mobile-open')) closeMobileMenu();
+                el.returnFocus = document.activeElement;
                 el.classList.add('active');
                 document.body.style.overflow = 'hidden';
+                el.querySelector('#siteUrl, .section-modal-close')?.focus();
             }
         }
 
@@ -8113,10 +7939,13 @@
             if (el) {
                 el.classList.remove('active');
                 document.body.style.overflow = '';
+                el.returnFocus?.focus();
             }
         }
 
 
+
+        if (location.hash === '#finderModal') openSectionModal('finderModal');
 
         // 点击遮罩层关闭弹窗
 
@@ -8126,9 +7955,7 @@
 
                 if (e.target === this) {
 
-                    this.classList.remove('active');
-
-                    document.body.style.overflow = '';
+                    closeSectionModal(this.id);
 
                 }
 
@@ -8142,26 +7969,19 @@
 
         document.addEventListener('keydown', function(e) {
 
+            if (e.isComposing) return;
+            const modal = document.querySelector('.section-modal-overlay.active');
             if (e.key === 'Escape') {
-
-                document.querySelectorAll('.section-modal-overlay.active').forEach(m => {
-
-                    m.classList.remove('active');
-
-                });
-
-                document.body.style.overflow = '';
-
+                if (modal) closeSectionModal(modal.id);
+                else if (e.target.id === 'searchInput') clearSearch();
             }
-
-            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            if (!modal && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                closeMobileMenu();
                 e.preventDefault();
                 const searchInput = document.getElementById('searchInput');
                 if (searchInput) {
-                    searchInput.focus();
-                    // 滚动到排行榜区域
-                    const rankingSection = document.getElementById('ranking');
-                    if (rankingSection) rankingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    searchInput.focus({ preventScroll: true });
+                    searchInput.scrollIntoView({ block: 'center' });
                 }
             }
 
@@ -11798,6 +11618,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 
+                applyRankingFilters();
                 console.log('自动排序完成，共 ' + rank + ' 个有效站点，' + deadCount + ' 个失效站点');
 
             // 注意：不在这里更新徽章，由 loadDeadSitesFromCrawler() 统一管理
@@ -12149,20 +11970,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const totalCountEl = document.getElementById('totalCount');
 
-            const sectionCountEl = document.getElementById('sectionCount');
+            applyRankingFilters();
 
             
 
             if (validCountEl) validCountEl.textContent = validCount;
 
             if (totalCountEl) totalCountEl.textContent = validCount;
-
-            // 只在"全部"标签下更新 sectionCount，避免覆盖筛选结果
-            const activeTab = document.querySelector('.filter-tab.active');
-            const isAllTab = activeTab && activeTab.textContent.trim() === '全部';
-            if (sectionCountEl && isAllTab) sectionCountEl.textContent = '· 50+';
-
-            
 
             // 更新日期
 
@@ -12174,22 +11988,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
             if (updateDateEl) updateDateEl.textContent = dateStr;
 
-            // 首页只显示前50个
-            const allCards = rankingList.querySelectorAll('.rank-card:not(.dead)');
-            const LOAD_MORE_LIMIT = 50;
-            allCards.forEach((card, index) => {
-                if (index >= LOAD_MORE_LIMIT) {
-                    card.style.display = 'none';
-                    card.setAttribute('data-hidden-by-limit', 'true');
-                }
-            });
-
-            // 添加/更新"查看更多"按钮
-            const loadMoreBtn = document.getElementById('loadMoreBtn');
-            if (loadMoreBtn) {
-                loadMoreBtn.innerHTML = '<a href="all-stations.html" class="load-more-banner">查看全部 ' + validCount + '+ 个中转站 →</a>';
-                loadMoreBtn.style.display = '';
-            }
 
         }
 
@@ -12212,7 +12010,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const navLinks = document.getElementById('navLinks');
             const menuBtn = document.querySelector('.mobile-menu-btn');
             const isOpen = navLinks.classList.toggle('mobile-open');
-            menuBtn.classList.toggle('active');
+            menuBtn.classList.toggle('active', isOpen);
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
             document.body.style.overflow = isOpen ? 'hidden' : '';
         }
 
@@ -12238,10 +12037,14 @@ document.addEventListener('DOMContentLoaded', function() {
             const menuBtn = document.querySelector('.mobile-menu-btn');
             if (navLinks && navLinks.classList.contains('mobile-open')) {
                 navLinks.classList.remove('mobile-open');
-                if (menuBtn) menuBtn.classList.remove('active');
+                menuBtn.classList.remove('active');
+                menuBtn.setAttribute('aria-expanded', 'false');
+                if (navLinks.contains(document.activeElement)) menuBtn.focus();
                 document.body.style.overflow = '';
             }
         }
+
+        window.matchMedia('(max-width: 768px)').addEventListener('change', closeMobileMenu);
 
         // 点击菜单链接后自动关闭 + ESC关闭
         document.addEventListener('DOMContentLoaded', function() {

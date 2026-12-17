@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>提示缓存怎么算钱？读写成本与回本临界点 | API 排行榜</title>
+<meta name="description" content="同一份手册每天被问上百次，提示缓存仍可能亏钱。用一组假设计费数据推导读写临界点，再按前缀版本和请求间隔拆账，找出值得缓存的内容。">
+<link rel="canonical" href="https://api-rank-lake.vercel.app/news/prompt-cache-bill.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://api-rank-lake.vercel.app/news/prompt-cache-bill.html">
+<meta property="og:title" content="提示缓存怎么算钱？读写成本与回本临界点"><meta property="og:description" content="同一份手册每天被问上百次，提示缓存仍可能亏钱。用一组假设计费数据推导读写临界点，再按前缀版本和请求间隔拆账，找出值得缓存的内容。">
+<link rel="icon" href="../favicon.jpg">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'</script>
+<link rel="stylesheet" href="../assets/journal.css">
+<script defer src="../assets/journal.js"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "提示缓存怎么算钱？读写成本与回本临界点",
+  "description": "同一份手册每天被问上百次，提示缓存仍可能亏钱。用一组假设计费数据推导读写临界点，再按前缀版本和请求间隔拆账，找出值得缓存的内容。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": "https://api-rank-lake.vercel.app/news/prompt-cache-bill.html",
+  "articleSection": "费用核算",
+  "author": {
+    "@type": "Organization",
+    "name": "API 排行榜",
+    "url": "https://api-rank-lake.vercel.app/"
+  }
+}</script>
+</head><body>
+<script src="../assets/notice.js"></script>
+<header class="mast"><nav aria-label="站点导航">
+<a class="brand" href="../index.html"><img src="../favicon.jpg" alt="" width="31" height="31">API排行榜</a>
+<a href="../index.html#ranking">榜单</a><a class="optional" href="../tools.html">实用工具</a><a class="optional" href="../index.html#guide">选站指南</a><a class="secondary" href="../about.html">关于本站</a>
+<a class="active" href="../news.html">新闻与指南</a><button id="theme" aria-label="切换明暗主题">深色</button>
+</nav></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../news.html">新闻与指南</a>　/　费用核算</nav>
+<div class="story"><article>
+<div class="meta"><b>API 排行榜</b><time datetime="2026-12-17">2026-12-17</time>约 3 分钟</div>
+<h1>提示缓存怎么算钱？读写成本与回本临界点</h1><p class="intro">同一份手册每天被问上百次，提示缓存仍可能亏钱。用一组假设计费数据推导读写临界点，再按前缀版本和请求间隔拆账，找出值得缓存的内容。</p>
+<div class="prose"><h2 id="part-1">一本客服手册，至少要读几次才回本？</h2><p>客服系统每次回答退换货问题，都要附上同一份政策手册。运营看见一天有上百次咨询，打算把手册和各门店的活动规则一起缓存。这里有个容易忽略的细节。手册全店通用，活动规则却按门店更新。把两者放在同一个缓存断点前，可能让每家门店都承担一次完整的写入费。</p><p>先看一个假设算例。固定前缀长一万个词元，普通输入、缓存写入、缓存读取每千词元分别计十、二十二和两个成本单位。写入费已包含本次前缀处理费。以下只比较这段前缀，假定用户问题和回答的用量保持不变。所有费率均为演算设定，不代表厂商报价。</p><h2 id="part-2">把写入多花的钱摊到后续读取上</h2><p>首次普通输入花一百单位，写入花二百二十单位，多付一百二十。以后每读一次只花二十，比普通输入省八十。用一百二十除以八十，得到一点五次。读取次数只能取整数，所以首次写入之后还要命中两次，整段前缀在第三次使用时才开始省钱。</p><table><caption>同一前缀只写一次时的累计费用，单位为假设成本单位</caption><thead><tr><th>使用次数</th><th>全部普通输入</th><th>写入加读取</th><th>净节省</th></tr></thead><tbody><tr><td>1</td><td>100</td><td>220</td><td>−120</td></tr><tr><td>2</td><td>200</td><td>240</td><td>−40</td></tr><tr><td>3</td><td>300</td><td>260</td><td>40</td></tr></tbody></table><p>令普通、写入、读取单价依次为 P、W、R，且 W 大于 P，P 大于 R。对等长前缀，<strong>读取次数除以写入次数大于 (W−P)/(P−R) 时才有净节省</strong>。恰好相等只能打平。如果一次请求既读取旧手册又写入新附录，就要按两段各自的词元量计算，用读取总量与写入总量的比值代替次数比。</p><h2 id="part-3">拿一周用量记录验证分段方案</h2><ol><li>按模型、手册版本、门店和前缀摘要分组，逐条保留时间、普通输入量、写入量和读取量。先确认接口返回的输入总量是否已经包含缓存部分，避免重复收费入账。</li><li>在各组内按时间排序，标出连续两次写入之间发生的读取。若某组总在早晚班交接后重新写入，检查空闲间隔与缓存有效期。若每次都写，先检查前缀里有没有订单号、时间戳或顺序变化的工具定义。</li><li>把稳定的手册放在最前面，把活动规则移到后面。保留相同问题集和请求节奏做小流量对照，分别计算前缀费用，再把问题与输出费用加回去，核对整单节省比例。</li></ol><p>最后用模型对应的词元计数工具检查最短可缓存长度。拆出的手册若不满足模型要求，表里的读取收益就无法兑现。采用显式缓存断点时，可查阅 <a href='https://platform.claude.com/docs/en/build-with-claude/prompt-caching'>Anthropic 提示缓存文档</a>，逐项核对支持的模型、缓存期限和用量字段。自动缓存服务若没有单独的写入溢价，也要相应改写算式。</p></div>
+<section class="more"><h2>延伸阅读</h2><a href="../news/batch-api-reconciliation.html">Batch API 结果乱序怎么对账与补跑</a><a href="../news/api-budget-per-task.html">API 预算怎么做？算清每个成功任务的成本</a><a href="../news/api-relay-december-2026.html">12 月新增 21 家 API 中转站，哪些模型最常一起出现？</a><a href="../news.html#archive">浏览全部文章 →</a></section>
+</article><aside class="toc recommend"><h2>本文目录</h2><a href="#part-1">一本客服手册，至少要读几次才回本？</a><a href="#part-2">把写入多花的钱摊到后续读取上</a><a href="#part-3">拿一周用量记录验证分段方案</a></aside></div></main>
+</body></html>

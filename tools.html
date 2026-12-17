@@ -554,6 +554,18 @@
             }
         }
         .nav-links a.active{background:var(--bg-hover);color:var(--accent);font-weight:600}
+        .hero {padding:118px 20px 32px}
+        .hero h1 {font-size:clamp(28px,4vw,40px);color:var(--text-primary);background:none;-webkit-text-fill-color:currentColor}
+        .shortcuts {display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px auto 0}
+        .shortcuts a {padding:10px 18px;border:1px solid var(--border);border-radius:9px;color:var(--text-primary);background:var(--bg-card);font-size:15px;text-decoration:none}
+        .shortcuts a:first-child,.shortcuts a:hover {background:#194dcc;color:white;border-color:#194dcc}
+        .tools-section {display:flex;flex-direction:column;gap:38px}
+        .tools-group + .tools-group {margin-top:0}
+        #services {order:1;scroll-margin-top:105px}
+        .tool-card {border-radius:14px;box-shadow:none}
+        .tool-card:hover {transform:translateY(-2px);box-shadow:0 6px 20px #1029570e}
+        a:focus-visible,button:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+        @media(max-width:600px){.shortcuts{display:grid;grid-template-columns:1fr 1fr}.shortcuts a{padding-inline:4px}.tools-section{gap:26px}}
     </style>
 </head>
 <body>
@@ -569,12 +581,11 @@
             </button>
             <ul class="nav-links" id="navLinks">
 <li><a href="index.html#ranking">排行榜</a></li>
-<li class="hide-m"><a href="tools.html" class="active">🔥 实用工具</a></li>
-<li class="hide-m"><a href="javascript:void(0)" onclick="openFinderModal()">🎯 快速选站（适合你）</a></li>
+<li><a href="tools.html" class="active" aria-current="page">实用工具</a></li>
+<li><a href="index.html#finderModal">快速选站</a></li>
 <li><a href="index.html#guide">选站指南</a></li>
 <li><a href="about.html">关于本站</a></li>
-<li><a href="news.html">相关新闻</a></li>
-<li class="hide-m"><span class="nav-badge">实时更新</span></li>
+<li><a href="news.html">新闻与指南</a></li>
 <li><button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" title="切换深色/浅色模式">🌙</button></li>
 <li><a href="https://github.com/Chenking-maker/api-rank" target="_blank" rel="noopener noreferrer" title="GitHub仓库" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;flex-shrink:0;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);transition:all 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:var(--text-primary);"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a></li>
 </ul>
@@ -583,26 +594,22 @@
 
     <!-- Hero -->
     <section class="hero">
-        <div class="hero-badge">
-            <span>🔥</span>
-            <span>实用工具</span>
-        </div>
         <h1>实用工具导航</h1>
-        <p>站长自研 AI 工具与精选服务集合，一站式直达，持续更新中。</p>
-        <div class="hero-chips">
-            <span class="hero-chip"><b>4+</b> 实用工具</span>
-            <span class="hero-chip"><b>免费</b> 自研工具开箱即用</span>
-            <span class="hero-chip"><b>本地存储</b> Key 不上传服务器</span>
-        </div>
+        <nav class="shortcuts" aria-label="常用功能">
+            <a href="index.html#finderModal">快速选站</a>
+            <a href="img-prompt.html">反推提示词</a>
+            <a href="creative-tools.html">绘图与视频</a>
+            <a href="#services">第三方服务</a>
+        </nav>
     </section>
 
     <!-- Tools Grid -->
     <section class="tools-section">
 
-        <div class="tools-group">
+        <div class="tools-group" id="services">
             <div class="tools-head">
-                <h2>🔥 本期推荐</h2>
-                <p>双11省钱与会员充值，站长在用的靠谱服务</p>
+                <h2>第三方服务</h2>
+                <p>购物优惠与会员充值，点击后前往外部网站。</p>
             </div>
             <div class="tools-grid">
 
@@ -612,10 +619,10 @@
                         <div class="tool-icon">🐑</div>
                         <div class="tool-title">
                             <h3>羊毛AIHUB</h3>
-                            <span class="tool-cat green">双11必备</span>
+                            <span class="tool-cat green">购物优惠</span>
                         </div>
                     </div>
-                    <p class="tool-desc">双11必备的 AI 找券助手：说出想买什么，自动找隐藏优惠券、领淘宝/京东超级红包、智能算凑单；内置实时好价榜、秒杀线报与 9.9 包邮专区，全免费打开即用。</p>
+                    <p class="tool-desc">购物优惠的 AI 找券助手：说出想买什么，自动找隐藏优惠券、领淘宝/京东超级红包、智能算凑单；内置实时好价榜、秒杀线报与 9.9 包邮专区，全免费打开即用。</p>
                     <div class="tool-foot">
                         <div class="tool-tags">
                             <span class="tool-tag">AI找券</span>
@@ -651,8 +658,8 @@
 
         <div class="tools-group">
             <div class="tools-head">
-                <h2>🛠️ 站长自研</h2>
-                <p>数据与 API Key 仅存本地浏览器，打开即用</p>
+                <h2>站内工具</h2>
+                <p>从图片提取提示词，或用文字生成图片和视频。</p>
             </div>
             <div class="tools-grid">
 

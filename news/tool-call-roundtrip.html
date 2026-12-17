@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responses API 工具调用：多轮配对与并行结果回传 | API 排行榜</title>
+<meta name="description" content="同一轮两次调用库存工具，返回顺序颠倒时如何避免串单？用跨仓调货案例演示调用编号配对、失败回传和后续追问，并说明重试时怎样防止重复写入。">
+<link rel="canonical" href="https://api-rank-lake.vercel.app/news/tool-call-roundtrip.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://api-rank-lake.vercel.app/news/tool-call-roundtrip.html">
+<meta property="og:title" content="Responses API 工具调用：多轮配对与并行结果回传"><meta property="og:description" content="同一轮两次调用库存工具，返回顺序颠倒时如何避免串单？用跨仓调货案例演示调用编号配对、失败回传和后续追问，并说明重试时怎样防止重复写入。">
+<link rel="icon" href="../favicon.jpg">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'</script>
+<link rel="stylesheet" href="../assets/journal.css">
+<script defer src="../assets/journal.js"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Responses API 工具调用：多轮配对与并行结果回传",
+  "description": "同一轮两次调用库存工具，返回顺序颠倒时如何避免串单？用跨仓调货案例演示调用编号配对、失败回传和后续追问，并说明重试时怎样防止重复写入。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": "https://api-rank-lake.vercel.app/news/tool-call-roundtrip.html",
+  "articleSection": "接口实战",
+  "author": {
+    "@type": "Organization",
+    "name": "API 排行榜",
+    "url": "https://api-rank-lake.vercel.app/"
+  }
+}</script>
+</head><body>
+<script src="../assets/notice.js"></script>
+<header class="mast"><nav aria-label="站点导航">
+<a class="brand" href="../index.html"><img src="../favicon.jpg" alt="" width="31" height="31">API排行榜</a>
+<a href="../index.html#ranking">榜单</a><a class="optional" href="../tools.html">实用工具</a><a class="optional" href="../index.html#guide">选站指南</a><a class="secondary" href="../about.html">关于本站</a>
+<a class="active" href="../news.html">新闻与指南</a><button id="theme" aria-label="切换明暗主题">深色</button>
+</nav></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../news.html">新闻与指南</a>　/　接口实战</nav>
+<div class="story"><article>
+<div class="meta"><b>API 排行榜</b><time datetime="2026-12-17">2026-12-17</time>约 4 分钟</div>
+<h1>Responses API 工具调用：多轮配对与并行结果回传</h1><p class="intro">同一轮两次调用库存工具，返回顺序颠倒时如何避免串单？用跨仓调货案例演示调用编号配对、失败回传和后续追问，并说明重试时怎样防止重复写入。</p>
+<div class="prose"><h2 id="part-1">两个仓库同时查，先返回的是杭州</h2><p>用户问“南京仓和杭州仓各有多少蓝色背包？如果南京不足十件，再查杭州调往南京要多久。”假设模型首轮发出两条库存查询，南京排在前面，杭州却先返回。若程序按完成顺序把结果填回请求列表，就可能把杭州的十二件算到南京名下，连下一步调货时效都不会查。</p><p>这类错误往往没有接口报错。两个工具同名，返回值也都是合法整数。排查时需要把每次调用的身份从函数名中分离出来。</p><h2 id="part-2">三个编号分别管什么</h2><ul><li>响应的 <code>id</code> 标识一轮响应。采用服务端保存上下文的方式时，下一次请求可通过 <code>previous_response_id</code> 引用它。</li><li>输出项的 <code>id</code> 标识这一项，便于跟踪事件。把这个值填到结果的调用编号中会造成配对错误。</li><li>函数调用的 <code>call_id</code> 负责把调用和结果连起来。构造 <code>function_call_output</code> 时原样复制，避免按仓库名或数组下标自行生成。</li></ul><h2 id="part-3">把配对逻辑放进每个异步任务</h2><p>以下 Python 片段接收一轮完整响应和应用提供的异步执行函数。执行函数负责检查工具白名单、参数结构及当前用户能访问的仓库，返回可序列化的查询结果。示例只把预期的查询超时转成工具错误。</p><pre><code>import asyncio, json
+
+async def collect(response, execute):
+    async def run(call):
+        try:
+            args = json.loads(call.arguments)
+            data = await execute(call.name, args)
+        except TimeoutError:
+            data = {'error': 'lookup_timeout'}
+        return {'type': 'function_call_output',
+                'call_id': call.call_id,
+                'output': json.dumps(data, ensure_ascii=False)}
+
+    calls = [x for x in response.output if x.type == 'function_call']
+    return await asyncio.gather(*(run(c) for c in calls))</code></pre><p>每个任务在返回时已经带上原始调用编号。即使以后改成逐个收集先完成的任务，结果也仍能找到对应的请求。建议让查询结果同时包含仓库和库存数，便于在测试里核对参数与返回内容。超时应明确说查询失败，库存零件则表示查询成功且没有可用库存，两者会导向不同决策。</p><h2 id="part-4">第二轮返回工具请求，还要继续吗？</h2><p>假设南京有六件，杭州有十二件。收齐两条结果后，把结果列表作为下一次请求的 <code>input</code>，关联首轮响应并再次提供工具定义和固定指令。模型此时可能发出调货时效查询。执行后使用这次的新调用编号回传，并将上下文指向产生该调用的第二轮响应。</p><p>若由应用手动管理历史，每轮先追加完整的 <code>response.output</code>，再追加本轮工具结果。只摘出函数名和参数可能丢掉推理模型后续所需的推理项。具体示例见 <a href='https://platform.openai.com/docs/guides/function-calling'>OpenAI 函数调用指南</a>。</p><h2 id="part-5">查询结束后，别顺手创建调拨单</h2><p>本例只授权查询时效，拿到答案即可停下。循环还应有轮数上限，达到上限时告诉用户哪一步没有完成。若以后允许创建调拨单，先取得业务确认，再为这次确认分配稳定的幂等键。网络超时后先查订单状态，因为重新生成的一轮调用可能带有新编号，仅靠调用编号去重仍可能创建两张单。</p></div>
+<section class="more"><h2>延伸阅读</h2><a href="../news/responses-migration.html">从 Chat Completions 迁移到 Responses API：字段与多轮会话</a><a href="../news/sse-stream-interrupt.html">SSE 流式输出中途断开：定位丢失的结束事件</a><a href="../news/api-relay-december-2026.html">12 月新增 21 家 API 中转站，哪些模型最常一起出现？</a><a href="../news.html#archive">浏览全部文章 →</a></section>
+</article><aside class="toc recommend"><h2>本文目录</h2><a href="#part-1">两个仓库同时查，先返回的是杭州</a><a href="#part-2">三个编号分别管什么</a><a href="#part-3">把配对逻辑放进每个异步任务</a><a href="#part-4">第二轮返回工具请求，还要继续吗？</a><a href="#part-5">查询结束后，别顺手创建调拨单</a></aside></div></main>
+</body></html>

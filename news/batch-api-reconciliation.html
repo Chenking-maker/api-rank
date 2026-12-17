@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch API 结果乱序怎么对账与补跑 | API 排行榜</title>
+<meta name="description" content="批处理返回行数和提交行数相等，也可能漏掉订单。以商品分类为例，按请求标识合并结果文件和错误文件，核算重复、缺失与重试费用，避免整批重跑。">
+<link rel="canonical" href="https://api-rank-lake.vercel.app/news/batch-api-reconciliation.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://api-rank-lake.vercel.app/news/batch-api-reconciliation.html">
+<meta property="og:title" content="Batch API 结果乱序怎么对账与补跑"><meta property="og:description" content="批处理返回行数和提交行数相等，也可能漏掉订单。以商品分类为例，按请求标识合并结果文件和错误文件，核算重复、缺失与重试费用，避免整批重跑。">
+<link rel="icon" href="../favicon.jpg">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'</script>
+<link rel="stylesheet" href="../assets/journal.css">
+<script defer src="../assets/journal.js"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Batch API 结果乱序怎么对账与补跑",
+  "description": "批处理返回行数和提交行数相等，也可能漏掉订单。以商品分类为例，按请求标识合并结果文件和错误文件，核算重复、缺失与重试费用，避免整批重跑。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": "https://api-rank-lake.vercel.app/news/batch-api-reconciliation.html",
+  "articleSection": "费用核算",
+  "author": {
+    "@type": "Organization",
+    "name": "API 排行榜",
+    "url": "https://api-rank-lake.vercel.app/"
+  }
+}</script>
+</head><body>
+<script src="../assets/notice.js"></script>
+<header class="mast"><nav aria-label="站点导航">
+<a class="brand" href="../index.html"><img src="../favicon.jpg" alt="" width="31" height="31">API排行榜</a>
+<a href="../index.html#ranking">榜单</a><a class="optional" href="../tools.html">实用工具</a><a class="optional" href="../index.html#guide">选站指南</a><a class="secondary" href="../about.html">关于本站</a>
+<a class="active" href="../news.html">新闻与指南</a><button id="theme" aria-label="切换明暗主题">深色</button>
+</nav></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../news.html">新闻与指南</a>　/　费用核算</nav>
+<div class="story"><article>
+<div class="meta"><b>API 排行榜</b><time datetime="2026-12-17">2026-12-17</time>约 3 分钟</div>
+<h1>Batch API 结果乱序怎么对账与补跑</h1><p class="intro">批处理返回行数和提交行数相等，也可能漏掉订单。以商品分类为例，按请求标识合并结果文件和错误文件，核算重复、缺失与重试费用，避免整批重跑。</p>
+<div class="prose"><h2 id="part-1">返回一千行，为什么还有商品没分类？</h2><p>假设一家电商提交一千条商品分类请求。下载后，导入程序把结果文件的第一行写给商品清单的第一行，后面的记录也依次照搬。抽查时发现咖啡豆被分到灯具，台灯却进了食品区。遇到这种成片错位，先保留原始文件，检查请求标识和商品编号的对应关系，再判断分类模型是否出错。</p><p><a href='https://platform.openai.com/docs/guides/batch'>OpenAI 批处理指南</a>说明，输出行的顺序可能与输入不同，可用每条请求的 <code>custom_id</code> 找回原记录。提交前就要保存一份清单，记录批次号、请求标识、商品编号、商品资料版本和尝试序号。批内标识必须唯一。若同一商品要同时生成标题和分类，任务类型也要写进业务键。</p><h2 id="part-2">从原始行数核到唯一任务数</h2><p>沿用上面的假设。批次结束后，本地暂存表有九百七十行正常响应和三十行错误。导入日志显示，程序断点恢复时重复读了两行正常响应。两行都与先前内容完全相同，所有标识都属于本批，正常与错误集合没有交集。此时可以列出下面这张核对表。</p><table><caption>首次导入的假设对账结果</caption><thead><tr><th>核对项目</th><th>计算</th><th>后续动作</th></tr></thead><tbody><tr><td>唯一正常响应</td><td>970−2＝968</td><td>校验分类值</td></tr><tr><td>唯一错误</td><td>30</td><td>按原因分组</td></tr><tr><td>暂未找到</td><td>1000−968−30＝2</td><td>重新核查源文件</td></tr></tbody></table><p>实际操作时，以提交清单为左表，按批次号和请求标识关联两类文件。把清单里找不到的返回记录单独隔离。相同标识对应不同内容，或同时出现在正常与错误集合时，保留双方原文供复核。直接取最后一行会让导入顺序决定最终分类。</p><h2 id="part-3">补跑清单何时才能发出？</h2><p>先核对批次终态、文件编号和下载完整性。假设重新读取原始文件后找回两条正常响应，且全部正常响应都通过分类词表校验。现在已有九百七十件商品可以入库。余下三十条里，二十四条是可重试的临时错误，六条缺少商品描述，交给资料维护人员补齐后再提交。</p><p>假设每条补跑请求都产生三个成本单位的费用，首轮补跑预算为二十四乘三，即七十二单位。修好资料再跑六条需十八单位，两轮合计九十单位。这里仅估算新增费用，原批次各请求是否产生费用要依据实际用量和账单核实。</p><p>补跑时生成新的请求标识，保留原业务键。写回前再次核对商品版本，防止旧结果覆盖刚更新的资料。验收时按业务键统计已入库、待修复和待确认的数量，检查三组互斥且合计等于提交任务数。这样即使同一文件被再次导入，也能识别已经处理过的商品。</p></div>
+<section class="more"><h2>延伸阅读</h2><a href="../news/api-budget-per-task.html">API 预算怎么做？算清每个成功任务的成本</a><a href="../news/image-api-budget.html">生图 API 预算：分辨率、废片率与成片成本</a><a href="../news/api-relay-december-2026.html">12 月新增 21 家 API 中转站，哪些模型最常一起出现？</a><a href="../news.html#archive">浏览全部文章 →</a></section>
+</article><aside class="toc recommend"><h2>本文目录</h2><a href="#part-1">返回一千行，为什么还有商品没分类？</a><a href="#part-2">从原始行数核到唯一任务数</a><a href="#part-3">补跑清单何时才能发出？</a></aside></div></main>
+</body></html>

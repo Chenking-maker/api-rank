@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG 知识库切片如何评估？用证据覆盖率比较切片方案 | API 排行榜</title>
+<meta name="description" content="切片命中了关键词，回答却漏掉例外条款。以差旅报销问答为例，介绍如何标注原文证据、统一检索预算，并用一组可复算的数字区分检索失败和生成错误。">
+<link rel="canonical" href="https://api-rank-lake.vercel.app/news/rag-chunk-evaluation.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://api-rank-lake.vercel.app/news/rag-chunk-evaluation.html">
+<meta property="og:title" content="RAG 知识库切片如何评估？用证据覆盖率比较切片方案"><meta property="og:description" content="切片命中了关键词，回答却漏掉例外条款。以差旅报销问答为例，介绍如何标注原文证据、统一检索预算，并用一组可复算的数字区分检索失败和生成错误。">
+<link rel="icon" href="../favicon.jpg">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'</script>
+<link rel="stylesheet" href="../assets/journal.css">
+<script defer src="../assets/journal.js"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "RAG 知识库切片如何评估？用证据覆盖率比较切片方案",
+  "description": "切片命中了关键词，回答却漏掉例外条款。以差旅报销问答为例，介绍如何标注原文证据、统一检索预算，并用一组可复算的数字区分检索失败和生成错误。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": "https://api-rank-lake.vercel.app/news/rag-chunk-evaluation.html",
+  "articleSection": "应用开发",
+  "author": {
+    "@type": "Organization",
+    "name": "API 排行榜",
+    "url": "https://api-rank-lake.vercel.app/"
+  }
+}</script>
+</head><body>
+<script src="../assets/notice.js"></script>
+<header class="mast"><nav aria-label="站点导航">
+<a class="brand" href="../index.html"><img src="../favicon.jpg" alt="" width="31" height="31">API排行榜</a>
+<a href="../index.html#ranking">榜单</a><a class="optional" href="../tools.html">实用工具</a><a class="optional" href="../index.html#guide">选站指南</a><a class="secondary" href="../about.html">关于本站</a>
+<a class="active" href="../news.html">新闻与指南</a><button id="theme" aria-label="切换明暗主题">深色</button>
+</nav></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../news.html">新闻与指南</a>　/　应用开发</nav>
+<div class="story"><article>
+<div class="meta"><b>API 排行榜</b><time datetime="2026-12-17">2026-12-17</time>约 3 分钟</div>
+<h1>RAG 知识库切片如何评估？用证据覆盖率比较切片方案</h1><p class="intro">切片命中了关键词，回答却漏掉例外条款。以差旅报销问答为例，介绍如何标注原文证据、统一检索预算，并用一组可复算的数字区分检索失败和生成错误。</p>
+<div class="prose"><h2 id="part-1">报销上限找到了，为什么还会答错？</h2><p>假设一家公司的差旅手册写着，普通员工在甲市住宿每晚最多报销五百元。下一页的补充条款允许经事先审批的展会住宿上浮两成。员工问，去甲市参展已获住宿特批，每晚五百八十元能否全报？如果只看住宿费标准，上限为五百乘以一点二，即六百元，这笔费用在限额内。</p><p>检索器只要找到甲市那一行，就能在按关键词打分的评测中得分。可生成模型还需要知道上浮比例和适用条件。要评估切片，先把一道题答对所需的材料列清楚。</p><h2 id="part-2">把答案标在原文上</h2><ol><li>冻结手册版本，给每个问题保存文档编号、页码和原文起止位置。表格要标出列名、城市和金额，避免把同一行的交通补贴当作住宿费。</li><li>将基础限额与特批条款分别标为必需证据。如果附录完整复述了特批规则，允许正文或附录任一处满足该项，防止重复表述抬高分母。</li><li>准备几道只改一个条件的对照题，例如把已获特批改成仅提交申请。另列手册没有规定的事项，单独检查系统会不会编造标准。</li></ol><p>标注时别绑定切片编号。换一次分段长度，原来的第三块可能已经拆成两块。用原文位置映射回检索结果，才能让两种方案共用一份答案。</p><h2 id="part-3">在相同阅读预算下算两笔账</h2><p>假设选取二十道有答案的问题，每题恰好需要两项证据。甲方案按固定长度切分，乙方案沿标题和表格边界切分并补上表头。两组用同一向量模型、查询文本和排序器，各取前五块，按排名拼接，超过两千个词元的部分截掉。只统计最后送入模型的内容，重复出现的同一项只记一次。</p><table><caption>假设二十道题的证据分布</caption><thead><tr><th>方案</th><th>两项齐全</th><th>仅有一项</th><th>均未找到</th></tr></thead><tbody><tr><td>甲</td><td>12</td><td>6</td><td>2</td></tr><tr><td>乙</td><td>15</td><td>2</td><td>3</td></tr></tbody></table><p>甲的证据覆盖率为（12×2＋6）÷40＝75%，乙为（15×2＋2）÷40＝80%。按整题算，证据齐全率从60%升到75%。但乙完全没找到材料的题也多了一道。逐题对照两组结果，才能知道哪些问法受损。例如，甲漏掉的两题可能都已补齐，乙漏掉的三题则全部来自另一份手册。</p><h2 id="part-4">按证据丢失的位置修改</h2><p>若原始候选中已经有特批条款，拼接后却消失，先检查重叠段落是否挤占预算。若原始候选只有数字，查看表头是否在解析阶段丢失。若两项都在最终输入里，模型仍按五百元作答，就把原文直接交给模型复答，检查它能否处理条件和计算。</p><p>具体分段方式可参考微软的<a href='https://learn.microsoft.com/zh-cn/azure/search/vector-search-how-to-chunk-documents'>向量搜索文档分块指南</a>。调完参数后，再用一批未参与选型的问题复核，尤其要保留跨页例外和相邻表格容易混淆的题。</p></div>
+<section class="more"><h2>延伸阅读</h2><a href="../news/embedding-migration.html">Embedding 向量模型换代：如何重建索引并安全回滚</a><a href="../news/long-context-summary.html">长对话上下文压缩：如何保留用户改口和关键约束</a><a href="../news/api-relay-december-2026.html">12 月新增 21 家 API 中转站，哪些模型最常一起出现？</a><a href="../news.html#archive">浏览全部文章 →</a></section>
+</article><aside class="toc recommend"><h2>本文目录</h2><a href="#part-1">报销上限找到了，为什么还会答错？</a><a href="#part-2">把答案标在原文上</a><a href="#part-3">在相同阅读预算下算两笔账</a><a href="#part-4">按证据丢失的位置修改</a></aside></div></main>
+</body></html>

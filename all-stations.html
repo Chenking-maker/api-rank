@@ -18,9 +18,9 @@
 
     <meta http-equiv="x-dns-prefetch-control" content="on">
 
-    <title>全部API中转站排行榜 - 139+平台完整评测 | Claude/GPT/Gemini API 2026</title>
+    <title>全部API中转站排行榜 - 多平台完整评测 | Claude/GPT/Gemini API 2026</title>
 
-    <meta name="description" content="全部AI API中转站完整排行榜，收录139+平台，无数量限制。按价格、延迟、稳定性、模型支持等多维度评分排序，找到最适合你的Claude/GPT/Gemini/DeepSeek API中转服务。">
+    <meta name="description" content="全部AI API中转站完整排行榜，展示全部有效站点。按价格、延迟、稳定性、模型支持等多维度评分排序，找到最适合你的Claude/GPT/Gemini/DeepSeek API中转服务。">
 
     <meta name="keywords" content="API中转站排行,全部中转站,AI API平台,Claude API,GPT API,Gemini API,DeepSeek API,API代理,API聚合,中转站评测,API性价比,便宜API">
 
@@ -28,9 +28,9 @@
 
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
-    <meta property="og:title" content="全部API中转站排行榜 - 139+平台完整评测 | API排行榜">
+    <meta property="og:title" content="全部API中转站排行榜 - 多平台完整评测 | API排行榜">
 
-    <meta property="og:description" content="全部AI API中转站完整排行榜，139+平台，多维度评分，每日更新">
+    <meta property="og:description" content="全部AI API中转站完整排行榜，多维度评分，每日更新">
 
     <meta property="og:type" content="website">
 
@@ -44,9 +44,9 @@
 
     <meta name="twitter:card" content="summary_large_image">
 
-    <meta name="twitter:title" content="全部API中转站排行榜 - 139+平台完整评测">
+    <meta name="twitter:title" content="全部API中转站排行榜 - 多平台完整评测">
 
-    <meta name="twitter:description" content="全部AI API中转站完整排行榜，139+平台，多维度评分，每日更新">
+    <meta name="twitter:description" content="全部AI API中转站完整排行榜，多维度评分，每日更新">
 
     <link rel="canonical" href="https://api-rank-lake.vercel.app/all-stations.html">
 
@@ -4501,6 +4501,7 @@
 }
 </script>
 
+    <link rel="stylesheet" href="assets/ranking.css">
 </head>
 
 <body>
@@ -4530,21 +4531,21 @@
 
             </a>
 
-            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="菜单">
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="菜单" aria-controls="navLinks" aria-expanded="false">
 
                 <span></span><span></span><span></span>
 
             </button>
 
             <ul class="nav-links" id="navLinks">
-<li><a href="index.html#ranking" class="active">排行榜</a></li>
-<li class="hide-m"><a href="tools.html">🔥 实用工具</a></li>
-<li class="hide-m"><a href="javascript:void(0)" onclick="openSectionModal('finderModal')">🎯 快速选站（适合你）</a></li>
+<li><a href="index.html#ranking">排行榜</a></li>
+<li><a href="#ranking" class="active" aria-current="page">全部站点</a></li>
+<li class="hide-m"><a href="tools.html">实用工具</a></li>
+<li class="hide-m"><a href="index.html#finderModal">快速选站</a></li>
 <li><a href="index.html#guide">选站指南</a></li>
 <li><a href="about.html">关于本站</a></li>
-<li><a href="news.html">相关新闻</a></li>
-<li class="hide-m"><span class="nav-badge">实时更新</span></li>
-<li><button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" title="切换深色/浅色模式">🌙</button></li>
+<li><a href="news.html">新闻与指南</a></li>
+<li><button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" aria-label="切换明暗主题" title="切换深色/浅色模式">🌙</button></li>
 <li><a href="https://github.com/Chenking-maker/api-rank" target="_blank" rel="noopener noreferrer" title="GitHub仓库" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;flex-shrink:0;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);transition:all 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:var(--text-primary);"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a></li>
 </ul>
 
@@ -4839,35 +4840,48 @@
     </div>
 </div>
 
-    <section class="section" id="ranking">
+    <section class="section full-ranking" id="ranking">
         <div class="container">
 
             <div class="section-header" style="margin-bottom:20px;">
-                <h2 class="section-title">全部中转站排行榜 <span id="sectionDate">2026年10月</span> <span id="sectionCount" style="font-size:14px;color:var(--text-secondary);margin-left:8px;"></span></h2>
+                <h1 class="section-title">全部中转站排行榜 <span id="sectionDate">2026年10月</span> <span id="sectionCount" role="status" style="font-size:14px;color:var(--text-secondary);margin-left:8px;"></span></h1>
                 <div class="search-box" style="max-width:280px;width:280px;">
-                    <input type="text" id="searchInput" class="search-input" placeholder="搜索中转站名称..." oninput="searchCards(this.value)" onfocus="showClearBtn()" onblur="hideClearBtn()" />
+                    <input type="text" id="searchInput" class="search-input" aria-label="搜索站名、简介或模型" placeholder="搜索站名、简介或模型" oninput="applyRankingFilters()" />
                     <button id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()" style="display:none;" title="清除搜索">✕</button>
                     <span class="search-kbd">Ctrl K</span>
                 </div>
+
             </div>
 
-            <div class="filter-tabs">
-                <button class="filter-tab active" onclick="filterCards('all', this)">全部</button>
-                <button class="filter-tab" onclick="filterCards('claude', this)">Claude</button>
-                <button class="filter-tab" onclick="filterCards('gpt', this)">GPT</button>
-                <button class="filter-tab" onclick="filterCards('gemini', this)">Gemini</button>
-                <button class="filter-tab" onclick="filterCards('domestic', this)">国产模型</button>
-                <button class="filter-tab" onclick="filterCards('cheap', this)">最低价</button>
-                <button class="filter-tab" onclick="filterCards('enterprise', this)">企业级</button>
-                <button class="filter-tab" onclick="filterCards('image', this)">&#127912; 绘图</button>
+            <div class="filter-tabs" role="group" aria-label="筛选站点">
+
+                <button class="filter-tab active" data-filter="all" aria-pressed="true" onclick="filterCards(this)">全部</button>
+
+                <button class="filter-tab" data-filter="claude" aria-pressed="false" onclick="filterCards(this)">Claude</button>
+
+                <button class="filter-tab" data-filter="gpt" aria-pressed="false" onclick="filterCards(this)">GPT</button>
+
+                <button class="filter-tab" data-filter="gemini" aria-pressed="false" onclick="filterCards(this)">Gemini</button>
+
+                <button class="filter-tab" data-filter="domestic" aria-pressed="false" onclick="filterCards(this)">国产模型</button>
+
+                <button class="filter-tab" data-filter="cheap" aria-pressed="false" onclick="filterCards(this)">最低价</button>
+
+                <button class="filter-tab" data-filter="enterprise" aria-pressed="false" onclick="filterCards(this)">企业级</button>
+
+                <button class="filter-tab" data-filter="image" aria-pressed="false" onclick="filterCards(this)">绘图</button>
+
             </div>
 
             <div class="search-empty" id="searchEmpty" style="display:none;margin:12px 0;">
                 <div class="search-empty-icon">&#128269;</div>
                 <div class="search-empty-text">未找到匹配的中转站</div>
-                <a href="index.html#submit" class="btn btn-primary btn-sm">提交收录新中转站 &#8594;</a>
+                <button type="button" class="btn btn-ghost" onclick="document.querySelector('#ranking .filter-tab').click();clearSearch()">重置筛选</button>
+                <button type="button" class="btn btn-primary" onclick="openSectionModal('submitModal')">提交收录新中转站</button>
             </div>
             <div class="search-result-info" id="searchResultInfo" style="display:none;margin:8px 0;"></div>
+
+
 
             <div class="last-update">最近更新：<span id="updateTime">2026-08-11 08:00</span></div>
 
@@ -6106,211 +6120,53 @@
 
 
         // ===== Search Clear Button =====
-        function showClearBtn() {
-            const input = document.getElementById('searchInput');
-            const btn = document.getElementById('clearSearchBtn');
-            if (input.value.trim().length > 0) {
-                btn.style.display = 'block';
-            }
-        }
-
-        function hideClearBtn() {
-            // 延迟隐藏，确保点击清除按钮时不会立即消失
-            setTimeout(() => {
-                const btn = document.getElementById('clearSearchBtn');
-                const input = document.getElementById('searchInput');
-                if (document.activeElement !== input) {
-                    btn.style.display = 'none';
-                }
-            }, 150);
-        }
-
         function clearSearch() {
             const input = document.getElementById('searchInput');
-            const btn = document.getElementById('clearSearchBtn');
             input.value = '';
-            btn.style.display = 'none';
+            applyRankingFilters();
             input.focus();
-            searchCards('');
         }
 
-        // ===== Search =====
+        function filterCards(btn) {
+            document.querySelectorAll('#ranking .filter-tab').forEach(tab => {
+                tab.classList.toggle('active', tab === btn);
+                tab.setAttribute('aria-pressed', String(tab === btn));
+            });
+            applyRankingFilters();
+        }
 
-        function searchCards(keyword) {
-
-            const cards = document.querySelectorAll('#rankingList .rank-card');
-
-            const emptyEl = document.getElementById('searchEmpty');
-
-            const infoEl = document.getElementById('searchResultInfo');
-
-            const trimmed = keyword.trim().toLowerCase();
-
-
-
-            // Reset filter tabs
-
-            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-
-            document.querySelector('.filter-tab').classList.add('active');
-
-
-
-            if (!trimmed) {
-
-                cards.forEach(c => {
-                    // 失效站点不显示
-                    if (c.classList.contains('dead')) {
-                        c.style.display = 'none';
-                    } else {
-                        c.style.display = '';
-                    }
-                });
-
-                emptyEl.style.display = 'none';
-
-                infoEl.style.display = 'none';
-
-                document.getElementById('sectionDate').textContent = new Date().getFullYear() + '年' + (new Date().getMonth() + 1) + '月';
-
-                updateStats();
-
-                return;
-
-            }
-
-
-
+        function applyRankingFilters() {
+            const input = document.getElementById('searchInput');
+            const query = input.value.trim().toLowerCase();
+            const tab = document.querySelector('#ranking .filter-tab.active');
+            const category = tab.dataset.filter;
+            const more = document.getElementById('loadMoreBtn');
+            const limit = more && !query ? 50 : Infinity;
             let count = 0;
-
-            cards.forEach(card => {
-
-                const name = card.querySelector('.rank-name');
-                const desc = card.querySelector('.rank-desc');
-                const text = (name ? name.textContent : '') + (desc ? desc.textContent : '');
-                const match = text.toLowerCase().includes(trimmed);
-                const isDead = card.classList.contains('dead');
-
-                card.style.display = (match && !isDead) ? '' : 'none';
-
-                if (match && !isDead) count++;
-
+            document.querySelectorAll('#rankingList .rank-card').forEach(card => {
+                const tags = (card.dataset.tags || '').toLowerCase().split(/[,\s]+/);
+                const matchesTag = category === 'all' || tags.includes(category) ||
+                    (category === 'domestic' && tags.includes('deepseek'));
+                const matches = !card.classList.contains('dead') && matchesTag && (!query ||
+                    tags.some(tag => tag.includes(query)) ||
+                    ['.rank-name', '.rank-desc', '.rank-tags'].some(selector =>
+                        card.querySelector(selector)?.textContent.toLowerCase().includes(query)));
+                if (matches) count++;
+                card.style.display = matches && count <= limit ? '' : 'none';
             });
-
-
-
-            if (count > 0) {
-
-                emptyEl.style.display = 'none';
-
-                infoEl.style.display = 'block';
-
-                infoEl.textContent = `找到 ${count} 个匹配结果`;
-
-                document.getElementById('sectionDate').textContent = `搜索"${keyword.trim()}"`;
-                document.getElementById('sectionCount').textContent = `· ${count}个`;
-
-            } else {
-
-                emptyEl.style.display = 'block';
-
-                infoEl.style.display = 'none';
-
-                document.getElementById('sectionDate').textContent = `搜索"${keyword.trim()}"`;
-                document.getElementById('sectionCount').textContent = '· 无结果';
-
+            document.getElementById('clearSearchBtn').style.display = input.value ? 'flex' : 'none';
+            document.getElementById('searchEmpty').style.display = count ? 'none' : 'block';
+            document.getElementById('sectionCount').textContent = `· ${count} 个${count > limit ? '，展示前 50 个' : ''}`;
+            const info = document.getElementById('searchResultInfo');
+            info.style.display = query && count ? 'block' : 'none';
+            info.textContent = `${tab.textContent.trim()} · 搜索“${input.value.trim()}”`;
+            if (more) {
+                more.style.display = count > limit ? '' : 'none';
+                const link = more.querySelector('a');
+                link.href = category === 'all' ? 'all-stations.html' : `all-stations.html?filter=${category}`;
+                link.textContent = `查看全部 ${count} 个匹配站点 →`;
             }
-
         }
-
-
-
-        // ===== Filter Cards =====
-
-        function filterCards(type, btn) {
-
-            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-
-            btn.classList.add('active');
-
-            const cards = document.querySelectorAll('#rankingList .rank-card');
-
-            let visibleCount = 0;
-
-            cards.forEach(card => {
-
-                const tags = card.getAttribute('data-tags') || '';
-
-                // 失效站点在"全部"下也不显示
-                const isDead = card.classList.contains('dead');
-
-                let show = false;
-
-                if (type === 'all') {
-
-                    show = !isDead;
-
-                } else if (type === 'cheap') {
-
-                    show = tags.includes('cheap') && !isDead;
-
-                } else if (type === 'enterprise') {
-
-                    show = tags.includes('enterprise') && !isDead;
-
-                } else if (type === 'image') {
-
-                    show = tags.includes('image') && !isDead;
-
-                } else {
-
-                    show = tags.includes(type) && !isDead;
-
-                }
-
-                card.style.display = show ? '' : 'none';
-
-                if (show) visibleCount++;
-
-            });
-
-            // Update section title to show count
-
-            const sectionDateEl = document.getElementById('sectionDate');
-
-            const sectionCountEl = document.getElementById('sectionCount');
-
-            if (sectionDateEl && sectionCountEl) {
-
-                const labels = {
-
-                    all: new Date().getFullYear() + '年' + (new Date().getMonth() + 1) + '月',
-
-                    claude: 'Claude 专区',
-
-                    gpt: 'GPT 专区',
-
-                    gemini: 'Gemini 专区',
-
-                    domestic: '国产模型',
-
-                    cheap: '最低价',
-
-                    enterprise: '企业级',
-
-                    image: '绘图'
-
-                };
-
-                sectionDateEl.textContent = labels[type] || type;
-
-                sectionCountEl.textContent = '· ' + visibleCount + '个';
-
-            }
-
-        }
-
-
 
         // ===== Section Modal System =====
 
@@ -6318,10 +6174,12 @@
 
             const el = document.getElementById(id);
             if (el) {
+                if (document.querySelector('#navLinks.mobile-open')) closeMobileMenu();
+                el.returnFocus = document.activeElement;
                 el.classList.add('active');
                 document.body.style.overflow = 'hidden';
+                el.querySelector('#siteUrl, .section-modal-close')?.focus();
             }
-
         }
 
 
@@ -6332,11 +6190,16 @@
             if (el) {
                 el.classList.remove('active');
                 document.body.style.overflow = '';
+                el.returnFocus?.focus();
             }
-
         }
 
 
+
+        const initialFilter = new URLSearchParams(location.search).get('filter');
+        const initialTab = Array.from(document.querySelectorAll('#ranking .filter-tab'))
+            .find(tab => tab.dataset.filter === initialFilter);
+        if (initialTab) filterCards(initialTab);
 
         // 点击遮罩层关闭弹窗
 
@@ -6346,9 +6209,7 @@
 
                 if (e.target === this) {
 
-                    this.classList.remove('active');
-
-                    document.body.style.overflow = '';
+                    closeSectionModal(this.id);
 
                 }
 
@@ -6362,22 +6223,20 @@
 
         document.addEventListener('keydown', function(e) {
 
+            if (e.isComposing) return;
+            const modal = document.querySelector('.section-modal-overlay.active');
             if (e.key === 'Escape') {
-
-                document.querySelectorAll('.section-modal-overlay.active').forEach(m => {
-
-                    m.classList.remove('active');
-
-                });
-
-                document.body.style.overflow = '';
-
+                if (modal) closeSectionModal(modal.id);
+                else if (e.target.id === 'searchInput') clearSearch();
             }
-
-            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            if (!modal && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                closeMobileMenu();
                 e.preventDefault();
                 const searchInput = document.getElementById('searchInput');
-                if (searchInput) searchInput.focus();
+                if (searchInput) {
+                    searchInput.focus({ preventScroll: true });
+                    searchInput.scrollIntoView({ block: 'center' });
+                }
             }
 
         });
@@ -9859,6 +9718,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 
+                applyRankingFilters();
                 console.log('自动排序完成，共 ' + rank + ' 个有效站点，' + deadCount + ' 个失效站点');
 
             // 注意：不在这里更新徽章，由 loadDeadSitesFromCrawler() 统一管理
@@ -10492,20 +10352,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const totalCountEl = document.getElementById('totalCount');
 
-            const sectionCountEl = document.getElementById('sectionCount');
+            applyRankingFilters();
 
             
 
             if (validCountEl) validCountEl.textContent = validCount;
 
             if (totalCountEl) totalCountEl.textContent = validCount;
-
-            // 只在"全部"标签下更新 sectionCount，避免覆盖筛选结果
-            const activeTab = document.querySelector('.filter-tab.active');
-            const isAllTab = activeTab && activeTab.textContent.trim() === '全部';
-            if (sectionCountEl && isAllTab) sectionCountEl.textContent = '· ' + validCount + '个';
-
-            
 
             // 更新日期
 
@@ -10541,10 +10394,12 @@ document.addEventListener('DOMContentLoaded', function() {
             const navLinks = document.getElementById('navLinks');
             const menuBtn = document.querySelector('.mobile-menu-btn');
             const isOpen = navLinks.classList.toggle('mobile-open');
-            menuBtn.classList.toggle('active');
+            menuBtn.classList.toggle('active', isOpen);
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
             document.body.style.overflow = isOpen ? 'hidden' : '';
         }
 
+        // 深色模式切换
         function toggleTheme() {
             const html = document.documentElement;
             const current = html.getAttribute('data-theme');
@@ -10554,6 +10409,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const btn = document.getElementById('themeToggle');
             if (btn) btn.textContent = next === 'dark' ? '☀️' : '🌙';
         }
+        // 页面加载时更新按钮图标
         (function() {
             var t = document.documentElement.getAttribute('data-theme');
             var btn = document.getElementById('themeToggle');
@@ -10565,10 +10421,14 @@ document.addEventListener('DOMContentLoaded', function() {
             const menuBtn = document.querySelector('.mobile-menu-btn');
             if (navLinks && navLinks.classList.contains('mobile-open')) {
                 navLinks.classList.remove('mobile-open');
-                if (menuBtn) menuBtn.classList.remove('active');
+                menuBtn.classList.remove('active');
+                menuBtn.setAttribute('aria-expanded', 'false');
+                if (navLinks.contains(document.activeElement)) menuBtn.focus();
                 document.body.style.overflow = '';
             }
         }
+
+        window.matchMedia('(max-width: 768px)').addEventListener('change', closeMobileMenu);
 
         // 点击菜单链接后自动关闭 + ESC关闭
         document.addEventListener('DOMContentLoaded', function() {

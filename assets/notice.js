@@ -54,6 +54,16 @@
                 };
                 window.addEventListener('scroll', onScroll, { passive: true });
                 onScroll();
+                // 横竖屏切换或字体加载后，提醒文字可能重新换行。
+                function syncOffset() {
+                    h = bar.offsetHeight;
+                    onScroll();
+                }
+                if (window.ResizeObserver) {
+                    new ResizeObserver(syncOffset).observe(bar);
+                } else {
+                    window.addEventListener('resize', syncOffset);
+                }
             }
         };
         if (document.querySelector('.navbar')) adjustNav();

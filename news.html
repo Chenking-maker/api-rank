@@ -1,614 +1,197 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#FAFAFA">
-    <title>AI API中转站新闻资讯 - 行业动态与使用指南</title>
-    <meta name="description" content="AI API中转站行业新闻、使用教程、选购指南与技术干货。了解API中转站原理、对比评测、报错排查与自建部署方案，助你高效接入大模型。">
-    <meta name="keywords" content="API中转站,AI中转站,GPT中转,Claude中转,API网关,大模型API,OpenAI代理">
-    <meta name="author" content="API排行榜">
-    <meta name="robots" content="index, follow">
-    <meta property="og:title" content="AI API中转站新闻资讯 - 行业动态与使用指南">
-    <meta property="og:description" content="AI API中转站行业新闻、使用教程、选购指南与技术干货。">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://api-rank-lake.vercel.app/news.html">
-    <link rel="canonical" href="https://api-rank-lake.vercel.app/news.html">
-    <link rel="icon" type="image/jpeg" href="favicon.jpg">
-    <link rel="apple-touch-icon" href="favicon.jpg">
-    <script>
-        (function() {
-            var t = localStorage.getItem('theme') || 'light';
-            if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-        })();
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-primary: #FAFAFA;
-            --bg-secondary: #FFFFFF;
-            --bg-card: #FFFFFF;
-            --bg-card-hover: #F4F4F5;
-            --bg-hover: rgba(59, 130, 246, 0.06);
-            --border: #E4E4E7;
-            --border-hover: #D4D4D8;
-            --text-primary: #18181B;
-            --text-secondary: #71717A;
-            --text-muted: #A1A1AA;
-            --accent: #4A90D9;
-            --accent-light: #93C5FD;
-            --accent-glow: rgba(74, 144, 217, 0.15);
-            --accent-50: #EFF6FF;
-            --accent-100: #DBEAFE;
-            --red: #EF4444;
-            --orange: #F97316;
-            --yellow: #F59E0B;
-            --green: #10B981;
-            --purple: #8B5CF6;
-            --navbar-bg: rgba(255,255,255,0.72);
-            --shadow-sm: 0 1px 2px rgba(24,24,27,0.04);
-            --shadow-md: 0 4px 12px rgba(24,24,27,0.06);
-            --shadow-lg: 0 12px 32px rgba(24,24,27,0.08);
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 16px;
-            --radius-xl: 20px;
-        }
-        [data-theme="dark"] {
-            --bg-primary: #09090B;
-            --bg-secondary: #18181B;
-            --bg-card: #18181B;
-            --bg-card-hover: #27272A;
-            --bg-hover: rgba(74, 144, 217, 0.12);
-            --border: #27272A;
-            --border-hover: #3F3F46;
-            --text-primary: #FAFAFA;
-            --text-secondary: #A1A1AA;
-            --text-muted: #71717A;
-            --accent: #60A5FA;
-            --accent-light: #93C5FD;
-            --accent-glow: rgba(96, 165, 250, 0.2);
-            --accent-50: rgba(74,144,217,0.1);
-            --accent-100: rgba(74,144,217,0.18);
-            --red: #F87171;
-            --orange: #FB923C;
-            --yellow: #FBBF24;
-            --green: #34D399;
-            --purple: #A78BFA;
-            --navbar-bg: rgba(9,9,11,0.72);
-            --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
-            --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
-            --shadow-lg: 0 12px 32px rgba(0,0,0,0.5);
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            transition: background 0.3s, color 0.3s;
-            min-height: 100vh;
-        }
-        a { color: var(--accent); text-decoration: none; }
-
-        /* ===== Navbar ===== */
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            background: var(--navbar-bg);
-            border-bottom: 1px solid var(--border);
-            padding: 12px 0;
-            transition: box-shadow 0.3s, border-color 0.3s;
-        }
-        .navbar.scrolled { box-shadow: var(--shadow-sm); }
-        .navbar .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-        .logo img { width: 36px; height: 36px; border-radius: 8px; }
-        .logo-text { font-size: 20px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.5px; }
-        .logo-text span { color: var(--accent); }
-        .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
-        .nav-links a {
-            color: var(--text-primary);
-            font-size: 14px;
-            font-weight: 500;
-            padding: 8px 14px;
-            border-radius: 8px;
-            transition: all 0.2s;
-        }
-        .nav-links a:hover { color: var(--accent); background: var(--bg-hover); text-decoration: none; }
-        .nav-badge {
-            font-size: 11px;
-            color: var(--accent);
-            background: var(--accent-50);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-weight: 600;
-        }
-        .theme-toggle {
-            background: none;
-            border: 1px solid var(--border);
-            cursor: pointer;
-            padding: 6px 10px;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: border-color 0.2s;
-        }
-        .theme-toggle:hover { border-color: var(--accent); }
-
-        /* ===== Page Header ===== */
-        .page-header {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 48px 20px 32px;
-            text-align: center;
-        }
-        .page-badge {
-            display: inline-block;
-            font-size: 13px;
-            color: var(--accent);
-            background: var(--accent-50);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-weight: 600;
-            margin-bottom: 16px;
-        }
-        .page-header h1 {
-            font-size: 40px;
-            font-weight: 800;
-            letter-spacing: -1px;
-            margin-bottom: 12px;
-        }
-        .page-header h1 span { color: var(--accent); }
-        .page-header .subtitle {
-            font-size: 16px;
-            color: var(--text-secondary);
-            max-width: 640px;
-            margin: 0 auto;
-        }
-
-        /* ===== Layout ===== */
-        .news-layout {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px 80px;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 300px;
-            gap: 32px;
-            align-items: start;
-        }
-        .news-main { min-width: 0; }
-        .news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-
-        .news-card {
-            display: flex;
-            flex-direction: column;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            transition: all 0.25s;
-        }
-        .news-card:hover {
-            border-color: var(--accent);
-            box-shadow: var(--shadow-md);
-            transform: translateY(-3px);
-        }
-        .news-body { padding: 18px 18px 20px; display: flex; flex-direction: column; flex: 1; }
-        .news-card-meta {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-        .news-tag {
-            background: var(--accent-50);
-            color: var(--accent);
-            padding: 2px 9px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 12px;
-        }
-        .news-card h2 {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 8px;
-            line-height: 1.45;
-        }
-        .news-card:hover h2 { color: var(--accent); }
-        .news-card p {
-            font-size: 13px;
-            color: var(--text-secondary);
-            line-height: 1.7;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            margin-bottom: 12px;
-        }
-        .read-more { margin-top: auto; font-size: 13px; color: var(--accent); font-weight: 600; }
-
-        /* ===== Sidebar ===== */
-        .news-sidebar { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 84px; }
-        .side-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 18px;
-        }
-        .side-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--text-primary); }
-        .side-list { counter-reset: s; list-style: none; }
-        .side-list li {
-            counter-increment: s;
-            display: flex;
-            gap: 10px;
-            padding: 9px 0;
-            border-bottom: 1px dashed var(--border);
-        }
-        .side-list li:last-child { border-bottom: none; padding-bottom: 0; }
-        .side-list li::before {
-            content: counter(s);
-            flex-shrink: 0;
-            width: 20px;
-            height: 20px;
-            margin-top: 1px;
-            border-radius: 6px;
-            background: var(--accent-50);
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .side-list li:nth-child(-n+3)::before { background: var(--accent); color: #fff; }
-        .side-list a { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; font-weight: 500; }
-        .side-list a:hover { color: var(--accent); }
-        .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
-        .tag-cloud a {
-            font-size: 12.5px;
-            padding: 4px 11px;
-            border-radius: 9999px;
-            background: var(--accent-50);
-            color: var(--accent);
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-        .tag-cloud a:hover, .tag-cloud a.active { background: var(--accent); color: #fff; }
-        .side-link {
-            display: block;
-            font-size: 13.5px;
-            color: var(--text-secondary);
-            padding: 8px 0;
-            border-bottom: 1px dashed var(--border);
-            transition: color 0.2s;
-        }
-        .side-link:last-child { border-bottom: none; padding-bottom: 0; }
-        .side-link:hover { color: var(--accent); }
-
-        /* ===== Pagination ===== */
-        .pagination {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            margin-top: 40px;
-            flex-wrap: wrap;
-        }
-        .pagination a, .pagination span {
-            padding: 8px 14px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 14px;
-            color: var(--text-secondary);
-            transition: all 0.2s;
-            cursor: pointer;
-            background: var(--bg-card);
-        }
-        .pagination a:hover { border-color: var(--accent); color: var(--accent); }
-        .pagination .active { background: var(--accent); color: #fff; border-color: var(--accent); }
-        .filter-bar {
-            display: none;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 18px;
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-        .filter-bar.show { display: flex; }
-        .filter-bar button {
-            background: none;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 4px 12px;
-            font-size: 13px;
-            cursor: pointer;
-            color: var(--text-secondary);
-        }
-        .filter-bar button:hover { border-color: var(--accent); color: var(--accent); }
-
-        /* ===== Back link ===== */
-        .back-link {
-            display: inline-block;
-            margin-top: 40px;
-            color: var(--text-secondary);
-            font-size: 14px;
-            transition: color 0.2s;
-        }
-        .back-link:hover { color: var(--accent); }
-
-        @media (max-width: 900px) {
-            .news-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-            .news-sidebar { position: static; }
-        }
-        @media (max-width: 768px) {
-            .nav-links { gap: 4px; }
-            .nav-links a { padding: 6px 8px; font-size: 13px; }
-            .page-header { padding: 32px 16px 24px; }
-            .page-header h1 { font-size: 28px; }
-            .news-grid { grid-template-columns: minmax(0, 1fr); }
-            .news-layout { padding: 0 16px 60px; }
-        }
-            .nav-links a.active{background:var(--bg-hover);color:var(--accent);font-weight:600}
-    </style>
-</head>
-<body>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI API 中转站新闻与指南 | API 排行榜</title>
+<meta name="description" content="从 API 中转站收录数据、模型接入案例和账单算例入手，学习如何选站、核算成本、处理流式中断并评估模型切换效果。">
+<link rel="canonical" href="https://api-rank-lake.vercel.app/news.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://api-rank-lake.vercel.app/news.html">
+<meta property="og:title" content="AI API 中转站新闻与指南"><meta property="og:description" content="从 API 中转站收录数据、模型接入案例和账单算例入手，学习如何选站、核算成本、处理流式中断并评估模型切换效果。">
+<link rel="icon" href="favicon.jpg">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'</script>
+<link rel="stylesheet" href="assets/journal.css">
+<script defer src="assets/journal.js"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "AI API 中转站新闻与指南",
+  "url": "https://api-rank-lake.vercel.app/news.html",
+  "dateModified": "2026-12-17",
+  "inLanguage": "zh-CN"
+}</script>
+</head><body>
 <script src="assets/notice.js"></script>
-
-<nav class="navbar" id="navbar">
-    <div class="container">
-        <a href="index.html" class="logo">
-            <img src="favicon.jpg" alt="API排行榜">
-            <span class="logo-text">API<span>排行榜</span></span>
-        </a>
-        <ul class="nav-links" id="navLinks">
-<li><a href="index.html#ranking">排行榜</a></li>
-<li class="hide-m"><a href="tools.html">🔥 实用工具</a></li>
-<li class="hide-m"><a href="index.html">🎯 快速选站（适合你）</a></li>
-<li><a href="index.html#guide">选站指南</a></li>
-<li><a href="about.html">关于本站</a></li>
-<li><a href="news.html" class="active">相关新闻</a></li>
-<li class="hide-m"><span class="nav-badge">实时更新</span></li>
-<li><button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" title="切换深色/浅色模式">🌙</button></li>
-<li><a href="https://github.com/Chenking-maker/api-rank" target="_blank" rel="noopener noreferrer" title="GitHub仓库" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;flex-shrink:0;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);transition:all 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="color:var(--text-primary);"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a></li>
-</ul>
-    </div>
-</nav>
-
-<div class="page-header">
-    <div class="page-badge">📰 新闻资讯</div>
-    <h1>AI API中转站<span>新闻与指南</span></h1>
-    <p class="subtitle">行业动态、使用教程、选购指南与技术干货，助你高效接入大模型</p>
-</div>
-
-<div class="news-layout">
-    <main class="news-main">
-        <div class="filter-bar" id="filterBar">
-            <span id="filterText"></span>
-            <button onclick="clearTag()">清除筛选</button>
-        </div>
-        <div class="news-grid" id="newsGrid"></div>
-        <div class="pagination" id="pagination"></div>
-        <a href="index.html" class="back-link">← 返回排行榜</a>
-    </main>
-
-    <aside class="news-sidebar">
-        <div class="side-card">
-            <h3>🔥 推荐文章</h3>
-            <ol class="side-list" id="sideList"></ol>
-        </div>
-        <div class="side-card">
-            <h3>🏷️ 热门标签</h3>
-            <div class="tag-cloud" id="tagCloud"></div>
-        </div>
-        <div class="side-card">
-            <h3>🔗 快捷入口</h3>
-            <a class="side-link" href="index.html#ranking">API中转站排行榜</a>
-            <a class="side-link" href="all-stations.html">完整榜单（全部站点）</a>
-            <a class="side-link" href="dead-sites.html">已失效站点</a>
-            <a class="side-link" href="about.html">关于本站</a>
-        </div>
-    </aside>
-</div>
-
-<script>
-    // Theme toggle
-    function toggleTheme() {
-        var html = document.documentElement;
-        var current = html.getAttribute('data-theme');
-        if (current === 'dark') {
-            html.removeAttribute('data-theme');
-            localStorage.setItem('theme', 'light');
-        } else {
-            html.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
-        }
-        updateThemeIcon();
-    }
-    function updateThemeIcon() {
-        var btn = document.getElementById('themeToggle');
-        if (btn) btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
-    }
-    updateThemeIcon();
-
-    // Navbar scroll
-    var navbar = document.getElementById('navbar');
-    function handleScroll() {
-        if (window.scrollY > 10) navbar.classList.add('scrolled');
-        else navbar.classList.remove('scrolled');
-    }
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    // 新闻数据（每条对应一个独立文章页面，利于SEO收录）
-    var newsData = [
-        { title: "2026年11月AI API中转站排行榜：172家实测，Top 10谁在领跑", tag: "推荐评测", date: "2026-11-06", featured: true, summary: "收录172家AI API中转站，按稳定性、价格、模型覆盖、响应速度等六维评分排序。本文公布11月Top 10榜单、评测方法与不同人群选站建议，帮助你快速找到合适的中转平台。", url: "news/api-rank-november-2026.html" },
-        { title: "GPT-6 Astra、Claude Opus 5.5、Gemini 4 Argon横评：编程、写作、多模态怎么选", tag: "模型评测", date: "2026-11-05", featured: true, summary: "三家旗舰模型在2026年11月的能力格局如何？本文从编程、长文写作、多模态、推理成本四个场景横向对比GPT-6 Astra、Claude Opus 5.5与Gemini 4 Argon，并给出中转站选型建议。", url: "news/gpt6-claude-gemini-november-compare.html" },
-        { title: "DeepSeek V4.1 Flash实战测评：为什么它是2026年编程性价比之王", tag: "模型评测", date: "2026-11-04", summary: "DeepSeek V4.1 Flash以极低单价和稳定的代码能力成为2026年编程场景热门选择。本文从代码补全、仓库级重构、长任务稳定性与成本四个角度实测，并对比V4 Pro给出选型建议。", url: "news/deepseek-v41-flash-review.html" },
-        { title: "企业采购AI API中转站必读：SLA、发票、合同与数据合规四件事", tag: "企业采购", date: "2026-11-03", featured: true, summary: "企业选AI API中转站不能只看价格。本文梳理采购前必须确认的四件事：SLA与赔付条款、发票与对公结算、数据合规与加密、账号与权限治理，并给出可落地的验收清单。", url: "news/enterprise-api-procurement.html" },
-        { title: "11月中转站价格观察：国产模型集体降价，Claude分组低至7.3折", tag: "价格分析", date: "2026-11-02", summary: "2026年11月AI API中转市场出现新一轮价格调整：DeepSeek系普遍低于竞品50%以上，Claude分组出现7.3折报价，部分平台还叠加首充赠送。本文整理本轮降价的原因、真实成本对比与选购建议。", url: "news/november-price-watch-2026.html" },
-        { title: "Kimi K3.1 Pro发布：3万亿参数开源模型，API接入指南与中转建议", tag: "模型发布", date: "2026-10-24", featured: true, summary: "月之暗面发布Kimi K3.1 Pro，3万亿参数、100万Token上下文，蝉联全球参数规模最大的开源模型，价格约为GPT-6 Astra的五分之一。本文解读模型亮点、API接入方式与中转站选择建议。", url: "news/kimi-k3-open-source.html" },
-        { title: "Uber向3万员工全面部署ChatGPT Work：企业AI办公进入规模化时代", tag: "行业动态", date: "2026-10-23", summary: "OpenAI宣布Uber将ChatGPT Work从千人试点推广至全球逾3万名员工，可连接Google Drive、Gmail、Calendar与Slack。企业规模化落地给团队API管理与成本控制带来哪些启示。", url: "news/uber-chatgpt-work.html" },
-        { title: "Claude Models登陆Google Cloud：Anthropic托管接入与计费变化解读", tag: "行业动态", date: "2026-10-22", featured: true, summary: "Anthropic在Google Cloud推出Claude Models（Anthropic managed），由Google Cloud IAM管控访问、Marketplace统一结算，Opus 5.5还支持快速模式。本文解读企业接入新路径与计费变化。", url: "news/claude-on-google-cloud.html" },
-        { title: "Claude写下1.8亿行证明：AI编程进入形式化验证时代", tag: "技术前沿", date: "2026-10-15", summary: "Anthropic前沿红队联合Theorem Labs，用Claude在RISC-V汇编层完成形式化验证，数周内覆盖123个开源库、揪出人工万次测试漏掉的Bug。这对AI编程工具用户意味着什么。", url: "news/ai-formal-verification.html" },
-        { title: "10月新模型扎堆：Gemini 4 Argon与Claude Haiku 5.5怎么选", tag: "模型发布", date: "2026-10-09", summary: "Gemini 4 Argon、Claude Haiku 5.5、Nano Banana 2.1、Kimi K3.1 Pro相继发布，10月堪称模型爱好者过年。本文按编程、绘图、长文本等场景帮你选型，并给出中转站接入要点。", url: "news/october-new-models-2026.html" },
-        { title: "GPT-6全量开放：Sol与Luna十月更新，免费可用对中转市场意味着什么", tag: "模型发布", date: "2026-10-07", featured: true, summary: "OpenAI将GPT-6推向全球所有ChatGPT用户（含免费版），配备智能界面与可视化交互。本文解读Sol/Luna双版本差异、新能力，以及对API中转价格与选站策略的影响。", url: "news/gpt6-october-update.html" },
-        { title: "Gemini Nano Banana 2.1上线：AI绘图API新基准，效率与一致性双升级", tag: "模型发布", date: "2026-10-06", summary: "Google于10月6日发布Nano Banana 2.1，被官方列为图像生成与对话式编辑的首选高效模型。本文整理模型特性、API调用方式与绘图中转站选择建议。", url: "news/gemini-nano-banana-2-1.html" },
-        { title: "什么是API中转站？核心作用与底层原理一次性讲透", tag: "入门指南", date: "2026-10-14", featured: true, summary: "API中转站是介于开发者与AI模型厂商之间的中间代理平台，通过统一接口格式聚合、转发和封装各家大模型API，解决多模型接入、成本控制与网络访问等问题。", url: "news/what-is-api-relay.html" },
-        { title: "AI API中转站靠谱吗？风险识别与避坑要点全解析", tag: "安全指南", date: "2026-10-13", featured: true, summary: "API中转站市场鱼龙混杂，灰产风险极高。本文从法律合规、数据安全、资金风险三个维度，教你识别正规中转站并避开常见陷阱。", url: "news/api-relay-safety.html" },
-        { title: "2026年API中转站推荐：高性价比平台对比评测", tag: "推荐评测", date: "2026-10-12", featured: true, summary: "精选10款主流AI API中转站，从模型覆盖、价格、稳定性、速度、客服五个维度横向对比，帮你找到最适合的中转服务。", url: "news/best-api-relay-2026.html" },
-        { title: "GPT中转API怎么选？Claude与GPT中转方案对比", tag: "选购指南", date: "2026-10-11", summary: "GPT中转API是开发者接入大模型的常用方案。本文对比Claude中转、GPT中转在价格、速度、可用性上的差异，并给出选型建议。", url: "news/gpt-claude-relay-compare.html" },
-        { title: "API中转站常见报错排查：超时、401、速率限制解决办法", tag: "技术排查", date: "2026-10-10", summary: "AI中转站常见报错集中在超时、401未授权、速率限制三方面。本文逐一分析原因并给出排查步骤和解决方案。", url: "news/api-relay-error-fix.html" },
-        { title: "自建API中转站教程：用New API搭建统一模型网关", tag: "自建教程", date: "2026-10-09", featured: true, summary: "自建AI中转站推荐使用New API（One API升级版），一条Docker命令即可把DeepSeek、GPT、Claude等模型统一成OpenAI标准格式。", url: "news/self-host-api-relay.html" },
-        { title: "API中转站价格对比：按量付费与套餐订阅哪个更划算", tag: "价格分析", date: "2026-10-08", summary: "中转站计费模式分按量付费和套餐订阅两种。本文通过实际使用场景计算，分析不同用量下哪种模式更省钱。", url: "news/api-relay-pricing.html" },
-        { title: "API中转站接口限流与日志监控配置实操指南", tag: "运维实操", date: "2026-10-07", summary: "针对API中转站的限流与日志监控，核心思路是根据业务场景选择限流维度与算法，日志监控兼顾调试便利性与存储成本。", url: "news/api-relay-rate-limit.html" },
-        { title: "API中转站和官方API有什么区别？该选哪个", tag: "对比解析", date: "2026-10-06", featured: true, summary: "全面对比API中转站与官方API在价格、稳定性、模型数量、账单方式与合规性上的差异，帮你判断什么场景该用中转、什么场景该直连官方。", url: "news/api-relay-vs-official.html" },
-        { title: "Claude Code 中转站使用指南：配置与常见问题", tag: "工具教程", date: "2026-10-05", summary: "Claude Code 通过中转站接入的完整配置教程：环境变量设置、模型选择、常见报错排查与成本控制建议，帮你用更低的成本跑 Claude Code。", url: "news/claude-code-relay-guide.html" },
-        { title: "API Key 安全使用指南：防盗刷与泄露应急处理", tag: "安全指南", date: "2026-10-04", featured: true, summary: "API Key 被盗刷轻则损失余额，重则泄露数据。本文讲解 Key 泄露的常见途径、日常防护措施，以及发现泄露后的应急处理流程。", url: "news/api-key-security-guide.html" },
-        { title: "国产大模型API接入指南：DeepSeek、Kimi、通义、GLM", tag: "模型接入", date: "2026-10-03", summary: "国产大模型 DeepSeek、Kimi、通义千问、GLM 的 API 特点、适用场景与统一接入方法，教你用一个 Key 同时调用多款国产模型。", url: "news/domestic-llm-api-guide.html" },
-        { title: "团队版API中转站怎么选？成员与用量管理指南", tag: "团队协作", date: "2026-10-02", summary: "小团队或企业选购 API 中转站时，成员权限、子 Key、用量报表与成本分摊是关键。本文给出团队场景的功能清单与选型方法。", url: "news/api-relay-team-management.html" },
-        { title: "如何降低大模型API响应延迟？8个实用技巧", tag: "性能优化", date: "2026-10-01", featured: true, summary: "大模型 API 延迟高会严重影响体验。本文先教你定位延迟来源，再给出 8 个实测有效的优化技巧，包括流式输出、并发、缓存与线路选择。", url: "news/reduce-api-latency.html" },
-        { title: "AI绘图与视频生成API接入指南：中转站怎么用", tag: "多模态", date: "2026-09-30", summary: "AI 绘图与视频生成 API 的接入方法与注意事项：常见模型、任务类型、异步轮询机制、成本与排队问题，以及如何用中转站统一调用。", url: "news/image-video-api-relay.html" },
-        { title: "挑选API中转站的10项检查清单（避坑必看）", tag: "选购清单", date: "2026-09-29", featured: true, summary: "选 API 中转站前，先过一遍这 10 项检查清单：经营时长、状态页、价格透明度、退款政策、客服响应等，还有必须警惕的红灯信号。", url: "news/api-relay-checklist.html" },
-        { title: "AI编程工具（Cursor/Codex）如何接入API中转站", tag: "工具教程", date: "2026-09-28", summary: "Cursor、Codex CLI、Cline 等 AI 编程工具接入 API 中转站的配置方法，包含 Base URL 设置、模型选择、常见报错与成本优化建议。", url: "news/coding-agent-api-guide.html" },
-        { title: "免费API中转站靠谱吗？免费额度背后的真相与风险", tag: "安全指南", date: "2026-09-27", summary: "免费API中转站看似零成本，实则暗藏数据回收、限速降智、突然关停等风险。本文拆解免费模式的盈利逻辑，告诉你哪些免费用得、哪些碰不得。", url: "news/free-api-relay-risks.html" },
-        { title: "2026年Claude中转站实测：速度、价格与稳定性对比", tag: "推荐评测", date: "2026-09-26", summary: "Claude 系列模型是编程与写作的首选。本文实测多家 Claude 中转站的首 Token 速度、价格折扣与稳定性，给出不同预算下的选购建议。", url: "news/claude-relay-2026.html" },
-        { title: "GPT API中转价格大盘点：这样买最省钱", tag: "价格分析", date: "2026-09-25", summary: "GPT 系列模型中转价格差异巨大，从 3 折到 9 折都有。本文盘点主流计费方式、折扣陷阱与省钱组合拳，帮你把 GPT API 成本压到最低。", url: "news/gpt-api-relay-price.html" },
-        { title: "DeepSeek API中转站实测：哪家又快又稳", tag: "推荐评测", date: "2026-09-24", summary: "DeepSeek 凭借强推理和低价成为国产模型首选。本文实测多家中转站的 DeepSeek 接口速度、稳定性与计费透明度，并给出选购建议。", url: "news/deepseek-relay-compare.html" },
-        { title: "中转站跑路前的5个危险信号，看到就赶紧撤", tag: "安全指南", date: "2026-09-23", summary: "API中转站跑路并非毫无征兆：客服失联、提现困难、异常促销、频繁换域名、状态页停更，这5个信号出现两个以上就该立即转移余额和业务。", url: "news/relay-exit-signals.html" },
-        { title: "什么是OpenAI兼容接口？为什么所有中转站都用它", tag: "入门指南", date: "2026-09-22", summary: "OpenAI 兼容接口已成为大模型 API 的事实标准。本文讲清它的定义、请求结构、为什么中转站都基于它，以及迁移时需要注意的细节差异。", url: "news/openai-compatible-api.html" },
-        { title: "Gemini API中转站使用教程：免费额度与接入方法", tag: "模型接入", date: "2026-09-21", summary: "Gemini 系列以长上下文和多模态见长，还有官方免费额度。本文介绍 Gemini 的特点、官方免费通道与中转接入方法，以及常见报错处理。", url: "news/gemini-relay-guide.html" },
-        { title: "API中转站充值与退款注意事项（新手必读）", tag: "安全指南", date: "2026-09-20", summary: "中转站充值看似简单，实则有不少坑：最低充值、汇率加价、赠送金不退、退款周期等。本文整理充值前后的完整注意事项，保护你的每一分钱。", url: "news/relay-recharge-refund.html" },
-        { title: "API中转站常见问题FAQ：新手入门20问", tag: "入门指南", date: "2026-09-19", summary: "汇总新手使用API中转站最常问的20个问题：Key怎么获取、base_url怎么填、为什么会401、模型名怎么写、账单怎么核对等，一文扫盲。", url: "news/api-relay-faq.html" },
-        { title: "AI编程成本优化：中转站+模型混搭省钱实战", tag: "价格分析", date: "2026-09-18", summary: "AI编程工具是Token消耗大户。本文给出可落地的成本优化方案：模型分层、缓存利用、上下文裁剪与预算告警，实测可省40%以上。", url: "news/coding-cost-optimization.html" }
-    ];
-
-    var PAGE_SIZE = 6;
-    var currentPage = 1;
-    var currentTag = null;
-
-    function getFiltered() {
-        if (!currentTag) return newsData;
-        return newsData.filter(function (n) { return n.tag === currentTag; });
-    }
-
-    function renderNews() {
-        var list = document.getElementById('newsGrid');
-        var items = getFiltered();
-        var start = (currentPage - 1) * PAGE_SIZE;
-        var pageItems = items.slice(start, start + PAGE_SIZE);
-
-        list.innerHTML = pageItems.map(function (item) {
-            return '<a class="news-card" href="' + item.url + '">' +
-                '<div class="news-body">' +
-                    '<div class="news-card-meta">' +
-                        '<span class="news-tag">' + item.tag + '</span>' +
-                        '<span>' + item.date + '</span>' +
-                    '</div>' +
-                    '<h2>' + item.title + '</h2>' +
-                    '<p>' + item.summary + '</p>' +
-                    '<span class="read-more">阅读全文 →</span>' +
-                '</div>' +
-            '</a>';
-        }).join('');
-
-        renderPagination(items.length);
-        renderFilterBar();
-    }
-
-    function renderFilterBar() {
-        var bar = document.getElementById('filterBar');
-        var txt = document.getElementById('filterText');
-        if (currentTag) {
-            bar.classList.add('show');
-            txt.innerHTML = '当前标签：<strong style="color:var(--accent)">' + currentTag + '</strong>';
-        } else {
-            bar.classList.remove('show');
-        }
-    }
-
-    function renderPagination(total) {
-        var totalPages = Math.ceil(total / PAGE_SIZE);
-        var pag = document.getElementById('pagination');
-        if (totalPages <= 1) { pag.innerHTML = ''; return; }
-
-        var html = '';
-        if (currentPage > 1) {
-            html += '<a onclick="goPage(' + (currentPage - 1) + ')">上一页</a>';
-        }
-        for (var i = 1; i <= totalPages; i++) {
-            html += (i === currentPage)
-                ? '<span class="active">' + i + '</span>'
-                : '<a onclick="goPage(' + i + ')">' + i + '</a>';
-        }
-        if (currentPage < totalPages) {
-            html += '<a onclick="goPage(' + (currentPage + 1) + ')">下一页</a>';
-        }
-        pag.innerHTML = html;
-    }
-
-    function goPage(p) {
-        currentPage = p;
-        renderNews();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function setTag(tag) {
-        currentTag = (currentTag === tag) ? null : tag;
-        currentPage = 1;
-        renderNews();
-        renderTagCloud();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function clearTag() {
-        currentTag = null;
-        currentPage = 1;
-        renderNews();
-        renderTagCloud();
-    }
-
-    // 右侧推荐
-    function renderSidebar() {
-        var side = document.getElementById('sideList');
-        var feat = newsData.filter(function (n) { return n.featured; });
-        side.innerHTML = feat.map(function (n) {
-            return '<li><a href="' + n.url + '">' + n.title + '</a></li>';
-        }).join('');
-
-        renderTagCloud();
-    }
-
-    function renderTagCloud() {
-        var cloud = document.getElementById('tagCloud');
-        var seen = {};
-        var tags = [];
-        newsData.forEach(function (n) {
-            if (!seen[n.tag]) { seen[n.tag] = 0; }
-            seen[n.tag]++;
-        });
-        tags = Object.keys(seen);
-        cloud.innerHTML = tags.map(function (t) {
-            var cls = (t === currentTag) ? ' class="active"' : '';
-            return '<a' + cls + ' onclick="setTag(\'' + t + '\')">' + t + '</a>';
-        }).join('');
-    }
-
-    renderNews();
-    renderSidebar();
-</script>
-
-</body>
-</html>
+<header class="mast"><nav aria-label="站点导航">
+<a class="brand" href="index.html"><img src="favicon.jpg" alt="" width="31" height="31">API排行榜</a>
+<a href="index.html#ranking">榜单</a><a class="optional" href="tools.html">实用工具</a><a class="optional" href="index.html#guide">选站指南</a><a class="secondary" href="about.html">关于本站</a>
+<a class="active" href="news.html">新闻与指南</a><button id="theme" aria-label="切换明暗主题">深色</button>
+</nav></header>
+<main>
+<div class="wrap rail"><h1>AI API 中转站新闻与指南</h1><span>2026 年 12 月刊</span></div>
+<section class="lead"><div class="wrap"><div>
+<b>本站收录观察　 /　 12 月 1 日至 16 日</b>
+<a href="news/api-relay-december-2026.html"><h2>12 月新增 21 家 API 中转站，哪些模型最常一起出现？</h2><p>17 家同时标注 GPT、Claude 和 Gemini。再加一项 DeepSeek，候选还剩多少？从一张客服工单看多模型选站。</p><strong>阅读分析 →</strong></a>
+</div><figure><figcaption>新增站点的模型标签覆盖数 · 单位为家</figcaption><div class="bar">GPT<i style="--n:20"></i>20</div><div class="bar">Claude<i style="--n:19"></i>19</div><div class="bar">Gemini<i style="--n:17"></i>17</div><div class="bar">DeepSeek<i style="--n:14"></i>14</div><div class="bar">图像生成<i style="--n:12"></i>12</div><div class="bar">视频生成<i style="--n:7"></i>7</div></figure></div></section>
+<div class="wrap archive" id="archive" tabindex="-1"><section aria-label="文章列表">
+<div class="tools" hidden><input type="search" placeholder="搜索标题、摘要或标签" aria-label="搜索文章"><select aria-label="文章分类"><option value="">全部分类</option></select><button id="clear">重置</button></div>
+<div class="count" role="status">共 52 篇文章</div>
+<article class="item" data-tag="收录观察">
+<a href="news/api-relay-december-2026.html"><div class="meta"><b>收录观察</b><time>2026-12-17</time></div>
+<h2>12 月新增 21 家 API 中转站，哪些模型最常一起出现？</h2><p>截至 12 月 16 日，本站新增的 21 家中转站中，17 家同时标注 GPT、Claude 和 Gemini。对照六类模型的覆盖情况，看看选站时还要验证哪些功能。</p></a></article>
+<article class="item" data-tag="费用核算">
+<a href="news/prompt-cache-bill.html"><div class="meta"><b>费用核算</b><time>2026-12-17</time></div>
+<h2>提示缓存怎么算钱？读写成本与回本临界点</h2><p>同一份手册每天被问上百次，提示缓存仍可能亏钱。用一组假设计费数据推导读写临界点，再按前缀版本和请求间隔拆账，找出值得缓存的内容。</p></a></article>
+<article class="item" data-tag="接口实战">
+<a href="news/responses-migration.html"><div class="meta"><b>接口实战</b><time>2026-12-17</time></div>
+<h2>从 Chat Completions 迁移到 Responses API：字段与多轮会话</h2><p>用客服工单改写案例梳理新旧接口的字段差异，演示如何保留追问上下文、读取文本与处理空结果，并给出适合灰度上线的回归检查方法。</p></a></article>
+<article class="item" data-tag="应用开发">
+<a href="news/rag-chunk-evaluation.html"><div class="meta"><b>应用开发</b><time>2026-12-17</time></div>
+<h2>RAG 知识库切片如何评估？用证据覆盖率比较切片方案</h2><p>切片命中了关键词，回答却漏掉例外条款。以差旅报销问答为例，介绍如何标注原文证据、统一检索预算，并用一组可复算的数字区分检索失败和生成错误。</p></a></article>
+<article class="item" data-tag="费用核算">
+<a href="news/batch-api-reconciliation.html"><div class="meta"><b>费用核算</b><time>2026-12-17</time></div>
+<h2>Batch API 结果乱序怎么对账与补跑</h2><p>批处理返回行数和提交行数相等，也可能漏掉订单。以商品分类为例，按请求标识合并结果文件和错误文件，核算重复、缺失与重试费用，避免整批重跑。</p></a></article>
+<article class="item" data-tag="接口实战">
+<a href="news/sse-stream-interrupt.html"><div class="meta"><b>接口实战</b><time>2026-12-17</time></div>
+<h2>SSE 流式输出中途断开：定位丢失的结束事件</h2><p>页面停在半句话，服务端却返回成功状态码。沿着模型事件、反向代理和浏览器三段链路，区分生成未完成、传输断开与解析遗漏，并设计可恢复的界面状态。</p></a></article>
+<article class="item" data-tag="应用开发">
+<a href="news/embedding-migration.html"><div class="meta"><b>应用开发</b><time>2026-12-17</time></div>
+<h2>Embedding 向量模型换代：如何重建索引并安全回滚</h2><p>新旧向量维度相同，也可能无法直接混查。以商品知识库迁移为例，拆解全量回填、增量追赶、检索验收与回滚流程，并估算重建期间需要预留的处理时间。</p></a></article>
+<article class="item" data-tag="费用核算">
+<a href="news/api-budget-per-task.html"><div class="meta"><b>费用核算</b><time>2026-12-17</time></div>
+<h2>API 预算怎么做？算清每个成功任务的成本</h2><p>一次调用变便宜，完成一张发票的费用却可能上涨。用两套假设处理方案拆解重试、校验和人工复核开销，计算每个成功任务的成本与月度预算。</p></a></article>
+<article class="item" data-tag="接口实战">
+<a href="news/structured-output-json.html"><div class="meta"><b>接口实战</b><time>2026-12-17</time></div>
+<h2>结构化输出怎么校验：从 JSON Schema 到业务规则</h2><p>报销票据能解析成合法 JSON，金额仍可能相差百倍。用票据抽取示例拆解严格模式、缺失字段、拒绝响应和跨字段校验，明确哪些结果可以入库。</p></a></article>
+<article class="item" data-tag="应用开发">
+<a href="news/long-context-summary.html"><div class="meta"><b>应用开发</b><time>2026-12-17</time></div>
+<h2>长对话上下文压缩：如何保留用户改口和关键约束</h2><p>长对话反复摘要后，旧决定可能重新生效。用一次会议改期说明怎样保存最新约束、待确认事项和原文出处，计算上下文预算，并用追问检查压缩后的信息损失。</p></a></article>
+<article class="item" data-tag="费用核算">
+<a href="news/image-api-budget.html"><div class="meta"><b>费用核算</b><time>2026-12-17</time></div>
+<h2>生图 API 预算：分辨率、废片率与成片成本</h2><p>竖版海报用方图裁切更省钱吗？从交付尺寸倒推可用像素，按构图废片、重复候选和修图费用计算成片成本，再求出值得切换画幅的合格率门槛。</p></a></article>
+<article class="item" data-tag="接口实战">
+<a href="news/tool-call-roundtrip.html"><div class="meta"><b>接口实战</b><time>2026-12-17</time></div>
+<h2>Responses API 工具调用：多轮配对与并行结果回传</h2><p>同一轮两次调用库存工具，返回顺序颠倒时如何避免串单？用跨仓调货案例演示调用编号配对、失败回传和后续追问，并说明重试时怎样防止重复写入。</p></a></article>
+<article class="item" data-tag="应用开发">
+<a href="news/model-switch-eval.html"><div class="meta"><b>应用开发</b><time>2026-12-17</time></div>
+<h2>大模型换版回归评测：如何找出总分上涨时的退步</h2><p>新版模型总通过率更高，关键业务却可能退步。以售后工单分类为例，演示如何配对统计新旧版本的得失、单独评估高风险样本，并把评测结果转成发布条件。</p></a></article>
+<article class="item" data-tag="推荐评测">
+<a href="news/api-rank-november-2026.html"><div class="meta"><b>推荐评测</b><time>2026-11-06</time></div>
+<h2>2026年11月AI API中转站排行榜：172家实测，Top 10谁在领跑</h2><p>收录172家AI API中转站，按稳定性、价格、模型覆盖、响应速度等六维评分排序。本文公布11月Top 10榜单、评测方法与不同人群选站建议，帮助你快速找到合适的中转平台。</p></a></article>
+<article class="item" data-tag="模型评测">
+<a href="news/gpt6-claude-gemini-november-compare.html"><div class="meta"><b>模型评测</b><time>2026-11-05</time></div>
+<h2>GPT-6 Astra、Claude Opus 5.5、Gemini 4 Argon横评：编程、写作、多模态怎么选</h2><p>三家旗舰模型在2026年11月的能力格局如何？本文从编程、长文写作、多模态、推理成本四个场景横向对比GPT-6 Astra、Claude Opus 5.5与Gemini 4 Argon，并给出中转站选型建议。</p></a></article>
+<article class="item" data-tag="模型评测">
+<a href="news/deepseek-v41-flash-review.html"><div class="meta"><b>模型评测</b><time>2026-11-04</time></div>
+<h2>DeepSeek V4.1 Flash实战测评：为什么它是2026年编程性价比之王</h2><p>DeepSeek V4.1 Flash以极低单价和稳定的代码能力成为2026年编程场景热门选择。本文从代码补全、仓库级重构、长任务稳定性与成本四个角度实测，并对比V4 Pro给出选型建议。</p></a></article>
+<article class="item" data-tag="企业采购">
+<a href="news/enterprise-api-procurement.html"><div class="meta"><b>企业采购</b><time>2026-11-03</time></div>
+<h2>企业采购AI API中转站必读：SLA、发票、合同与数据合规四件事</h2><p>企业选AI API中转站不能只看价格。本文梳理采购前必须确认的四件事：SLA与赔付条款、发票与对公结算、数据合规与加密、账号与权限治理，并给出可落地的验收清单。</p></a></article>
+<article class="item" data-tag="价格分析">
+<a href="news/november-price-watch-2026.html"><div class="meta"><b>价格分析</b><time>2026-11-02</time></div>
+<h2>11月中转站价格观察：国产模型集体降价，Claude分组低至7.3折</h2><p>2026年11月AI API中转市场出现新一轮价格调整：DeepSeek系普遍低于竞品50%以上，Claude分组出现7.3折报价，部分平台还叠加首充赠送。本文整理本轮降价的原因、真实成本对比与选购建议。</p></a></article>
+<article class="item" data-tag="模型发布">
+<a href="news/kimi-k3-open-source.html"><div class="meta"><b>模型发布</b><time>2026-10-24</time></div>
+<h2>Kimi K3.1 Pro发布：3万亿参数开源模型，API接入指南与中转建议</h2><p>月之暗面发布Kimi K3.1 Pro，3万亿参数、100万Token上下文，蝉联全球参数规模最大的开源模型，价格约为GPT-6 Astra的五分之一。本文解读模型亮点、API接入方式与中转站选择建议。</p></a></article>
+<article class="item" data-tag="行业动态">
+<a href="news/uber-chatgpt-work.html"><div class="meta"><b>行业动态</b><time>2026-10-23</time></div>
+<h2>Uber向3万员工全面部署ChatGPT Work：企业AI办公进入规模化时代</h2><p>OpenAI宣布Uber将ChatGPT Work从千人试点推广至全球逾3万名员工，可连接Google Drive、Gmail、Calendar与Slack。企业规模化落地给团队API管理与成本控制带来哪些启示。</p></a></article>
+<article class="item" data-tag="行业动态">
+<a href="news/claude-on-google-cloud.html"><div class="meta"><b>行业动态</b><time>2026-10-22</time></div>
+<h2>Claude Models登陆Google Cloud：Anthropic托管接入与计费变化解读</h2><p>Anthropic在Google Cloud推出Claude Models（Anthropic managed），由Google Cloud IAM管控访问、Marketplace统一结算，Opus 5.5还支持快速模式。本文解读企业接入新路径与计费变化。</p></a></article>
+<article class="item" data-tag="技术前沿">
+<a href="news/ai-formal-verification.html"><div class="meta"><b>技术前沿</b><time>2026-10-15</time></div>
+<h2>Claude写下1.8亿行证明：AI编程进入形式化验证时代</h2><p>Anthropic前沿红队联合Theorem Labs，用Claude在RISC-V汇编层完成形式化验证，数周内覆盖123个开源库、揪出人工万次测试漏掉的Bug。这对AI编程工具用户意味着什么。</p></a></article>
+<article class="item" data-tag="模型发布">
+<a href="news/october-new-models-2026.html"><div class="meta"><b>模型发布</b><time>2026-10-09</time></div>
+<h2>10月新模型扎堆：Gemini 4 Argon与Claude Haiku 5.5怎么选</h2><p>Gemini 4 Argon、Claude Haiku 5.5、Nano Banana 2.1、Kimi K3.1 Pro相继发布，10月堪称模型爱好者过年。本文按编程、绘图、长文本等场景帮你选型，并给出中转站接入要点。</p></a></article>
+<article class="item" data-tag="模型发布">
+<a href="news/gpt6-october-update.html"><div class="meta"><b>模型发布</b><time>2026-10-07</time></div>
+<h2>GPT-6全量开放：Sol与Luna十月更新，免费可用对中转市场意味着什么</h2><p>OpenAI将GPT-6推向全球所有ChatGPT用户（含免费版），配备智能界面与可视化交互。本文解读Sol/Luna双版本差异、新能力，以及对API中转价格与选站策略的影响。</p></a></article>
+<article class="item" data-tag="模型发布">
+<a href="news/gemini-nano-banana-2-1.html"><div class="meta"><b>模型发布</b><time>2026-10-06</time></div>
+<h2>Gemini Nano Banana 2.1上线：AI绘图API新基准，效率与一致性双升级</h2><p>Google于10月6日发布Nano Banana 2.1，被官方列为图像生成与对话式编辑的首选高效模型。本文整理模型特性、API调用方式与绘图中转站选择建议。</p></a></article>
+<article class="item" data-tag="入门指南">
+<a href="news/what-is-api-relay.html"><div class="meta"><b>入门指南</b><time>2026-10-14</time></div>
+<h2>什么是API中转站？核心作用与底层原理一次性讲透</h2><p>API中转站是介于开发者与AI模型厂商之间的中间代理平台，通过统一接口格式聚合、转发和封装各家大模型API，解决多模型接入、成本控制与网络访问等问题。</p></a></article>
+<article class="item" data-tag="安全指南">
+<a href="news/api-relay-safety.html"><div class="meta"><b>安全指南</b><time>2026-10-13</time></div>
+<h2>AI API中转站靠谱吗？风险识别与避坑要点全解析</h2><p>API中转站市场鱼龙混杂，灰产风险极高。本文从法律合规、数据安全、资金风险三个维度，教你识别正规中转站并避开常见陷阱。</p></a></article>
+<article class="item" data-tag="推荐评测">
+<a href="news/best-api-relay-2026.html"><div class="meta"><b>推荐评测</b><time>2026-10-12</time></div>
+<h2>2026年API中转站推荐：高性价比平台对比评测</h2><p>精选10款主流AI API中转站，从模型覆盖、价格、稳定性、速度、客服五个维度横向对比，帮你找到最适合的中转服务。</p></a></article>
+<article class="item" data-tag="选购指南">
+<a href="news/gpt-claude-relay-compare.html"><div class="meta"><b>选购指南</b><time>2026-10-11</time></div>
+<h2>GPT中转API怎么选？Claude与GPT中转方案对比</h2><p>GPT中转API是开发者接入大模型的常用方案。本文对比Claude中转、GPT中转在价格、速度、可用性上的差异，并给出选型建议。</p></a></article>
+<article class="item" data-tag="技术排查">
+<a href="news/api-relay-error-fix.html"><div class="meta"><b>技术排查</b><time>2026-10-10</time></div>
+<h2>API中转站常见报错排查：超时、401、速率限制解决办法</h2><p>AI中转站常见报错集中在超时、401未授权、速率限制三方面。本文逐一分析原因并给出排查步骤和解决方案。</p></a></article>
+<article class="item" data-tag="自建教程">
+<a href="news/self-host-api-relay.html"><div class="meta"><b>自建教程</b><time>2026-10-09</time></div>
+<h2>自建API中转站教程：用New API搭建统一模型网关</h2><p>自建AI中转站推荐使用New API（One API升级版），一条Docker命令即可把DeepSeek、GPT、Claude等模型统一成OpenAI标准格式。</p></a></article>
+<article class="item" data-tag="价格分析">
+<a href="news/api-relay-pricing.html"><div class="meta"><b>价格分析</b><time>2026-10-08</time></div>
+<h2>API中转站价格对比：按量付费与套餐订阅哪个更划算</h2><p>中转站计费模式分按量付费和套餐订阅两种。本文通过实际使用场景计算，分析不同用量下哪种模式更省钱。</p></a></article>
+<article class="item" data-tag="运维实操">
+<a href="news/api-relay-rate-limit.html"><div class="meta"><b>运维实操</b><time>2026-10-07</time></div>
+<h2>API中转站接口限流与日志监控配置实操指南</h2><p>针对API中转站的限流与日志监控，核心思路是根据业务场景选择限流维度与算法，日志监控兼顾调试便利性与存储成本。</p></a></article>
+<article class="item" data-tag="对比解析">
+<a href="news/api-relay-vs-official.html"><div class="meta"><b>对比解析</b><time>2026-10-06</time></div>
+<h2>API中转站和官方API有什么区别？该选哪个</h2><p>全面对比API中转站与官方API在价格、稳定性、模型数量、账单方式与合规性上的差异，帮你判断什么场景该用中转、什么场景该直连官方。</p></a></article>
+<article class="item" data-tag="工具教程">
+<a href="news/claude-code-relay-guide.html"><div class="meta"><b>工具教程</b><time>2026-10-05</time></div>
+<h2>Claude Code 中转站使用指南：配置与常见问题</h2><p>Claude Code 通过中转站接入的完整配置教程：环境变量设置、模型选择、常见报错排查与成本控制建议，帮你用更低的成本跑 Claude Code。</p></a></article>
+<article class="item" data-tag="安全指南">
+<a href="news/api-key-security-guide.html"><div class="meta"><b>安全指南</b><time>2026-10-04</time></div>
+<h2>API Key 安全使用指南：防盗刷与泄露应急处理</h2><p>API Key 被盗刷轻则损失余额，重则泄露数据。本文讲解 Key 泄露的常见途径、日常防护措施，以及发现泄露后的应急处理流程。</p></a></article>
+<article class="item" data-tag="模型接入">
+<a href="news/domestic-llm-api-guide.html"><div class="meta"><b>模型接入</b><time>2026-10-03</time></div>
+<h2>国产大模型API接入指南：DeepSeek、Kimi、通义、GLM</h2><p>国产大模型 DeepSeek、Kimi、通义千问、GLM 的 API 特点、适用场景与统一接入方法，教你用一个 Key 同时调用多款国产模型。</p></a></article>
+<article class="item" data-tag="团队协作">
+<a href="news/api-relay-team-management.html"><div class="meta"><b>团队协作</b><time>2026-10-02</time></div>
+<h2>团队版API中转站怎么选？成员与用量管理指南</h2><p>小团队或企业选购 API 中转站时，成员权限、子 Key、用量报表与成本分摊是关键。本文给出团队场景的功能清单与选型方法。</p></a></article>
+<article class="item" data-tag="性能优化">
+<a href="news/reduce-api-latency.html"><div class="meta"><b>性能优化</b><time>2026-10-01</time></div>
+<h2>如何降低大模型API响应延迟？8个实用技巧</h2><p>大模型 API 延迟高会严重影响体验。本文先教你定位延迟来源，再给出 8 个实测有效的优化技巧，包括流式输出、并发、缓存与线路选择。</p></a></article>
+<article class="item" data-tag="多模态">
+<a href="news/image-video-api-relay.html"><div class="meta"><b>多模态</b><time>2026-09-30</time></div>
+<h2>AI绘图与视频生成API接入指南：中转站怎么用</h2><p>AI 绘图与视频生成 API 的接入方法与注意事项：常见模型、任务类型、异步轮询机制、成本与排队问题，以及如何用中转站统一调用。</p></a></article>
+<article class="item" data-tag="选购清单">
+<a href="news/api-relay-checklist.html"><div class="meta"><b>选购清单</b><time>2026-09-29</time></div>
+<h2>挑选API中转站的10项检查清单（避坑必看）</h2><p>选 API 中转站前，先过一遍这 10 项检查清单：经营时长、状态页、价格透明度、退款政策、客服响应等，还有必须警惕的红灯信号。</p></a></article>
+<article class="item" data-tag="工具教程">
+<a href="news/coding-agent-api-guide.html"><div class="meta"><b>工具教程</b><time>2026-09-28</time></div>
+<h2>AI编程工具（Cursor/Codex）如何接入API中转站</h2><p>Cursor、Codex CLI、Cline 等 AI 编程工具接入 API 中转站的配置方法，包含 Base URL 设置、模型选择、常见报错与成本优化建议。</p></a></article>
+<article class="item" data-tag="安全指南">
+<a href="news/free-api-relay-risks.html"><div class="meta"><b>安全指南</b><time>2026-09-27</time></div>
+<h2>免费API中转站靠谱吗？免费额度背后的真相与风险</h2><p>免费API中转站看似零成本，实则暗藏数据回收、限速降智、突然关停等风险。本文拆解免费模式的盈利逻辑，告诉你哪些免费用得、哪些碰不得。</p></a></article>
+<article class="item" data-tag="推荐评测">
+<a href="news/claude-relay-2026.html"><div class="meta"><b>推荐评测</b><time>2026-09-26</time></div>
+<h2>2026年Claude中转站实测：速度、价格与稳定性对比</h2><p>Claude 系列模型是编程与写作的首选。本文实测多家 Claude 中转站的首 Token 速度、价格折扣与稳定性，给出不同预算下的选购建议。</p></a></article>
+<article class="item" data-tag="价格分析">
+<a href="news/gpt-api-relay-price.html"><div class="meta"><b>价格分析</b><time>2026-09-25</time></div>
+<h2>GPT API中转价格大盘点：这样买最省钱</h2><p>GPT 系列模型中转价格差异巨大，从 3 折到 9 折都有。本文盘点主流计费方式、折扣陷阱与省钱组合拳，帮你把 GPT API 成本压到最低。</p></a></article>
+<article class="item" data-tag="推荐评测">
+<a href="news/deepseek-relay-compare.html"><div class="meta"><b>推荐评测</b><time>2026-09-24</time></div>
+<h2>DeepSeek API中转站实测：哪家又快又稳</h2><p>DeepSeek 凭借强推理和低价成为国产模型首选。本文实测多家中转站的 DeepSeek 接口速度、稳定性与计费透明度，并给出选购建议。</p></a></article>
+<article class="item" data-tag="安全指南">
+<a href="news/relay-exit-signals.html"><div class="meta"><b>安全指南</b><time>2026-09-23</time></div>
+<h2>中转站跑路前的5个危险信号，看到就赶紧撤</h2><p>API中转站跑路并非毫无征兆：客服失联、提现困难、异常促销、频繁换域名、状态页停更，这5个信号出现两个以上就该立即转移余额和业务。</p></a></article>
+<article class="item" data-tag="入门指南">
+<a href="news/openai-compatible-api.html"><div class="meta"><b>入门指南</b><time>2026-09-22</time></div>
+<h2>什么是OpenAI兼容接口？为什么所有中转站都用它</h2><p>OpenAI 兼容接口已成为大模型 API 的事实标准。本文讲清它的定义、请求结构、为什么中转站都基于它，以及迁移时需要注意的细节差异。</p></a></article>
+<article class="item" data-tag="模型接入">
+<a href="news/gemini-relay-guide.html"><div class="meta"><b>模型接入</b><time>2026-09-21</time></div>
+<h2>Gemini API中转站使用教程：免费额度与接入方法</h2><p>Gemini 系列以长上下文和多模态见长，还有官方免费额度。本文介绍 Gemini 的特点、官方免费通道与中转接入方法，以及常见报错处理。</p></a></article>
+<article class="item" data-tag="安全指南">
+<a href="news/relay-recharge-refund.html"><div class="meta"><b>安全指南</b><time>2026-09-20</time></div>
+<h2>API中转站充值与退款注意事项（新手必读）</h2><p>中转站充值看似简单，实则有不少坑：最低充值、汇率加价、赠送金不退、退款周期等。本文整理充值前后的完整注意事项，保护你的每一分钱。</p></a></article>
+<article class="item" data-tag="入门指南">
+<a href="news/api-relay-faq.html"><div class="meta"><b>入门指南</b><time>2026-09-19</time></div>
+<h2>API中转站常见问题FAQ：新手入门20问</h2><p>汇总新手使用API中转站最常问的20个问题：Key怎么获取、base_url怎么填、为什么会401、模型名怎么写、账单怎么核对等，一文扫盲。</p></a></article>
+<article class="item" data-tag="价格分析">
+<a href="news/coding-cost-optimization.html"><div class="meta"><b>价格分析</b><time>2026-09-18</time></div>
+<h2>AI编程成本优化：中转站+模型混搭省钱实战</h2><p>AI编程工具是Token消耗大户。本文给出可落地的成本优化方案：模型分层、缓存利用、上下文裁剪与预算告警，实测可省40%以上。</p></a></article>
+<nav class="pages" aria-label="文章分页"></nav></section>
+<aside><section class="recommend"><h2>编辑精选</h2><a href="news/sse-stream-interrupt.html">SSE 流式输出中途断开：定位丢失的结束事件</a><a href="news/api-budget-per-task.html">API 预算怎么做？算清每个成功任务的成本</a><a href="news/tool-call-roundtrip.html">Responses API 工具调用：多轮配对与并行结果回传</a><a href="news/embedding-migration.html">Embedding 向量模型换代：如何重建索引并安全回滚</a></section>
+<section class="recommend"><h2>新手从这里开始</h2><a href="news/what-is-api-relay.html">什么是API中转站？核心作用与底层原理一次性讲透</a><a href="news/api-relay-faq.html">API中转站常见问题FAQ：新手入门20问</a><a href="news/api-key-security-guide.html">API Key 安全使用指南：防盗刷与泄露应急处理</a></section>
+<section class="recommend"><h2>快捷入口</h2><a href="all-stations.html">完整榜单</a><a href="dead-sites.html">已失效站点</a><a href="index.html#guide">选站指南</a></section></aside></div></main>
+</body></html>

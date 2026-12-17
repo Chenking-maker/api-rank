@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedding 向量模型换代：如何重建索引并安全回滚 | API 排行榜</title>
+<meta name="description" content="新旧向量维度相同，也可能无法直接混查。以商品知识库迁移为例，拆解全量回填、增量追赶、检索验收与回滚流程，并估算重建期间需要预留的处理时间。">
+<link rel="canonical" href="https://api-rank-lake.vercel.app/news/embedding-migration.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://api-rank-lake.vercel.app/news/embedding-migration.html">
+<meta property="og:title" content="Embedding 向量模型换代：如何重建索引并安全回滚"><meta property="og:description" content="新旧向量维度相同，也可能无法直接混查。以商品知识库迁移为例，拆解全量回填、增量追赶、检索验收与回滚流程，并估算重建期间需要预留的处理时间。">
+<link rel="icon" href="../favicon.jpg">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'</script>
+<link rel="stylesheet" href="../assets/journal.css">
+<script defer src="../assets/journal.js"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Embedding 向量模型换代：如何重建索引并安全回滚",
+  "description": "新旧向量维度相同，也可能无法直接混查。以商品知识库迁移为例，拆解全量回填、增量追赶、检索验收与回滚流程，并估算重建期间需要预留的处理时间。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": "https://api-rank-lake.vercel.app/news/embedding-migration.html",
+  "articleSection": "应用开发",
+  "author": {
+    "@type": "Organization",
+    "name": "API 排行榜",
+    "url": "https://api-rank-lake.vercel.app/"
+  }
+}</script>
+</head><body>
+<script src="../assets/notice.js"></script>
+<header class="mast"><nav aria-label="站点导航">
+<a class="brand" href="../index.html"><img src="../favicon.jpg" alt="" width="31" height="31">API排行榜</a>
+<a href="../index.html#ranking">榜单</a><a class="optional" href="../tools.html">实用工具</a><a class="optional" href="../index.html#guide">选站指南</a><a class="secondary" href="../about.html">关于本站</a>
+<a class="active" href="../news.html">新闻与指南</a><button id="theme" aria-label="切换明暗主题">深色</button>
+</nav></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../news.html">新闻与指南</a>　/　应用开发</nav>
+<div class="story"><article>
+<div class="meta"><b>API 排行榜</b><time datetime="2026-12-17">2026-12-17</time>约 3 分钟</div>
+<h1>Embedding 向量模型换代：如何重建索引并安全回滚</h1><p class="intro">新旧向量维度相同，也可能无法直接混查。以商品知识库迁移为例，拆解全量回填、增量追赶、检索验收与回滚流程，并估算重建期间需要预留的处理时间。</p>
+<div class="prose"><h2 id="part-1">同为七百六十八维，能直接换查询模型吗？</h2><p>设想一家配件商城更新了向量模型。用户搜索“适合户外的防水接头”，查询端已经切到新版，商品说明仍保留旧向量。数据库接受了请求，返回的商品也都有相似度分数。接口正常，只能说明向量形状符合要求。两个模型可能用完全不同的方向表示防水性能，跨模型计算的距离很难解释。</p><p>除非模型提供方明确保证兼容，否则应当让新版重新编码文档。先给每代检索配置取一个版本号，把模型标识、查询和文档各自的指令前缀、归一化方式、距离函数及目标集合记在一起。查询缓存也要按版本隔离。</p><h2 id="part-2">从一份能追溯的快照开始</h2><p>在商品库取得一致性快照，同时记下相应的变更日志位置。从这个位置保留后续事件，再把快照中的商品说明分批写入新集合。沿用旧版切片规则，以便后面判断检索差异来自哪里。每条记录保留商品编号、片段编号、内容摘要值和源数据版本。</p><p>假设某商品原有五段说明，编辑后只剩三段。只覆盖前三段会让第四、第五段继续参与检索。回放更新时应比对新旧片段清单，删除多余记录。下架事件同样需要回放，并保留删除版本，避免迟到的旧批次把商品重新写回。</p><h2 id="part-3">回填结束后还要等多久？</h2><p>下面按恒定吞吐量估算。假设快照含一百二十万个片段，编码和入库合计每秒完成二百个。全量阶段只积累变更，每秒新增二十个待处理片段。假定每个变更的处理开销相同，没有失败重试，追赶时仍有新变更到达。</p><ul><li>全量回填耗时为1,200,000÷200＝6,000秒，即一百分钟。</li><li>积压量为6,000×20＝120,000个。追赶时每秒净消化200－20＝180个。</li><li>清空积压约需120,000÷180＝667秒，合计约一百一十一分钟，另需预留索引就绪和验收时间。</li></ul><p>若持续写入速度达到处理上限，延长等待时间也消不掉积压。应先增加处理能力，或把回填安排在写入低谷。</p><h2 id="part-4">切换时让查询端和集合一起走</h2><p>先按品类核对有效片段编号和内容摘要值，再抽查最近下架的商品。把同一批查询分别交给两套完整配置，记录前十名里有没有兼容型号，另测明确不兼容的配件是否被推荐。旧版的相似度阈值需要用新版的正负样本重新校准。</p><p>以 Qdrant 为例，<a href='https://qdrant.tech/documentation/concepts/collections/#collection-aliases'>集合别名文档</a>介绍了如何原子更新别名。该操作只覆盖数据库一侧。应用可为每代模型绑定独立别名，让每个请求从头到尾使用同一代配置。小流量切换期间继续向旧集合同步变更，一旦出现下架商品重新可见等问题，切回旧配置并核对日志进度。</p></div>
+<section class="more"><h2>延伸阅读</h2><a href="../news/long-context-summary.html">长对话上下文压缩：如何保留用户改口和关键约束</a><a href="../news/model-switch-eval.html">大模型换版回归评测：如何找出总分上涨时的退步</a><a href="../news/api-relay-december-2026.html">12 月新增 21 家 API 中转站，哪些模型最常一起出现？</a><a href="../news.html#archive">浏览全部文章 →</a></section>
+</article><aside class="toc recommend"><h2>本文目录</h2><a href="#part-1">同为七百六十八维，能直接换查询模型吗？</a><a href="#part-2">从一份能追溯的快照开始</a><a href="#part-3">回填结束后还要等多久？</a><a href="#part-4">切换时让查询端和集合一起走</a></aside></div></main>
+</body></html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>结构化输出怎么校验：从 JSON Schema 到业务规则 | API 排行榜</title>
+<meta name="description" content="报销票据能解析成合法 JSON，金额仍可能相差百倍。用票据抽取示例拆解严格模式、缺失字段、拒绝响应和跨字段校验，明确哪些结果可以入库。">
+<link rel="canonical" href="https://api-rank-lake.vercel.app/news/structured-output-json.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://api-rank-lake.vercel.app/news/structured-output-json.html">
+<meta property="og:title" content="结构化输出怎么校验：从 JSON Schema 到业务规则"><meta property="og:description" content="报销票据能解析成合法 JSON，金额仍可能相差百倍。用票据抽取示例拆解严格模式、缺失字段、拒绝响应和跨字段校验，明确哪些结果可以入库。">
+<link rel="icon" href="../favicon.jpg">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'</script>
+<link rel="stylesheet" href="../assets/journal.css">
+<script defer src="../assets/journal.js"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "结构化输出怎么校验：从 JSON Schema 到业务规则",
+  "description": "报销票据能解析成合法 JSON，金额仍可能相差百倍。用票据抽取示例拆解严格模式、缺失字段、拒绝响应和跨字段校验，明确哪些结果可以入库。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": "https://api-rank-lake.vercel.app/news/structured-output-json.html",
+  "articleSection": "接口实战",
+  "author": {
+    "@type": "Organization",
+    "name": "API 排行榜",
+    "url": "https://api-rank-lake.vercel.app/"
+  }
+}</script>
+</head><body>
+<script src="../assets/notice.js"></script>
+<header class="mast"><nav aria-label="站点导航">
+<a class="brand" href="../index.html"><img src="../favicon.jpg" alt="" width="31" height="31">API排行榜</a>
+<a href="../index.html#ranking">榜单</a><a class="optional" href="../tools.html">实用工具</a><a class="optional" href="../index.html#guide">选站指南</a><a class="secondary" href="../about.html">关于本站</a>
+<a class="active" href="../news.html">新闻与指南</a><button id="theme" aria-label="切换明暗主题">深色</button>
+</nav></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../news.html">新闻与指南</a>　/　接口实战</nav>
+<div class="story"><article>
+<div class="meta"><b>API 排行榜</b><time datetime="2026-12-17">2026-12-17</time>约 4 分钟</div>
+<h1>结构化输出怎么校验：从 JSON Schema 到业务规则</h1><p class="intro">报销票据能解析成合法 JSON，金额仍可能相差百倍。用票据抽取示例拆解严格模式、缺失字段、拒绝响应和跨字段校验，明确哪些结果可以入库。</p>
+<div class="prose"><h2 id="part-1">一张票据上的两个金额</h2><blockquote><p>商品合计 128.00 元，优惠 20.00 元，实付 108.00 元。</p></blockquote><p>报销系统要求按分存储实付金额。抽取程序交回整数 <code>12800</code>，字段齐全，类型也对，报销金额却多了二十元。如果只保留一个金额字段，审核人员还得回到原文，猜测模型究竟选中了哪个数字。</p><p>针对这种只有一项优惠、没有其他费用的票据，可以同时抽取商品合计、优惠和实付金额，给程序留出核算的依据。先约定输入范围，遇到含运费、积分抵扣或多币种结算的票据，转到其他模板处理。否则，一条看似合理的等式会把正常票据也拦下来。</p><h2 id="part-2">第一道检查，约束输出形状</h2><p>下面给出可放入 Responses API 请求的 <code>text.format</code> 对象。选用支持结构化输出的模型，在输入指令里写明金额单位为分，原文未列出的金额填空值，禁止倒推补齐。</p><pre><code>{
+  "type": "json_schema", "name": "receipt", "strict": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "subtotal_fen": {"type": ["integer", "null"]},
+      "discount_fen": {"type": ["integer", "null"]},
+      "paid_fen": {"type": ["integer", "null"]}
+    },
+    "required": ["subtotal_fen", "discount_fen", "paid_fen"],
+    "additionalProperties": false
+  }
+}</code></pre><p>这里把所有键列为必填，同时允许值为 <code>null</code>。票据明确写着“优惠零元”和票据根本没列优惠，审核含义不同。若在反序列化时把空值统一替换为零，后面就失去了区分两者的机会。严格模式支持的关键字范围见 <a href='https://platform.openai.com/docs/guides/structured-outputs'>OpenAI 结构化输出指南</a>。</p><h2 id="part-3">第二道检查，确认拿到的是可用结果</h2><p>接收端先检查整次响应是否完成，再检查消息内容里是否有拒绝项。拒绝信息走独立展示路径，截断的文本保留失败原因。仅对完整的目标正文执行解析和本地模式校验。这样，即使数据来自旧缓存或人工补录，也能经过同一套字段检查。</p><p>常见误判是把普通 JSON 模式当成严格模式。能解析只能证明语法成立，缺键、错键和单位混用还需分别处理。部署前可把请求使用的模式与本地校验器共用一份定义，避免一端改名后另一端仍读取旧键。</p><h2 id="part-4">第三道检查，用反例验证核算逻辑</h2><table><caption>单位为分，三列金额依次取自票面</caption><thead><tr><th>合计</th><th>优惠</th><th>实付</th><th>处理意见</th></tr></thead><tbody><tr><td>12800</td><td>2000</td><td>10800</td><td>等式成立，继续核对原文</td></tr><tr><td>12800</td><td>2000</td><td>12800</td><td>差额异常，标出实付行供复核</td></tr><tr><td>12800</td><td>空值</td><td>10800</td><td>证据不足，禁止自动补优惠</td></tr><tr><td>128</td><td>20</td><td>108</td><td>等式成立，单位错误</td></tr></tbody></table><p>最后一行最值得留下做回归测试。三个数字一起缩小一百倍，减法依旧成立。可从原文中独立定位带“实付”标签的金额，用十进制定点运算换算为分，再与抽取值比较。标签重复、数字模糊或金额不一致时，展示对应原文交给审核人员。复核界面可以并排显示票面原值、换算后的分值和模型抽取值。审核人员修正任一字段后，系统应重新核算整行金额，避免实付改对了，合计与优惠却仍沿用错误单位。通过这一步后再写入报销明细，才能挡住整组金额同时错位的情况。</p></div>
+<section class="more"><h2>延伸阅读</h2><a href="../news/tool-call-roundtrip.html">Responses API 工具调用：多轮配对与并行结果回传</a><a href="../news/responses-migration.html">从 Chat Completions 迁移到 Responses API：字段与多轮会话</a><a href="../news/api-relay-december-2026.html">12 月新增 21 家 API 中转站，哪些模型最常一起出现？</a><a href="../news.html#archive">浏览全部文章 →</a></section>
+</article><aside class="toc recommend"><h2>本文目录</h2><a href="#part-1">一张票据上的两个金额</a><a href="#part-2">第一道检查，约束输出形状</a><a href="#part-3">第二道检查，确认拿到的是可用结果</a><a href="#part-4">第三道检查，用反例验证核算逻辑</a></aside></div></main>
+</body></html>

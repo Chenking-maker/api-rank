@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从 Chat Completions 迁移到 Responses API：字段与多轮会话 | API 排行榜</title>
+<meta name="description" content="用客服工单改写案例梳理新旧接口的字段差异，演示如何保留追问上下文、读取文本与处理空结果，并给出适合灰度上线的回归检查方法。">
+<link rel="canonical" href="https://api-rank-lake.vercel.app/news/responses-migration.html">
+<meta property="og:type" content="article"><meta property="og:url" content="https://api-rank-lake.vercel.app/news/responses-migration.html">
+<meta property="og:title" content="从 Chat Completions 迁移到 Responses API：字段与多轮会话"><meta property="og:description" content="用客服工单改写案例梳理新旧接口的字段差异，演示如何保留追问上下文、读取文本与处理空结果，并给出适合灰度上线的回归检查方法。">
+<link rel="icon" href="../favicon.jpg">
+<script>if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'</script>
+<link rel="stylesheet" href="../assets/journal.css">
+<script defer src="../assets/journal.js"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "从 Chat Completions 迁移到 Responses API：字段与多轮会话",
+  "description": "用客服工单改写案例梳理新旧接口的字段差异，演示如何保留追问上下文、读取文本与处理空结果，并给出适合灰度上线的回归检查方法。",
+  "inLanguage": "zh-CN",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "mainEntityOfPage": "https://api-rank-lake.vercel.app/news/responses-migration.html",
+  "articleSection": "接口实战",
+  "author": {
+    "@type": "Organization",
+    "name": "API 排行榜",
+    "url": "https://api-rank-lake.vercel.app/"
+  }
+}</script>
+</head><body>
+<script src="../assets/notice.js"></script>
+<header class="mast"><nav aria-label="站点导航">
+<a class="brand" href="../index.html"><img src="../favicon.jpg" alt="" width="31" height="31">API排行榜</a>
+<a href="../index.html#ranking">榜单</a><a class="optional" href="../tools.html">实用工具</a><a class="optional" href="../index.html#guide">选站指南</a><a class="secondary" href="../about.html">关于本站</a>
+<a class="active" href="../news.html">新闻与指南</a><button id="theme" aria-label="切换明暗主题">深色</button>
+</nav></header>
+<main class="wrap">
+<nav class="crumb" aria-label="面包屑"><a href="../news.html">新闻与指南</a>　/　接口实战</nav>
+<div class="story"><article>
+<div class="meta"><b>API 排行榜</b><time datetime="2026-12-17">2026-12-17</time>约 4 分钟</div>
+<h1>从 Chat Completions 迁移到 Responses API：字段与多轮会话</h1><p class="intro">用客服工单改写案例梳理新旧接口的字段差异，演示如何保留追问上下文、读取文本与处理空结果，并给出适合灰度上线的回归检查方法。</p>
+<div class="prose"><h2 id="part-1">先让第二轮追问有据可查</h2><p>假设客服工作台有个“润色回复”按钮。坐席先输入“蓝色款缺货，周五到仓，发货日期待定”，看到草稿后又要求“缩成一句，保留日期”。迁移时只验证第一轮，很容易漏掉两个问题。第二轮可能根本看不到原始工单，也可能把到仓日期写成了发货承诺。</p><p>把这段对话保存成回归样例，分别标出事实和约束。事实来自工单，约束来自应用设置，例如不得承诺未确认的发货日期。用户的追问只改变篇幅。按这个逻辑拆分请求，后续就能分清究竟是哪部分信息丢了。</p><h2 id="part-2">把旧代码里的读写位置逐项换掉</h2><table><caption>纯文本改写功能的迁移对照</caption><thead><tr><th>用途</th><th>Chat Completions</th><th>Responses</th></tr></thead><tbody><tr><td>提交对话</td><td><code>messages</code></td><td><code>input</code> 可传字符串或输入项列表</td></tr><tr><td>提供固定规则</td><td>开发者消息</td><td>可单独传入 <code>instructions</code></td></tr><tr><td>读取正文</td><td><code>choices[0].message.content</code></td><td>使用支持该属性的 SDK 读取 <code>output_text</code></td></tr><tr><td>限制生成预算</td><td><code>max_completion_tokens</code></td><td><code>max_output_tokens</code></td></tr></tbody></table><p>下面的 Python 示例使用服务端保存的响应衔接两轮请求。运行前需配置好客户端凭据，并确认工单的数据留存要求允许这种做法。</p><pre><code>from openai import OpenAI
+
+client = OpenAI()
+rules = '只改写工单事实，不承诺未经确认的发货日。'
+
+def draft(text, previous=None):
+    args = {'previous_response_id': previous} if previous else {}
+    r = client.responses.create(
+        model='gpt-4.1-mini', instructions=rules,
+        input=text, store=True, **args)
+    if r.status != 'completed' or not r.output_text.strip():
+        raise ValueError((r.id, r.status))
+    return r
+
+first = draft('蓝色款缺货，周五到仓，发货日期待定。')
+second = draft('缩成一句，保留日期。', first.id)
+print(second.output_text)</code></pre><p>注意两次调用都传了固定规则。使用 <code>previous_response_id</code> 时，上轮的 <code>instructions</code> 不会自动沿用。若应用自行维护历史，可在下一轮输入里依次放入原始消息、上一轮输出项和本轮追问。已经通过响应编号关联的历史无须再完整拼接一次。</p><h2 id="part-3">收到空白草稿，先看输出项</h2><p>常见误判是把输出数组的第一项当成最终消息。数组里可能先出现推理项或函数调用。直接使用 HTTP 时，应遍历消息的内容块，按顺序收集类型为 <code>output_text</code> 的正文。遇到拒绝内容要有单独提示，遇到工具请求则交给相应流程。示例仅允许有正文的已完成响应进入预览，真实工作台还需把这些分支展示给坐席。</p><p>上线前再加一条分支测试。让两名坐席从同一份草稿分别生成短信和邮件，确认两个请求都引用原稿编号，且各自的下一次修改只沿用自己的版本。若把最新编号存在客户维度，一位坐席的修改就可能悄悄覆盖另一位的上下文。</p><p>灰度期间按工单分配接口，让同一工单的追问走同一条路径。需要切回旧接口时，用工单原文、坐席确认的最近一版草稿和当前追问重建消息列表。旧接口无法凭新接口的响应编号还原对话。</p><p>验收时逐项检查是否保留周五、是否明确到仓、是否擅自承诺发货。逐字比对新旧文案会把正常的措辞变化算成故障。更多字段与状态管理选择见 OpenAI 的<a href='https://platform.openai.com/docs/guides/migrate-to-responses'>迁移指南</a>和<a href='https://platform.openai.com/docs/guides/conversation-state'>会话状态说明</a>。</p></div>
+<section class="more"><h2>延伸阅读</h2><a href="../news/sse-stream-interrupt.html">SSE 流式输出中途断开：定位丢失的结束事件</a><a href="../news/structured-output-json.html">结构化输出怎么校验：从 JSON Schema 到业务规则</a><a href="../news/api-relay-december-2026.html">12 月新增 21 家 API 中转站，哪些模型最常一起出现？</a><a href="../news.html#archive">浏览全部文章 →</a></section>
+</article><aside class="toc recommend"><h2>本文目录</h2><a href="#part-1">先让第二轮追问有据可查</a><a href="#part-2">把旧代码里的读写位置逐项换掉</a><a href="#part-3">收到空白草稿，先看输出项</a></aside></div></main>
+</body></html>

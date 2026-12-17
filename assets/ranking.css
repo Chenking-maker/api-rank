@@ -1,0 +1,144 @@
+/* 两页榜单共用，配色仅作用于导航、概览和榜单。 */
+:is(.navbar, .hero, #ranking) {
+    --text-primary: #102442;
+    --text-secondary: #475b75;
+    --text-muted: #596c85;
+    --accent: #164bc8;
+    --accent-light: var(--accent);
+    --bg-card: #fff;
+    --bg-hover: #edf3ff;
+    --border: #dbe3ef;
+    color: var(--text-primary);
+}
+[data-theme="dark"] :is(.navbar, .hero, #ranking) {
+    --text-primary: #edf3ff;
+    --text-secondary: #bdcce1;
+    --text-muted: #a2b5ce;
+    --accent: #95baff;
+    --bg-card: #101e33;
+    --bg-hover: #1b304e;
+    --border: #30425b;
+    color-scheme: dark;
+}
+:is(.navbar, .hero, #ranking, .section-modal) :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    scroll-margin-block: 96px;
+}
+.navbar { background: var(--bg-card); border-bottom: 1px solid var(--border); box-shadow: none; }
+.navbar .nav-links { gap: 4px; }
+.navbar .nav-links a { padding: 9px 10px; white-space: nowrap; }
+.navbar .nav-links a.active { color: var(--accent); background: var(--bg-hover); }
+.navbar .logo-icon, .hero .btn-primary, #ranking .btn-primary, #ranking .filter-tab.active {
+    color: white;
+    background: #164bc8;
+    border-color: #164bc8;
+    border-radius: 6px;
+    box-shadow: none;
+}
+.hero .btn-primary:hover, #ranking .btn-primary:hover { background: #103aa1; }
+.hero { padding: 110px 0 36px; }
+.hero .hero-grid { gap: 36px; }
+.hero h1 { font-size: clamp(34px, 4vw, 56px); line-height: 1.18; letter-spacing: -.035em; }
+.hero .gradient-text { color: var(--accent); background: none; -webkit-text-fill-color: currentColor; }
+.hero .hero-badge, .hero .hero-stat { padding: 0; border: 0; background: none; color: var(--text-secondary); }
+.hero .hero-stats-card { padding: 22px; border-radius: 0; border-width: 2px 0 1px; border-top-color: var(--accent); box-shadow: none; }
+.hero .hero-stat .number { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+#ranking, #guide { scroll-margin-top: 80px; }
+#ranking { padding-block: 28px 56px; }
+#ranking.full-ranking { padding-top: 112px; }
+#ranking .section-header, #ranking .section-title { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+#ranking .section-header { justify-content: space-between; margin-bottom: 16px; }
+#ranking .section-title { font-size: 25px; line-height: 1.4; text-align: left; margin: 0; }
+#ranking .section-title::before, #ranking .rank-card::before { display: none; }
+#sectionDate, #ranking #sectionCount { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
+#ranking :is(.creative-tools-btn, .score-info-btn) { background: none; border: none; color: var(--accent); padding: 6px; margin: 0; box-shadow: none; cursor: pointer; }
+#ranking .search-input { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; height: 44px; color: var(--text-primary); padding: 0 68px 0 14px; }
+#ranking .search-input:focus { border-color: var(--accent); box-shadow: none; }
+#ranking .clear-search-btn { width: 34px; height: 34px; right: 5px; align-items: center; justify-content: center; color: var(--text-primary); }
+#searchInput:not(:placeholder-shown) ~ .search-kbd { display: none; }
+#ranking .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-start; margin: 0 0 12px; padding: 0; overflow: visible; }
+#ranking .filter-tab:not(.active) { background: transparent; color: var(--text-secondary); border-color: transparent; border-radius: 6px; }
+#ranking .filter-tab { min-height: 38px; padding: 7px 15px; font-size: 14px; font-weight: 600; }
+#ranking .filter-tab:not(.active):hover { background: var(--bg-hover); color: var(--accent); }
+#searchResultInfo { overflow-wrap: anywhere; color: var(--text-secondary); }
+#ranking .last-update { color: var(--text-muted); margin: 0 0 10px; }
+#rankingList { display: block; border-top: 2px solid var(--text-primary); }
+#rankingList .rank-card {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 128px;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--bg-card);
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+    transition: background-color .15s;
+}
+#rankingList .rank-card:is(:hover, :focus-within) { background: var(--bg-hover); }
+#rankingList .rank-card.dead { display: none; }
+#rankingList .rank-number {
+    position: static;
+    align-self: start;
+    width: auto;
+    height: auto;
+    padding: 4px 0;
+    background: none;
+    color: var(--text-muted);
+    font: 600 16px/1.5 'JetBrains Mono', monospace;
+    transform: none;
+}
+#rankingList :is(.top-1, .top-2, .top-3) .rank-number { background: #164bc8; color: white; border-radius: 4px; }
+#rankingList .rank-info { min-width: 0; gap: 6px; overflow-wrap: anywhere; }
+#rankingList .rank-info-top { flex-wrap: wrap; gap: 6px; }
+#rankingList .rank-name { white-space: normal; color: var(--text-primary); font-size: 18px; }
+#rankingList .like-btn { opacity: 1; min-height: 28px; }
+#rankingList .rank-tags { margin-left: 4px; flex-wrap: wrap; }
+#rankingList .tag:not(.tag-official) { color: var(--text-secondary); background: transparent; border: 1px solid var(--border); border-radius: 4px; }
+#rankingList .rank-desc { display: block; max-height: none; color: var(--text-secondary); line-height: 1.65; }
+#rankingList .rank-metrics { gap: 5px 22px; margin: 0; }
+#rankingList .metric { flex-direction: row; align-items: baseline; gap: 6px; }
+#rankingList .metric-label { font-size: 12px; }
+#rankingList .metric-value { color: var(--text-primary); font-size: 13px; }
+#rankingList .rank-action { flex-direction: column; align-items: flex-end; gap: 10px; margin: 0; padding: 0; border: 0; }
+#rankingList .rank-score { color: var(--accent); font-size: 25px; font-variant-numeric: tabular-nums; }
+#rankingList .rank-score small { color: var(--text-muted); font-size: 12px; }
+#rankingList .btn-primary { padding: 9px 14px; font-size: 14px; min-height: 40px; }
+@media (max-width: 1050px) {
+    .navbar .nav-badge { display: none; }
+    .navbar .nav-links a { padding-inline: 5px; font-size: 13px; }
+    .navbar .container { gap: 12px; }
+    .navbar .logo { flex-shrink: 0; }
+    .navbar .nav-links:not(.mobile-open) { overflow-x: auto; }
+}
+@media (max-width: 768px) {
+    .navbar .nav-links.mobile-open { background: var(--bg-card); overflow-y: auto; max-height: calc(100dvh - 64px); }
+    .navbar .nav-links.mobile-open li.hide-m { display: block; }
+    .navbar .nav-links.mobile-open a { font-size: 16px; min-height: 44px; }
+    .hero { padding: 92px 0 20px; }
+    .hero .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .hero .hero-stats-card { padding: 16px; }
+    #ranking.full-ranking { padding-top: 90px; }
+    #ranking .section-title { font-size: 21px; gap: 6px; }
+    #ranking .search-box { width: 100% !important; max-width: none !important; }
+    #ranking .search-input { font-size: 16px; padding-right: 44px; }
+    #ranking .search-kbd { display: none; }
+    #ranking .filter-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+    #ranking .filter-tab { padding: 6px 0; min-height: 42px; font-size: 13px; }
+    #rankingList .rank-card { grid-template-columns: 42px minmax(0, 1fr); gap: 12px 8px; padding: 15px 8px; }
+    #rankingList .rank-number { font-size: 14px; }
+    #rankingList .rank-info-top { align-items: center; flex-direction: row; }
+    #rankingList .rank-tags { margin: 0; width: 100%; }
+    #rankingList .rank-desc { font-size: 13px; }
+    #rankingList .rank-metrics { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+    #rankingList .rank-action { grid-column: 2; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    #rankingList .rank-action .btn { width: auto; flex: none; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    :is(.navbar, .hero, #ranking) * { animation: none !important; transition: none !important; }
+}
