@@ -3,9 +3,8 @@
     const groups = [
         ['榜单', [['排行榜', 'index.html#ranking'], ['全部站点', 'all-stations.html'], ['失效站点', 'dead-sites.html']]],
         ['选站', [['快速选站', 'index.html#finderModal'], ['选站指南', 'index.html#guide'], ['提交收录', 'index.html#submitModal']]],
-        ['AI工具', [['实用工具', 'tools.html'], ['反推提示词', 'img-prompt.html'], ['绘图与视频', 'creative-tools.html'], ['第三方服务', 'tools.html#services']]],
-        ['新闻与指南', [['新闻与指南', 'news.html'], ['文章列表', 'news.html#archive']]],
-        ['更多', [['关于本站', 'about.html'], ['GitHub 仓库', 'https://github.com/Chenking-maker/api-rank']]]
+        ['AI工具', [['实用工具', 'tools.html'], ['AI 团队', 'ai-team.html'], ['反推提示词', 'img-prompt.html'], ['绘图与视频', 'creative-tools.html'], ['第三方服务', 'tools.html#services']]],
+        ['新闻与指南', [['新闻与指南', 'news.html'], ['文章列表', 'news.html#archive']]]
     ];
     const icons = [
         'M4 20v-8h5v8M9 20V4h6v16m0-12h5v12M2 20h20',
@@ -41,6 +40,9 @@
         const list = bar.querySelector('#sn-groups');
         const menu = bar.querySelector('.sn-menu');
         const toggle = bar.querySelector('.sn-theme');
+        toggle.insertAdjacentHTML('beforebegin', `
+            <a class="sn-direct" href="${new URL('about.html', root)}" aria-label="关于本站" title="关于本站" ${path === 'about' ? 'aria-current="page"' : ''}>${icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6M12 7v.3')}<span>关于本站</span></a>
+            <a class="sn-direct" href="https://github.com/Chenking-maker/api-rank" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库" title="GitHub 仓库"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.71 1.23 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.5v2.17c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></a>`);
         const html = document.documentElement;
         try { if (localStorage.getItem('theme') === 'dark') html.dataset.theme = 'dark'; } catch {}
         toggle.onclick = () => {

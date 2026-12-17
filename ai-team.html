@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AI 团队 · API排行榜</title>
+<link rel="stylesheet" href="assets/site-nav.css">
+<script defer src="assets/site-nav.js"></script>
+<script defer src="assets/ai-team.js"></script>
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:var(--ui-ink); font:14px/1.6 var(--ui-font) }
+main { max-width:1000px; margin:28px auto; padding:0 16px }
+h1,h2,p,pre { margin:0 }
+h1 { font-size:26px }
+h2 { font-size:17px }
+p,small { color:var(--ui-muted); overflow-wrap:anywhere }
+header,article,footer { background:var(--ui-panel); border:1px solid var(--ui-line); border-radius:18px; padding:20px; margin:14px 0 }
+header,footer { background:var(--ui-tint) }
+.row,footer { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.row strong,footer span { margin-right:auto; color:var(--ui-link) }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:12px 0 }
+label { display:block; min-width:0 }
+main :is(input,textarea,select,button) { font:inherit; color:inherit; background:var(--ui-panel); border:1px solid var(--ui-line); border-radius:10px; padding:8px 12px }
+main :is(input:not([type=checkbox]),textarea,select) { display:block; width:100%; margin-top:5px }
+textarea { resize:vertical }
+main button { cursor:pointer; color:var(--ui-link); font-weight:600 }
+main button:hover { border-color:var(--ui-blue) }
+main :focus-visible { outline:2px solid var(--ui-link) }
+main button:disabled { opacity:.5; cursor:default }
+#run { background:#246ba9; color:white }
+#add { margin-left:auto }
+small { display:block; font-size:13px; margin:6px 0 12px }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; background:var(--ui-tint); padding:12px; border-radius:10px; margin-top:10px }
+pre:empty { display:none }
+footer { position:sticky; bottom:8px; box-shadow:var(--ui-shadow) }
+@media(max-width:650px){ .grid { grid-template-columns:100% } header,article,footer { padding:12px } main { margin:12px auto; padding:0 10px } main input,main textarea,main select { font-size:16px } }
+</style>
+</head>
+<body>
+<nav data-site-nav></nav>
+<main>
+<header>
+<h1>AI 团队</h1>
+<p>按成员顺序执行。每位成员都会收到原始任务和此前的全部产出，请确认这些内容可以跨平台共享。</p>
+<textarea id="task" rows="3" aria-label="团队任务" required placeholder="描述任务、约束和最终交付格式…"></textarea>
+</header>
+<div class="row"><h2>协作顺序</h2><button id="add" disabled>＋ 添加成员</button></div>
+<p>选择已注册的平台，按平台文档填写 OpenAI 兼容地址（需支持浏览器跨域）。Key 仅保留在当前页面内存中，更改站点或地址会清空。</p>
+<div id="members"></div>
+<footer><span id="progress" role="status">正在加载站点…</span><button id="stop" disabled>停止</button><button id="run" disabled>开始协作</button></footer>
+<template>
+<article>
+<div class="row"><h2></h2><strong role="status">待执行</strong><button class="copy" hidden>复制结果</button><button class="remove">移除</button></div>
+<div class="grid">
+<label>已注册站点<select required><option value="">请选择站点</option></select></label>
+<label>API Base URL<input type="url" placeholder="https://api.example.com/v1" required autocomplete="off"></label>
+<label>模型<input class="model" placeholder="平台提供的模型 ID" required></label>
+<label>API Key<input type="password" autocomplete="off" required spellcheck="false"></label>
+</div>
+<label>分工<input class="role" required placeholder="例如：复核前序结论，整理为最终报告"></label>
+<label><input type="checkbox" required disabled> 已核对平台与请求地址</label>
+<small>请先选择站点并填写 HTTPS 地址</small>
+<pre></pre>
+</article>
+</template>
+</main>
+</body>
+</html>

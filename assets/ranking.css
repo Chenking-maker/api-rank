@@ -64,34 +64,27 @@ body :is(.hero, #ranking, .section-modal, .rank-dialog, .modal) {
     filter: blur(24px); pointer-events: none;
 }
 .hero .hero-stats-card {
-    --glint: #ffffffeb;
-    --surface: #ffffff42;
-    padding: clamp(20px, 2.3vw, 32px); overflow: hidden; isolation: isolate;
-    border-radius: 18px; border: 1px solid var(--glint);
-    background: linear-gradient(125deg, #ffffffd9, #f1f8ff55 62%, #c9e3ff66);
-    backdrop-filter: blur(20px) saturate(135%);
-    box-shadow: inset 0 1px 1px var(--glint), inset 0 -2px 8px #ffffff42, 0 16px 44px #184ea51a, 0 0 0 1px #6098e522;
+    position: relative; padding: clamp(20px, 2.3vw, 32px); overflow: hidden; isolation: isolate;
+    border-radius: 18px; border: 1px solid var(--ui-line);
+    background: var(--ui-tint); backdrop-filter: none; box-shadow: none;
 }
-[data-theme=dark] .hero .hero-stats-card {
-    --glint: #bddfff55;
-    --surface: #091c3b55;
-    background: linear-gradient(125deg, #10213bea, #102b5899 64%, #13418380);
-    box-shadow: inset 0 1px 1px #d0edff44, inset 0 -2px 10px #81bbff14, 0 16px 44px #0003;
-}
-.hero-stats-card::after {
+.hero .hero-stats-card::after {
     content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: repeating-radial-gradient(ellipse 110% 92% at 110% 120%, transparent 0 15px, var(--glint) 16px, transparent 17px);
-    mask-image: linear-gradient(110deg, transparent 30%, #0009);
+    background: url('overview.svg') right top / min(54%, 270px) auto no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .hero .hero-stats-card::after { animation: wave-in .55s ease-out }
+    @keyframes wave-in { from { opacity: 0; transform: translateX(16px) } }
 }
 .hero .hero-card-title { font-size: 17px; color: var(--ui-ink); margin-bottom: 16px; }
 .hero .hero-card-title::before { content: none; }
 .hero .hero-card-title::after { content: ''; margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 5px #10b98120; }
 .hero .hero-stats { gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .hero .hero-stat {
-    padding: 14px 18px; border-radius: 13px; border: 1px solid var(--glint);
-    background: var(--surface); backdrop-filter: blur(6px); transform: none;
+    padding: 14px 18px; border-radius: 13px; border: 1px solid var(--ui-line);
+    background: var(--ui-panel); backdrop-filter: none; transform: none;
 }
-.hero .hero-stat:has(a):hover { background: color-mix(in srgb, var(--ui-panel) 60%, transparent); }
+.hero .hero-stat:has(a):hover { border-color: var(--ui-blue); background: var(--ui-panel); }
 .hero .hero-stat .number { color: var(--ui-ink); font: 700 clamp(26px, 2.7vw, 36px)/1.18 var(--ui-font); font-variant-numeric: tabular-nums; }
 .hero .hero-stat .label { color: var(--ui-muted); font-size: 13px; }
 .hero #validCount { color: var(--ui-link); }
