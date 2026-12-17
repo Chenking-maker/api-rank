@@ -6,10 +6,10 @@
     const {sin, cos, PI} = Math;
     let paused = reduced.matches, visible = true, frame, last = 0, time = 0;
     let x = 0, y = 0, tx = 0, ty = 0;
-    const dust = Array.from({length:1500}, () => [Math.random()*PI*2, Math.random(), Math.random()]);
+    const dust = Array.from({length:520}, () => [Math.random()*PI*2, Math.random(), Math.random()]);
     function draw() {
         const w = canvas.clientWidth, h = canvas.clientHeight, mobile = w <= 760;
-        const scale = Math.min(devicePixelRatio, mobile ? 1.5 : 2);
+        const scale = Math.min(devicePixelRatio, mobile ? 1 : 1.25);
         if (canvas.width !== Math.round(w*scale) || canvas.height !== Math.round(h*scale)) {
             canvas.width = Math.round(w*scale);
             canvas.height = Math.round(h*scale);
@@ -27,7 +27,7 @@
         gradient.addColorStop(.7,dark?'#bdefff':'#39baff');
         gradient.addColorStop(1,dark?'#887aff':'#5945e4');
         ctx.strokeStyle = ctx.fillStyle = gradient;
-        const n = mobile ? 110 : 192;
+        const n = mobile ? 55 : 96;
         // Project rippling latitudes through a second, twisting axis.
         for (let i=0;i<n;i++) {
             const u = PI*(i+.5)/n, a = cos(u), b = sin(u);
@@ -59,7 +59,7 @@
     }
     function tick(now) {
         const delta = now-last;
-        if (delta >= (canvas.clientWidth <= 760 ? 48 : 32)) {
+        if (delta >= (canvas.clientWidth <= 760 ? 66 : 48)) {
             last = now;
             time += Math.min(delta,80)*.00055;
             x += (tx-x)*.09;
@@ -71,9 +71,16 @@
     function update() {
         cancelAnimationFrame(frame);
         motion.textContent = paused ? '播放' : '暂停';
+        if (scrolling || !visible || document.hidden) return;
         draw();
-        if (!paused && visible && !document.hidden) frame = requestAnimationFrame(tick);
+        if (!paused) frame = requestAnimationFrame(tick);
     }
+    let scrolling;
+    window.addEventListener('scroll', () => {
+        cancelAnimationFrame(frame);
+        clearTimeout(scrolling);
+        scrolling = setTimeout(() => { scrolling = null; update(); }, 160);
+    }, {passive:true});
     function point(event) {
         tx = 2*event.offsetX/canvas.clientWidth-1;
         ty = 2*event.offsetY/canvas.clientHeight-1;

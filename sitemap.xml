@@ -216,4 +216,11 @@
   <url><loc>https://api-rank-lake.vercel.app/stations/zaotu-vip.html</loc></url>
   <url><loc>https://api-rank-lake.vercel.app/stations/zhizengzeng-com.html</loc></url>
   <url><loc>https://api-rank-lake.vercel.app/stations/zivv-pro.html</loc></url>
+  <url><loc>https://api-rank-lake.vercel.app/arena.html</loc></url>
+  <url><loc>https://api-rank-lake.vercel.app/calculator.html</loc></url>
+  <url><loc>https://api-rank-lake.vercel.app/status.html</loc></url>
+  <url><loc>https://api-rank-lake.vercel.app/gpt.html</loc></url>
+  <url><loc>https://api-rank-lake.vercel.app/claude.html</loc></url>
+  <url><loc>https://api-rank-lake.vercel.app/gemini.html</loc></url>
+  <url><loc>https://api-rank-lake.vercel.app/deepseek.html</loc></url>
 </urlset>

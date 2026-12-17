@@ -27,7 +27,8 @@ const ChatAPI = (() => {
             reason = '未收到非空文本，请检查模型、输出限制与接口格式';
             const text = data?.choices?.[0]?.message?.content;
             if (data?.error || typeof text !== 'string' || !text.trim()) throw new Error();
-            return text.replaceAll(key, '[已隐藏]');
+            const answer = text.replaceAll(key, '[已隐藏]');
+            return arguments[4] ? {answer, tokens:data.usage?.total_tokens} : answer;
         } catch { throw new Error(reason); }
     }
 
@@ -76,5 +77,5 @@ const ChatAPI = (() => {
         invalidate();
         return { read, busy: () => !!pending, clear() { key.value = ''; invalidate(); } };
     }
-    return { send, connect };
+    return { send, connect, endpoint };
 })();
