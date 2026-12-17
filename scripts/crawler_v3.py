@@ -248,7 +248,7 @@ class SmartCrawler:
             json.dump(site_status, f, ensure_ascii=False, indent=2)
         with open(CACHE_FILE, 'w', encoding='utf-8') as f:
             json.dump(self.check_cache, f, ensure_ascii=False, indent=2)
-        self._generate_dead_sites_html()
+        # 复检页直接读取 JSON，避免旧模板覆盖交互页面。
 
     def _generate_dead_sites_html(self):
         all_dead = []
@@ -403,7 +403,7 @@ class SmartCrawler:
         print(f"\n  检测完成: {alive_count} 正常, {dead_count} 失效")
 
         # 自动更新 index.html 中的失效站点标记
-        self._update_html_dead_sites()
+        # 排行榜按最新复检结果筛选，不把历史异常写死到卡片。
 
     def _update_html_dead_sites(self):
         """将失效站点在 index.html 中标记为失效状态"""

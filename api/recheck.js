@@ -4,8 +4,14 @@ const { BlockList } = require('node:net');
 const history = require('../data/dead_sites.json');
 const cache = require('../data/daily_check_cache.json');
 
-const domains = new Set(history.filter(s => !cache[s.domain]?.alive).map(s => s.domain));
-for (const [domain, record] of Object.entries(cache)) if (!record.alive) domains.add(domain);
+const domains = new Map();
+for (const [domain, record] of Object.entries(cache)) if (!record.alive) domains.set(domain, domain);
+for (const site of history) {
+  if (cache[site.domain]?.alive || !site.domain) continue;
+  const host = new URL(site.url).hostname;
+  domains.set(site.domain, host);
+  domains.set(host, host);
+}
 
 // 只连接已解析并校验的公网 IPv4，证书仍按原域名验证。
 const excluded = new BlockList();
@@ -29,6 +35,14 @@ async function check(domain, signal) {
       }, resolve).on('error', reject);
     });
     const { statusCode, headers } = response;
+    if (statusCode === 200 && /^text\/html\b/i.test(headers['content-type'])) {
+      let sample = '';
+      for await (const chunk of response) {
+        sample += chunk.toString('utf8');
+        if (sample.length >= 8192) break;
+      }
+      return { status: statusCode, readable: /<(?:html|head|body|title)\b/i.test(sample) };
+    }
     response.destroy();
     if (![301, 302, 303, 307, 308].includes(statusCode) || !headers.location) return statusCode;
     const next = new URL(headers.location, url);
@@ -44,9 +58,9 @@ module.exports = async (req, res) => {
   if (!domains.has(domain)) return res.status(400).json({ status: 0 });
   const signal = AbortSignal.timeout(5000);
   const status = await Promise.race([
-    check(domain, signal).catch(() => 0),
+    check(domains.get(domain), signal).catch(() => 0),
     new Promise(resolve => signal.addEventListener('abort', () => resolve(0), { once: true }))
   ]);
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30');
-  return res.json({ status });
+  return res.json(typeof status === 'number' ? { status, readable: false } : status);
 };
