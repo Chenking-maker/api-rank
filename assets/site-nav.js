@@ -1,8 +1,13 @@
 (() => {
     const root = new URL('../', document.currentScript.src);
+    function redirectSubmission() {
+        if (location.hash === '#submitModal') location.replace(new URL('submit.html', root));
+    }
+    redirectSubmission();
+    window.addEventListener('hashchange', redirectSubmission);
     const groups = [
         ['榜单', [['排行榜', 'index.html#ranking'], ['全部站点', 'all-stations.html'], ['站点复检', 'dead-sites.html']]],
-        ['选站', [['快速选站', 'index.html#finderModal'], ['选站指南', 'index.html#guide'], ['提交收录', 'index.html#submitModal']]],
+        ['选站', [['快速选站', 'index.html#finderModal'], ['选站指南', 'index.html#guide'], ['提交收录', 'submit.html']]],
         ['AI工具', [['实用工具', 'tools.html'], ['测速状态地图', 'status.html'], ['AI 团队', 'ai-team.html'], ['GPT-6.3 Astra', 'astra.html'], ['反推提示词', 'img-prompt.html'], ['绘图与视频', 'creative-tools.html']]],
         ['新闻与指南', [['新闻与指南', 'news.html'], ['文章列表', 'news.html#archive']]]
     ];
@@ -88,7 +93,7 @@
                 link.onclick = event => {
                     close();
                     const id = link.hash.slice(1);
-                    if (['finderModal', 'submitModal'].includes(id) && document.getElementById(id) && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+                    if (id === 'finderModal' && document.getElementById(id) && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
                         event.preventDefault();
                         (menu.offsetWidth ? menu : group.firstElementChild).focus();
                         window.openSectionModal(id);

@@ -56,7 +56,7 @@
             const { key, star, box } = record;
             const saved = favorites.has(key);
             star.setAttribute('aria-pressed', saved);
-            star.textContent = saved ? '已收藏' : '收藏';
+            star.lastChild.textContent = saved ? '已收藏' : '收藏';
             box.checked = selected.has(key);
             box.disabled = !box.checked && selected.size >= 4;
             const position = recent.indexOf(key);
@@ -112,6 +112,46 @@
         dialog.showModal();
     };
 
+    const paths = {
+        bookmark: 'M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z',
+        compare: 'M4 5h10l-3-3m3 3-3 3M20 19H10l3 3m-3-3 3-3M4 10v9h2m14-5V5h-2',
+        detail: 'M5 3h10l4 4v14H5ZM14 3v5h5M9 12h6m-6 4h4',
+        arrow: 'M6 18 18 6M7 6h11v11',
+        down: 'm6 9 6 6 6-6',
+        guide: 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M6 9l2 .3M6 13l2 .3M16 9.3l2-.3M16 13.3l2-.3'
+    };
+    function icon(id) {
+        return `<svg class="rank-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[id]}"/></svg>`;
+    }
+
+    function layoutCard(card, site, link) {
+        const top = card.querySelector('.rank-info-top');
+        top.prepend(card.querySelector('.rank-number'));
+        top.append(card.querySelector('.rank-score'));
+        const tags = top.querySelector('.rank-tags');
+        top.after(tags);
+        tags.querySelectorAll('.tag').forEach(tag => {
+            tag.textContent = tag.textContent.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '');
+        });
+        const desc = card.querySelector('.rank-desc');
+        const summary = desc.textContent.trim().replace(/(?:…|\.{3})+$/, '');
+        if (site.description?.startsWith(summary)) desc.textContent = site.description;
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'rank-more';
+        more.setAttribute('aria-expanded', 'false');
+        more.innerHTML = `展开${icon('down')}`;
+        more.onclick = () => {
+            const expanded = card.classList.toggle('show-description');
+            more.setAttribute('aria-expanded', expanded);
+            more.firstChild.data = expanded ? '收起' : '展开';
+        };
+        tags.append(more);
+        link.innerHTML = `立即访问${icon('arrow')}`;
+        link.rel = 'noopener noreferrer sponsored';
+        card.classList.add('rank-ready');
+    }
+
     function enhance(card, sites) {
         if (records.has(card)) return;
         const link = card.querySelector('.rank-action a.btn-primary');
@@ -123,18 +163,20 @@
         const key = site.domain || link.hostname;
         const actions = document.createElement('div');
         actions.className = 'rank-choices';
-        actions.innerHTML = '<button type="button"></button><label><input type="checkbox">对比</label>';
+        layoutCard(card, site, link);
+        actions.innerHTML = `<button type="button">${icon('bookmark')}<span>收藏</span></button>
+            <label><input type="checkbox">${icon('compare')}对比</label>`;
         if (site.domain) {
             const detail = document.createElement('a');
             const slug = site.domain.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
             detail.href = `stations/${slug}.html`;
-            detail.textContent = '详情';
-            actions.prepend(detail);
+            detail.innerHTML = `${icon('detail')}详情`;
+            actions.append(detail);
         }
         link.before(actions);
         const star = actions.querySelector('button');
         const box = actions.querySelector('input');
-        const record = { key, name, site, star, box, url: link.href, tags: card.dataset.tags,
+        const record = { key, name, site, star, box, get url() { return link.getAttribute('href'); }, tags: card.dataset.tags,
             score: card.querySelector('.rank-score')?.textContent.trim() };
         records.set(card, record);
         star.onclick = () => {
@@ -152,6 +194,43 @@
         link.addEventListener('auxclick', event => { if (event.button === 1) visit(key); });
     }
 
+    function setupGuide() {
+        const trigger = document.createElement('button');
+        trigger.className = 'rank-guide-toggle';
+        trigger.innerHTML = `${icon('guide')}注册指南`;
+        trigger.setAttribute('aria-haspopup', 'dialog');
+        const guide = document.createElement('dialog');
+        guide.className = 'rank-dialog rank-guide';
+        guide.setAttribute('aria-labelledby', 'guide-title');
+        guide.innerHTML = `<header><h2 id="guide-title">${icon('guide')} 注册指南</h2><button>收起</button></header>
+            <label for="guide-site">01　选择站点</label>
+            <select id="guide-site"></select>
+            <h3>02　在站点完成注册</h3>
+            <p>核对域名，打开新标签页后选择注册，按提示验证邮箱或手机号。部分入口为推广链接，本站可能获得奖励。</p>
+            <a target="_blank" rel="noopener noreferrer sponsored">前往访问 <span></span>${icon('arrow')}</a>
+            <h3>03　配置并测试</h3>
+            <p>登录后查看额度与计费规则，在控制台创建 API 密钥。按站点文档把接口地址、密钥和模型名填入客户端，先发一条短消息测试。请勿分享密钥。</p>`;
+        document.body.append(trigger, guide);
+        const select = guide.querySelector('select');
+        const go = guide.querySelector('a');
+        guide.querySelector('button').onclick = () => guide.close();
+        trigger.onclick = () => {
+            const choices = [...list.querySelectorAll('.rank-ready:not(.dead):not([hidden])')].map(card => records.get(card));
+            select.replaceChildren(new Option(choices.length ? '请选择当前榜单中的站点' : '暂无站点，请先调整筛选', ''));
+            choices.forEach((r, i) => select.add(new Option(r.name, i)));
+            select.onchange = () => {
+                const record = choices[select.value];
+                go.hidden = !record;
+                if (!record) return go.removeAttribute('href');
+                go.setAttribute('href', record.url);
+                go.querySelector('span').textContent = go.hostname;
+                go.onclick = () => visit(record.key);
+            };
+            select.onchange();
+            guide.showModal();
+        };
+    }
+
     async function init() {
         let sites = [];
         try {
@@ -163,6 +242,7 @@
             refresh();
         }
         sync();
+        setupGuide();
         new MutationObserver(sync).observe(list, { childList: true });
     }
     init();

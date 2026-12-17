@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>提交中转站收录 · API Rank</title>
+    <link rel="icon" href="assets/rank-mark.svg">
+    <link rel="stylesheet" href="assets/site-nav.css">
+    <link rel="stylesheet" href="assets/submission.css">
+    <script defer src="assets/site-nav.js"></script>
+    <script defer src="assets/submission.js"></script>
+</head>
+<body>
+    <nav data-site-nav></nav>
+    <canvas id="threads" aria-hidden="true"></canvas>
+    <main>
+        <header>
+            <div class="row"><small>API RANK　/　SUBMISSIONS</small><button id="motion" type="button">暂停动效</button></div>
+            <h1>提交中转站收录</h1>
+            <p>填写公开资料，在 GitHub 创建 Pull Request（PR）后交由维护者审核。</p>
+        </header>
+        <div class="workspace">
+            <form autocomplete="off" id="application">
+                <label for="station">站点名称</label>
+                <input id="station" required maxlength="36" placeholder="填写官网展示的名称">
+                <label for="website">官网根地址</label>
+                <input id="website" required inputmode="url" autocapitalize="none" spellcheck="false" maxlength="260" placeholder="https://example.com" aria-describedby="status">
+                <p id="status" role="status">可直接输入域名，默认使用 HTTPS。</p>
+                <label for="description">服务简介 <span>选填 · 最多 120 字</span></label>
+                <textarea id="description" rows="2" maxlength="120" placeholder="例如：支持 Claude、Gemini，按用量计费。"></textarea>
+                <p class="notice">资料会写入 GitHub 链接和浏览历史。请勿填写密钥、密码、联系方式或邀请链接。</p>
+                <button id="next" type="submit" disabled>前往 GitHub 预填申请 <span aria-hidden="true">↗</span></button>
+                <p id="feedback" role="status"></p>
+            </form>
+            <aside>
+                <div class="row"><h2>公开内容预览</h2><button type="button" id="copy" disabled>复制 JSON</button></div>
+                <code id="filename"></code>
+                <pre id="preview"></pre>
+                <h2>在 GitHub 完成申请</h2>
+                <ol>
+                    <li>登录 GitHub，按提示 Fork 仓库。若预填丢失，请按上方路径新建文件并粘贴 JSON。</li>
+                    <li>核对内容，点击 <b>Commit changes</b>，选择创建新分支并提交更改。</li>
+                    <li>目标分支选 api-rank 的 master，点击 <b>Create pull request</b>，填写标题并确认创建。</li>
+                </ol>
+                <p>建议标题：<strong id="suggestion">收录申请：站名</strong></p>
+                <a href="https://github.com/Chenking-maker/api-rank/pulls" target="_blank" rel="noopener noreferrer">查看 GitHub PR 列表 ↗</a>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>
