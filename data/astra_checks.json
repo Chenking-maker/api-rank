@@ -1,0 +1,914 @@
+{
+  "date": "2026-12-17",
+  "results": [
+    {
+      "name": "TeamoRouter",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "派客代码 (PackyCode)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "随想",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Right Code",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "OpenOx",
+      "status": "hit",
+      "urls": [
+        "https://openox.tech/models"
+      ]
+    },
+    {
+      "name": "QCode.cc",
+      "status": "hit",
+      "urls": [
+        "https://qcode.cc/"
+      ]
+    },
+    {
+      "name": "aruhub API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "a6api",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "apinebula",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "无限星河AI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "云舟API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "七牛云",
+      "status": "miss",
+      "urls": [
+        "https://www.qiniu.com/",
+        "https://www.qiniu.com/ai/models"
+      ]
+    },
+    {
+      "name": "肖恩AI (SeanAI)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "草莓 API (Caomei API)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "HardysAPI",
+      "status": "hit",
+      "urls": [
+        "https://hardysapi.com/"
+      ]
+    },
+    {
+      "name": "MartLLM",
+      "status": "hit",
+      "urls": [
+        "https://martllm.com/"
+      ]
+    },
+    {
+      "name": "iAgent",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "优创OPC-AI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "AI Mover",
+      "status": "miss",
+      "urls": [
+        "https://aimover.cc/"
+      ]
+    },
+    {
+      "name": "synterolink",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "硅基流动",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Twinkle Model",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "STA1N API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "api.foo",
+      "status": "hit",
+      "urls": [
+        "https://api.foo/"
+      ]
+    },
+    {
+      "name": "米尔戈 Mirgo",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "老张API (LaoZhang API)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "gptzzz.ai",
+      "status": "miss",
+      "urls": [
+        "https://gptzzz.ai/",
+        "https://gptzzz.ai/pricing/"
+      ]
+    },
+    {
+      "name": "楠科南科API",
+      "status": "miss",
+      "urls": [
+        "https://nanke.pro/"
+      ]
+    },
+    {
+      "name": "XueDingToken (雪顶Token)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "夸父社API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "传奇AI工厂",
+      "status": "miss",
+      "urls": [
+        "https://api.98742xx.online/"
+      ]
+    },
+    {
+      "name": "水果 API",
+      "status": "hit",
+      "urls": [
+        "https://www.cscxigua.com/pricing"
+      ]
+    },
+    {
+      "name": "CoderPlan",
+      "status": "hit",
+      "urls": [
+        "https://coderplan.ai/"
+      ]
+    },
+    {
+      "name": "小红马AIGS",
+      "status": "miss",
+      "urls": [
+        "https://aigs.cc/",
+        "https://aigs.cc/en/models",
+        "https://aigs.cc/en/pricing"
+      ]
+    },
+    {
+      "name": "fenno",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "鱼代码 (FishXCode)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "AgentGate",
+      "status": "hit",
+      "urls": [
+        "https://agentgate.cc/pricing"
+      ]
+    },
+    {
+      "name": "北洛API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "RK API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "茶壶 TeapotRouter",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "九歌 API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "TryAllAPI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "OriginCoder",
+      "status": "miss",
+      "urls": [
+        "https://cn.origincoder.com/"
+      ]
+    },
+    {
+      "name": "11book",
+      "status": "miss",
+      "urls": [
+        "https://11book.ai/",
+        "https://11book.ai/pricing"
+      ]
+    },
+    {
+      "name": "木瓜AI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Tokaify",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "基元律动 (TokenRhythm)",
+      "status": "miss",
+      "urls": [
+        "https://tokenrhythm.studio/",
+        "https://tokenrhythm.studio/models"
+      ]
+    },
+    {
+      "name": "OneHop",
+      "status": "hit",
+      "urls": [
+        "https://onehop.ai/"
+      ]
+    },
+    {
+      "name": "推理时代AIHubMix",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "147AI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "HaoAI",
+      "status": "hit",
+      "urls": [
+        "https://hao.ai/"
+      ]
+    },
+    {
+      "name": "清沐API",
+      "status": "miss",
+      "urls": [
+        "https://openqi.sbs/"
+      ]
+    },
+    {
+      "name": "向量引擎",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "雷达皮",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "维塔斯AI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "9527Code",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Zivv",
+      "status": "miss",
+      "urls": [
+        "https://zivv.pro/"
+      ]
+    },
+    {
+      "name": "Kunavo",
+      "status": "miss",
+      "urls": [
+        "https://kunavo.com/",
+        "https://kunavo.com/models",
+        "https://kunavo.com/pricing"
+      ]
+    },
+    {
+      "name": "HaryAI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "豆腐 (ToAPIs)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "YKH.AI",
+      "status": "miss",
+      "urls": [
+        "https://ykh.ai/"
+      ]
+    },
+    {
+      "name": "NovaAPI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "API Station",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "MyTokenPi",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "huanvel",
+      "status": "hit",
+      "urls": [
+        "https://huanvel.com/"
+      ]
+    },
+    {
+      "name": "moacode",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "NexoToken",
+      "status": "miss",
+      "urls": [
+        "https://www.nexotoken.net/"
+      ]
+    },
+    {
+      "name": "AI代码站 (aigocode)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Poixe AI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "x-盾中转站",
+      "status": "miss",
+      "urls": [
+        "https://key.x-dun.com/"
+      ]
+    },
+    {
+      "name": "DawCode",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "小鸡农场",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "NiceAI",
+      "status": "miss",
+      "urls": [
+        "https://niceai.dev/"
+      ]
+    },
+    {
+      "name": "LiteHub API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "梦幻AI",
+      "status": "miss",
+      "urls": [
+        "https://menghuan.si/"
+      ]
+    },
+    {
+      "name": "GptsAPI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Cubence",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "呆呆兽DDSHub",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Logits Token",
+      "status": "miss",
+      "urls": [
+        "https://logitstoken.com/",
+        "https://logitstoken.com/pricing"
+      ]
+    },
+    {
+      "name": "智增增",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "智增增 (GPT站)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "比克 API（BIKAPI）",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "API2D",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "DuckCoding",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "WhatAI API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "神马中转API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "丝绸API (SilkAPI)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "红麦API (hongmacc)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "PoloAPI",
+      "status": "miss",
+      "urls": [
+        "https://poloapi.com/",
+        "https://poloapi.com/models"
+      ]
+    },
+    {
+      "name": "Key智API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "XYAI2 API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Pincc",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "PatewayAI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "狸念API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "蜂桥AI (BeeBridge)",
+      "status": "hit",
+      "urls": [
+        "https://beeaicloud.com/"
+      ]
+    },
+    {
+      "name": "省钱AI (Save AI)",
+      "status": "miss",
+      "urls": [
+        "https://savebill.store/"
+      ]
+    },
+    {
+      "name": "AICodeMirror",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "PPToken",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Fchat API (aioncode)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "智能路由 (AgentRouter)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "云雾API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "云雾API免费站",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "DeepSeek API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "大模型API (DMXAPI)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Jeniya AI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "通义千问API (阿里百炼)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "OpenModel AI",
+      "status": "hit",
+      "urls": [
+        "https://www.openmodel.ai/model-pricing"
+      ]
+    },
+    {
+      "name": "flashcoding",
+      "status": "miss",
+      "urls": [
+        "https://flashcoding.ai/"
+      ]
+    },
+    {
+      "name": "智谱AI (BigModel)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "月之暗面 (Kimi)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "MFate AI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "OpenRouter",
+      "status": "miss",
+      "urls": [
+        "https://openrouter.ai/",
+        "https://openrouter.ai/models",
+        "https://openrouter.ai/pricing"
+      ]
+    },
+    {
+      "name": "造图局",
+      "status": "miss",
+      "urls": [
+        "https://zaotu.vip/"
+      ]
+    },
+    {
+      "name": "豆包API (火山引擎)",
+      "status": "miss",
+      "urls": [
+        "https://www.volcengine.com/"
+      ]
+    },
+    {
+      "name": "讯飞星火",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "DeepInfra",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "FreeModel",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "API易站 (APIYI)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "0011AI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "零一万物 (Yi)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "MiniMax API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "百川智能",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Kirby API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Together AI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Fireworks AI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "TeaAI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "RelayCore",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "词元之河(TokenRiver)",
+      "status": "miss",
+      "urls": [
+        "https://tokenriver.cn/"
+      ]
+    },
+    {
+      "name": "灵犀万相 (Hurrai)",
+      "status": "miss",
+      "urls": [
+        "https://www.hurrai.cn/",
+        "https://www.hurrai.cn/price"
+      ]
+    },
+    {
+      "name": "Seede AI",
+      "status": "miss",
+      "urls": [
+        "https://seede.ai/",
+        "https://seede.ai/pricing"
+      ]
+    },
+    {
+      "name": "cctk",
+      "status": "miss",
+      "urls": [
+        "https://cctk.ai/"
+      ]
+    },
+    {
+      "name": "aimzoon",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "hao.ai",
+      "status": "hit",
+      "urls": [
+        "https://hao.ai/"
+      ]
+    },
+    {
+      "name": "青屿",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "叮当次元袋",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "虎妞API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "星辰",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Superai",
+      "status": "miss",
+      "urls": [
+        "https://superai.sbs/"
+      ]
+    },
+    {
+      "name": "code0",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "88API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "爱玩",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "DunDun · 吨吨",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "诺玛AI",
+      "status": "miss",
+      "urls": [
+        "https://as.apinoma.com/"
+      ]
+    },
+    {
+      "name": "哈基米",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "橘子汽水",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "启明星API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "舒芙蕾",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Flash Code",
+      "status": "miss",
+      "urls": [
+        "https://api.flashpocket.cn/"
+      ]
+    },
+    {
+      "name": "bytecat",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Small ice AI",
+      "status": "miss",
+      "urls": [
+        "https://smallice.xyz/"
+      ]
+    },
+    {
+      "name": "慧慧云",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "AILink",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "LinkAGI",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "思辰科技 (SichenTech)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "H API",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "AI枢纽 (AIHubMix)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "微链API (Weelinking)",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "Cohere",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "tacklekey",
+      "status": "unreadable",
+      "urls": []
+    },
+    {
+      "name": "模型岛",
+      "status": "miss",
+      "urls": [
+        "https://mxdapi.com/",
+        "https://mxdapi.com/pricing"
+      ]
+    }
+  ]
+}

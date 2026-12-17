@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>GPT-6.3 Astra 接入体验 · API排行榜</title>
+<link rel="stylesheet" href="assets/site-nav.css">
+<link rel="stylesheet" href="assets/chat.css">
+<script defer src="assets/site-nav.js"></script>
+<script defer src="assets/chat-api.js"></script>
+<script defer src="assets/astra.js"></script>
+</head>
+<body>
+<nav data-site-nav></nav>
+<main>
+<header class="astra">
+<strong>AI 助手 / 接入体验</strong>
+<h1>GPT-6.3 Astra</h1>
+<p>我可以帮你拆解编程问题、起草故事，或把零散笔记整理成行动清单。选一个示例，告诉我你想怎么改。</p>
+<small>这是独立接入页，标题仅指目标型号。实际回复由你配置的模型生成。</small>
+</header>
+<article id="chat">
+<div class="row"><h2>连接你的模型</h2><a href="#platforms">查看平台资料</a></div>
+<div class="grid">
+<label>HTTPS Base URL<input type="url" autocomplete="off" placeholder="https://api.example.com/v1"></label>
+<label>API Key<input type="password" autocomplete="off" spellcheck="false"></label>
+<label>实际模型 ID<input class="model" placeholder="请从平台控制台复制"></label>
+<small>发送目标 · <span class="address"></span></small>
+</div>
+<p>仅使用可信、支持浏览器跨域的 Chat Completions 接口。Key 仅存页面内存，换地址清空。测试只发短文本，对话会附带本轮历史，均可能计费。</p>
+<div class="row"><button class="test">测试连接</button><span class="connection" role="status"></span></div>
+<div id="history" role="log"></div>
+<small>点击填入示例，编辑后再发送</small>
+<div class="row" id="examples">
+<button data-text="用 Python 实现一个合并重叠时间段的函数，解释边界条件并给出测试。">编程 · 合并时间段</button>
+<button data-text="写一个 150 字的故事开头：失联十年的探测器，今天发回了一张家门口的照片。">创作 · 深空来信</button>
+<button data-text="将以下笔记整理成行动清单，标出负责人和期限，缺失的信息标为待确认：">整理 · 会议笔记</button>
+</div>
+<textarea id="prompt" aria-label="消息" rows="3" placeholder="输入你的问题…"></textarea>
+<div class="row"><strong id="status" role="status"></strong><button id="clear">清空对话</button><button id="stop" disabled>停止</button><button id="run">发送</button></div>
+</article>
+<article id="platforms">
+<h2>公开网页 · GPT-6.3 Astra</h2>
+<p id="summary">读取公开页检查结果中…</p>
+<div id="exact"></div>
+<p>仅检查可读取的官网正文和首页直接链接的部分模型、定价页。未找到不代表不支持，列出全名也不代表实测可用。注册前请核实模型 ID、价格和数据政策。</p>
+</article>
+<article><h2>站库记录 · 仅资料提及全名</h2><div id="records"></div></article>
+<article><h2>GPT 候选 · 型号待核实</h2><p>按站内评分展示部分活跃平台。通用 GPT 标签不能确认具体型号。</p><div id="candidates"></div></article>
+</main>
+</body>
+</html>

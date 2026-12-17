@@ -1,17 +1,103 @@
 (() => {
-    const $ = selector => document.querySelector(selector);
-    const members = $('#members'), task = $('#task'), progress = $('#progress');
-    const add = $('#add'), run = $('#run'), stop = $('#stop');
+    const $ = s => document.querySelector(s);
+    const members = $('#members'), progress = $('#progress'), run = $('#run'), stop = $('#stop');
+    const files = $('#files'), attachments = [];
     let controller;
 
-    function endpoint(value) {
-        if (!/^https:\/\/[^/]/i.test(value) || /[?#\\@\s]/.test(value)) return '';
-        try {
-            const url = new URL(value);
-            if (url.username || url.password || /\/chat\/completions\/*$/i.test(url.pathname)) return '';
-            return url.href.replace(/\/+$/, '') + '/chat/completions';
-        } catch { return ''; }
+    function snapshot(source, w, h) {
+        if (!w || !h || w * h > 32000000) throw new Error();
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 1024 / Math.max(w,h));
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(source,0,0,canvas.width,canvas.height);
+        return canvas.toDataURL('image/jpeg', .82);
     }
+
+    function waitFor(video, event) {
+        return new Promise((resolve, reject) => {
+            function finish(callback) {
+                clearTimeout(timer);
+                video['on' + event] = video.onerror = null;
+                callback();
+            }
+            const timer = setTimeout(() => finish(reject), 12000);
+            video.onerror = () => finish(reject);
+            video['on' + event] = () => finish(resolve);
+        });
+    }
+
+    async function decode(file, video) {
+        const url = URL.createObjectURL(file);
+        try {
+            if (!video) {
+                const image = new Image();
+                image.src = url;
+                await image.decode();
+                return [snapshot(image, image.naturalWidth, image.naturalHeight)];
+            }
+            const clip = document.createElement('video');
+            clip.muted = clip.playsInline = true;
+            clip.preload = 'auto';
+            clip.src = url;
+            await waitFor(clip, 'loadedmetadata');
+            // MediaRecorder WebM may omit duration until the first seek to the end.
+            if (clip.duration === Infinity) {
+                clip.currentTime = Number.MAX_SAFE_INTEGER;
+                await waitFor(clip, 'seeked');
+            }
+            if (!Number.isFinite(clip.duration) || clip.duration <= 0) throw new Error();
+            const frames = [];
+            for (const point of [.1,.5,.9]) {
+                clip.currentTime = clip.duration * point;
+                await waitFor(clip, 'seeked');
+                frames.push(snapshot(clip, clip.videoWidth, clip.videoHeight));
+            }
+            return frames;
+        } finally { URL.revokeObjectURL(url); }
+    }
+
+    files.onchange = async () => {
+        const selected = [...files.files];
+        files.value = '';
+        const status = $('#mediaStatus');
+        if (selected.length + attachments.length > 4) {
+            status.textContent = '最多 4 个文件';
+            return;
+        }
+        run.disabled = files.disabled = true;
+        status.textContent = '正在本地处理…';
+        const errors = [];
+        try {
+            for (const file of selected) {
+                const video = file.type.startsWith('video/');
+                if ((!video && !/^image\/(png|jpeg|webp)$/.test(file.type)) || file.size > (video ? 40 : 8) * 1048576) {
+                    errors.push(`${file.name}：类型或大小超限`);
+                    continue;
+                }
+                try {
+                    const frames = await decode(file, video);
+                    const remove = document.createElement('button');
+                    frames.forEach(src => {
+                        const img = new Image();
+                        img.src = src;
+                        img.alt = video ? '视频抽帧' : '图片预览';
+                        remove.append(img);
+                    });
+                    remove.append(` 移除 ${file.name}`);
+                    attachments.push(frames);
+                    remove.onclick = () => { attachments.splice(attachments.indexOf(frames), 1); remove.remove(); };
+                    $('#preview').append(remove);
+                } catch { errors.push(`${file.name}：无法解码或分辨率过高`); }
+            }
+        } finally {
+            status.textContent = errors.join('；');
+            run.disabled = files.disabled = false;
+        }
+    };
 
     function numberMembers() {
         [...members.children].forEach((card, i) => {
@@ -23,19 +109,9 @@
 
     function createMember() {
         const card = $('template').content.firstElementChild.cloneNode(true);
-        const get = selector => card.querySelector(selector);
-        const station = get('select'), base = get('[type=url]'), key = get('[type=password]');
-        const confirm = get('[type=checkbox]');
-        function resetAddress() {
-            key.value = '';
-            confirm.checked = false;
-            const target = endpoint(base.value);
-            confirm.disabled = !target || !station.value;
-            get('small').textContent = target || '请填写 HTTPS Base URL，不含账号、查询参数、片段或 /chat/completions';
-        }
-        station.onchange = () => { base.value = ''; resetAddress(); };
-        base.oninput = resetAddress;
-        get('.remove').onclick = () => { key.value = ''; card.remove(); numberMembers(); };
+        const get = s => card.querySelector(s);
+        card.api = ChatAPI.connect(card);
+        get('.remove').onclick = () => { card.api.clear(); card.remove(); numberMembers(); };
         get('.copy').onclick = async () => {
             try {
                 await navigator.clipboard.writeText(get('pre').textContent);
@@ -46,28 +122,24 @@
         numberMembers();
     }
 
-    function prepare(card) {
-        const get = selector => card.querySelector(selector);
-        const target = endpoint(get('[type=url]').value);
-        const check = get('[type=checkbox]');
-        if (!target || !check.checked || check.disabled || get('small').textContent !== target) return null;
-        return { target, model: get('.model').value.trim(), role: get('.role').value.trim(),
-            key: get('[type=password]').value.trim(), state: get('strong'), output: get('pre'), copy: get('.copy') };
-    }
-
     run.onclick = async () => {
         for (const field of document.querySelectorAll('main [required]')) {
             field.setCustomValidity(field.value.trim() ? '' : '请填写此项');
             if (!field.reportValidity()) return;
         }
-        const team = Array.from(members.children, prepare);
-        if (team.includes(null)) {
-            progress.textContent = '请核对每位成员的 HTTPS 地址';
-            return;
+        const team = [];
+        for (const card of members.children) {
+            const config = card.api.read();
+            if (!config || card.api.busy()) {
+                progress.textContent = '请核对参数并等待测试结束';
+                return;
+            }
+            team.push({ ...config, role:card.querySelector('.role').value.trim(), state:card.querySelector('strong'),
+                output:card.querySelector('pre'), copy:card.querySelector('.copy') });
         }
         controller = new AbortController();
         const { signal } = controller;
-        const controls = document.querySelectorAll('main :is(input,textarea,select,.remove,#run,#add):enabled');
+        const controls = document.querySelectorAll('main :is(input,textarea,button:not(.copy)):enabled');
         controls.forEach(el => el.disabled = true);
         stop.disabled = false;
         for (const member of team) {
@@ -76,38 +148,29 @@
             member.copy.hidden = true;
             member.copy.textContent = '复制结果';
         }
-        const history = [{ role: 'user', content: task.value.trim() }];
+        const text = $('#task').value.trim();
+        const content = attachments.length ? [{type:'text', text}, ...attachments.flat().map(url => ({type:'image_url', image_url:{url}}))] : text;
+        const history = [{ role:'user', content }];
         let current = 0;
-        let error;
         try {
             for (const member of team) {
                 signal.throwIfAborted();
                 progress.textContent = `协作中 ${current + 1} / ${team.length}`;
                 member.state.textContent = '执行中';
-                error = '请求失败，请检查网络、跨域权限和地址（禁止重定向）';
-                const response = await fetch(member.target, {
-                    method: 'POST', signal, redirect: 'error', credentials: 'omit', cache: 'no-store',
-                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${member.key}` },
-                    body: JSON.stringify({ model: member.model, messages: [
-                        { role: 'system', content: `你的分工：${member.role}。根据原始任务和前序成员产出完成分工。` }, ...history
-                    ] })
-                });
-                if (!response.ok) { error = `请求失败：HTTP ${response.status}`; throw new Error(); }
-                error = '未收到有效的文本回复，请检查模型与接口格式';
-                const content = (await response.json())?.choices?.[0]?.message?.content;
+                const result = await ChatAPI.send(member, [
+                    { role:'system', content:`你的分工：${member.role}。根据原始任务和前序成员产出完成分工。` }, ...history
+                ], signal);
                 signal.throwIfAborted();
-                if (typeof content !== 'string' || !content.trim()) throw new Error();
-                const result = content.replaceAll(member.key, '[已隐藏]');
                 member.output.textContent = result;
                 member.state.textContent = '已完成';
                 member.copy.hidden = false;
-                history.push({ role: 'assistant', content: `成员 ${++current}（${member.role}）：\n${result}` });
+                history.push({role:'assistant', content:`成员 ${++current}（${member.role}）：\n${result}`});
             }
             progress.textContent = '协作完成';
-        } catch {
+        } catch (e) {
             const member = team[current];
             member.state.textContent = signal.aborted ? '已停止' : '失败';
-            if (!signal.aborted) member.output.textContent = error;
+            if (!signal.aborted) member.output.textContent = e.message;
             for (const next of team.slice(current + 1)) next.state.textContent = '未执行';
             progress.textContent = `成员 ${current + 1} ${member.state.textContent}`;
         } finally {
@@ -119,20 +182,9 @@
     stop.onclick = () => controller?.abort();
     window.addEventListener('pagehide', () => {
         controller?.abort();
-        members.querySelectorAll('[type=password]').forEach(input => input.value = '');
+        for (const card of members.children) card.api.clear();
     });
-    fetch('data/stations_info.json', { redirect: 'error' }).then(response => {
-        if (!response.ok) throw new Error();
-        return response.json();
-    }).then(stations => {
-        const select = $('template').content.querySelector('select');
-        for (const { name, domain } of stations) {
-            if (name && domain) select.add(new Option(`${name} · ${domain}`, domain));
-        }
-        if (select.length < 2) throw new Error();
-        add.onclick = createMember;
-        createMember();
-        createMember();
-        add.disabled = run.disabled = false;
-    }).catch(() => { progress.textContent = '站点加载失败，请刷新重试'; });
+    $('#add').onclick = createMember;
+    createMember();
+    createMember();
 })();

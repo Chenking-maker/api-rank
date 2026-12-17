@@ -1,0 +1,34 @@
+* { box-sizing:border-box }
+body { margin:0; color:var(--ui-ink); font:14px/1.6 var(--ui-font) }
+main { max-width:1000px; margin:28px auto; padding:0 16px }
+h1,h2,p,pre { margin:0 }
+h1 { font-size:26px }
+h2 { font-size:17px }
+p,small { color:var(--ui-muted); overflow-wrap:anywhere }
+header,article,footer { background:var(--ui-panel); border:1px solid var(--ui-line); border-radius:18px; padding:20px; margin:14px 0 }
+header,footer { background:var(--ui-tint) }
+.row,footer { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.row strong,footer span { margin-right:auto; color:var(--ui-link) }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:12px 0 }
+label { display:block; min-width:0 }
+main :is(input,textarea,button) { font:inherit; color:inherit; background:var(--ui-panel); border:1px solid var(--ui-line); border-radius:10px; padding:8px 12px }
+main :is(input,textarea) { display:block; width:100%; margin-top:5px }
+textarea { resize:vertical; margin-bottom:10px }
+main button,main a { cursor:pointer; color:var(--ui-link); font-weight:600 }
+main button:hover { border-color:var(--ui-blue) }
+main :focus-visible { outline:2px solid var(--ui-link) }
+main button:disabled { opacity:.5; cursor:default }
+#run { background:#246ba9; color:white }
+#add { margin-left:auto }
+small { display:block; font-size:13px; margin:6px 0 12px }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; background:var(--ui-tint); padding:12px; border-radius:10px; margin:10px 0 }
+pre:empty { display:none }
+footer { position:sticky; bottom:8px; box-shadow:var(--ui-shadow) }
+#preview img { width:64px; height:60px; object-fit:contain; vertical-align:middle }
+#preview button { font-size:12px; padding:6px; max-width:100%; overflow-wrap:anywhere }
+.astra { background:var(--ui-tint) url(astra.svg) right center / auto 100% no-repeat; padding:32px; min-height:206px }
+.astra h1 { font-size:clamp(26px,4vw,40px); letter-spacing:-1px }
+.astra p,.astra small { max-width:55% }
+.platform { border-top:1px solid var(--ui-line); padding:10px 0; margin-top:8px }
+.platform a { margin-left:auto }
+@media(max-width:750px){ .grid { grid-template-columns:100% } header,article,footer { padding:12px } main { margin:12px auto; padding:0 10px } main input,main textarea { font-size:16px } .astra { padding:16px 16px 130px; background-position:center bottom; background-size:auto 140px } .astra p,.astra small { max-width:none } }

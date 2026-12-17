@@ -3,7 +3,7 @@
     const groups = [
         ['榜单', [['排行榜', 'index.html#ranking'], ['全部站点', 'all-stations.html'], ['失效站点', 'dead-sites.html']]],
         ['选站', [['快速选站', 'index.html#finderModal'], ['选站指南', 'index.html#guide'], ['提交收录', 'index.html#submitModal']]],
-        ['AI工具', [['实用工具', 'tools.html'], ['AI 团队', 'ai-team.html'], ['反推提示词', 'img-prompt.html'], ['绘图与视频', 'creative-tools.html'], ['第三方服务', 'tools.html#services']]],
+        ['AI工具', [['实用工具', 'tools.html'], ['AI 团队', 'ai-team.html'], ['GPT-6.3 Astra', 'astra.html'], ['反推提示词', 'img-prompt.html'], ['绘图与视频', 'creative-tools.html'], ['第三方服务', 'tools.html#services']]],
         ['新闻与指南', [['新闻与指南', 'news.html'], ['文章列表', 'news.html#archive']]]
     ];
     const icons = [
@@ -39,6 +39,17 @@
         bar.querySelector('a').href = new URL('index.html', root);
         const list = bar.querySelector('#sn-groups');
         const menu = bar.querySelector('.sn-menu');
+        const heading = document.querySelector('.section-title:has(#sectionCount)');
+        if (heading && !heading.querySelector('.quick-tools')) {
+            const quick = document.createElement('details');
+            quick.className = 'quick-tools';
+            quick.innerHTML = `<summary>实用工具 ▾</summary><div>${groups[2][1].map(([name, href]) => `<a href="${href}">${name}</a>`).join('')}</div>`;
+            const link = heading.querySelector('.creative-tools-btn');
+            if (link) link.replaceWith(quick);
+            else heading.append(quick);
+            document.addEventListener('click', e => { if (!quick.contains(e.target)) quick.open = false; });
+            quick.onkeydown = e => { if (e.key === 'Escape') quick.open = false; };
+        }
         const toggle = bar.querySelector('.sn-theme');
         toggle.insertAdjacentHTML('beforebegin', `
             <a class="sn-direct" href="${new URL('about.html', root)}" aria-label="关于本站" title="关于本站" ${path === 'about' ? 'aria-current="page"' : ''}>${icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6M12 7v.3')}<span>关于本站</span></a>

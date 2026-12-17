@@ -33,6 +33,12 @@ body > .site-nav {
 }
 .site-nav:not(.navbar) { position: sticky; top: 0 }
 .site-nav > [hidden] { display: none !important }
+.quick-tools { position:relative; display:inline-block; font:600 13px/1.6 var(--ui-font); letter-spacing:0 }
+.quick-tools summary { list-style:none; cursor:pointer; padding:5px 10px; background:var(--ui-tint); color:var(--ui-link); border-radius:10px }
+.quick-tools div { position:absolute; z-index:50; top:110%; right:0; min-width:148px; padding:6px; background:var(--ui-panel); border:1px solid var(--ui-line); border-radius:12px; box-shadow:var(--ui-shadow) }
+.quick-tools a { display:block; padding:7px; color:var(--ui-ink); text-decoration:none }
+.quick-tools a:hover { background:var(--ui-tint) }
+@media(max-width:650px){ .quick-tools div { right:auto; left:0 } }
 .sn-row, .sn-row * { box-sizing: border-box }
 .site-nav .sn-row { display: flex; align-items: center; gap: 18px; max-width: 1200px; height: 68px; margin: auto; padding: 0 24px; font: 500 14px/1.5 var(--ui-font); white-space: nowrap }
 .sn-row :is(a,button,summary) { color: inherit; cursor: pointer; text-decoration: none; border-radius: var(--ui-control); transition: background .16s, color .16s }
@@ -40,7 +46,7 @@ body > .site-nav {
 .site-nav .sn-brand { display: flex; align-items: center; margin-right: auto; color: var(--ui-ink); font-size: 18px; font-weight: 750; letter-spacing: -.4px; text-decoration: none }
 .sn-brand img { width: 36px; height: 36px; margin: 0 10px 0 0; border-radius: 10px }
 .sn-brand span { color: var(--ui-link); font-size: 20px; margin-right: 4px; letter-spacing: -.6px }
-.sn-row button { display: grid; place-items: center; font: inherit; background: var(--ui-panel); border: 1px solid var(--ui-line); height: 38px; width: 38px; padding: 0 }
+.sn-row button, .sn-row .sn-direct[aria-label="GitHub 仓库"] { flex:none; display: grid; place-items: center; font: inherit; background: var(--ui-panel); border: 1px solid var(--ui-line); height: 38px; width: 38px; padding: 0 }
 .sn-row svg { display: block; width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 .sn-row .sn-menu, .sn-theme svg:last-child, [data-theme=dark] .sn-theme svg:first-child { display: none }
 [data-theme=dark] .sn-theme svg:last-child { display: block }
