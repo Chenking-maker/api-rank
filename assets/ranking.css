@@ -199,7 +199,7 @@ body :is(.hero, #ranking, .section-modal, .rank-dialog, .modal) {
 #rankingList .rank-ready .rank-info { grid-column: 1; align-self: stretch; gap: 9px; }
 #rankingList .rank-ready .rank-info-top { align-items: center; flex-wrap: nowrap; gap: 9px; width: 100%; }
 #rankingList .rank-ready .rank-number {
-    align-self: center; flex: none; padding: 0 6px; min-width: 36px; height: 30px;
+    display: flex; align-self: center; flex: none; padding: 0 6px; min-width: 36px; height: 30px;
     border: 1px solid var(--ui-line); border-radius: 9px; background: var(--bg-card); color: var(--ui-link); font-size: 14px;
 }
 #rankingList .rank-ready:is(.top-1,.top-2,.top-3) .rank-number {
