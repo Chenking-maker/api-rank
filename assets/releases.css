@@ -1,0 +1,12 @@
+.releases { margin-top:28px; scroll-margin-top:110px }
+.releases header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px }
+.releases h2 { font-size:21px }
+.releases :is(#release-date,small) { font-size:13px; color:var(--soft); font-variant-numeric:tabular-nums }
+#release-list { overflow-wrap:anywhere; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
+#release-list a:not([hidden]) { display:flex; flex-direction:column; gap:5px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; line-height:1.55 }
+#release-list a:hover { border-color:var(--blue) }
+#release-list strong { font-size:16px }
+#release-list span { font-size:14px; color:var(--soft); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
+.releases button { color:var(--blue); background:none; border:none; font-size:14px; margin-top:8px; padding:6px 0 }
+.releases button:hover { color:var(--blue); text-decoration:underline }
+@media(max-width:780px) { #release-list { grid-template-columns:1fr; gap:8px } #release-list a:not([hidden]) {padding:12px 16px} #release-list span { -webkit-line-clamp:2 } }

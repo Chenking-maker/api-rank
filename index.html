@@ -5630,6 +5630,9 @@
     </script>
 
     <link rel="stylesheet" href="assets/ranking.css">
+    <script defer src="assets/compare.js"></script>
+<link rel="stylesheet" href="assets/site-nav.css">
+<script defer src="assets/site-nav.js"></script>
 </head>
 
 <body>
@@ -7890,18 +7893,19 @@
             const tab = document.querySelector('#ranking .filter-tab.active');
             const category = tab.dataset.filter;
             const more = document.getElementById('loadMoreBtn');
-            const limit = more && !query ? 50 : Infinity;
+            const limit = more && !query && !document.querySelector('#rankingList[data-personal]') ? 50 : Infinity;
             let count = 0;
             document.querySelectorAll('#rankingList .rank-card').forEach(card => {
                 const tags = (card.dataset.tags || '').toLowerCase().split(/[,\s]+/);
                 const matchesTag = category === 'all' || tags.includes(category) ||
                     (category === 'domestic' && tags.includes('deepseek'));
-                const matches = !card.classList.contains('dead') && matchesTag && (!query ||
+                const matches = !card.hasAttribute('data-excluded') && !card.classList.contains('dead') && matchesTag && (!query ||
                     tags.some(tag => tag.includes(query)) ||
                     ['.rank-name', '.rank-desc', '.rank-tags'].some(selector =>
                         card.querySelector(selector)?.textContent.toLowerCase().includes(query)));
                 if (matches) count++;
-                card.style.display = matches && count <= limit ? '' : 'none';
+                card.style.removeProperty('display');
+                card.hidden = !matches || count > limit;
             });
             document.getElementById('clearSearchBtn').style.display = input.value ? 'flex' : 'none';
             document.getElementById('searchEmpty').style.display = count ? 'none' : 'block';
@@ -12620,11 +12624,15 @@ document.addEventListener('DOMContentLoaded', function() {
             var ads = adConfig[side];
             if (!carousel || !ads || ads.length === 0) return;
 
+            const labels = side === 'left' ? ['AskGo', '随想', '云舟 API'] : ['合作推广', '无限星河 AI', '草莓 API'];
+            ads.forEach((ad, i) => ad.label = labels[i] || '广告');
             // 生成 slides
             carousel.innerHTML = ads.map(function(ad, i) {
                 var cls = 'ad-slide' + (i === 0 ? ' active' : '');
                 if (ad.img) {
-                    return '<div class="' + cls + '"><img src="' + ad.img + '" alt="广告"></div>';
+                    const webp = 'PIC/' + ad.img.split('/').pop().split('.')[0] + '.webp';
+                    const loading = i === 0 ? 'eager' : 'lazy';
+                    return `<div class="${cls}"><img src="${webp}" loading="${loading}" decoding="async" onerror="this.onerror=null;this.src='${ad.img}'" alt="${ad.label} 海报"></div>`;
                 }
                 return '<div class="' + cls + '"><div class="ad-slide-placeholder">广告位' +
                     '<span class="ad-sub">16:9 · ' + (side === 'left' ? '左侧' : '右侧') + '</span>' +
@@ -12643,18 +12651,20 @@ document.addEventListener('DOMContentLoaded', function() {
             if (ads.length > 1) {
                 dotsContainer.innerHTML = ads.map(function(_, i) {
                     return '<button class="ad-dot' + (i === 0 ? ' active' : '') +
-                        '" data-side="' + side + '" data-idx="' + i + '"></button>';
+                        '" aria-label="查看' + ads[i].label + '海报" data-side="' + side + '" data-idx="' + i + '"></button>';
                 }).join('');
 
                 dotsContainer.querySelectorAll('.ad-dot').forEach(function(dot) {
                     dot.addEventListener('click', function(e) {
                         e.stopPropagation();
-                        switchAd(this.getAttribute('data-side'), parseInt(this.getAttribute('data-idx')));
+                        cur = Number(this.dataset.idx);
+                        switchAd(side, cur);
                     });
                 });
 
                 var cur = 0;
                 setInterval(function() {
+                    if (document.hidden || slot.matches(':hover, :focus-within') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                     cur = (cur + 1) % ads.length;
                     switchAd(side, cur);
                 }, 5000);

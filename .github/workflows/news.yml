@@ -1,0 +1,36 @@
+name: Sync SDK news
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sdk-news-sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh releases when due or on manual request
+        run: python scripts/sync_news.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+      # The frontend reads the default branch via GitHub Raw. No second push workflow is required.
+      - name: Publish only the feed
+        run: |
+          git add -- data/news-feed.json
+          if git diff --cached --quiet -- data/news-feed.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: refresh SDK news' -- data/news-feed.json
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"

@@ -4502,6 +4502,9 @@
 </script>
 
     <link rel="stylesheet" href="assets/ranking.css">
+    <script defer src="assets/compare.js"></script>
+<link rel="stylesheet" href="assets/site-nav.css">
+<script defer src="assets/site-nav.js"></script>
 </head>
 
 <body>
@@ -5025,7 +5028,7 @@
                     </div>
                     <div class="rank-action">
                         <div class="rank-score">9.84 <small>/10</small></div>
-                        <a href="https://www.right.codes/register?aff=56503380" target="_blank" class="btn btn-primary">立即访问 →</a>
+                        <a href="https://rightapi.ai/register?aff=56503380" target="_blank" class="btn btn-primary">立即访问 →</a>
                     </div>
                 </div>
 
@@ -6147,12 +6150,13 @@
                 const tags = (card.dataset.tags || '').toLowerCase().split(/[,\s]+/);
                 const matchesTag = category === 'all' || tags.includes(category) ||
                     (category === 'domestic' && tags.includes('deepseek'));
-                const matches = !card.classList.contains('dead') && matchesTag && (!query ||
+                const matches = !card.hasAttribute('data-excluded') && !card.classList.contains('dead') && matchesTag && (!query ||
                     tags.some(tag => tag.includes(query)) ||
                     ['.rank-name', '.rank-desc', '.rank-tags'].some(selector =>
                         card.querySelector(selector)?.textContent.toLowerCase().includes(query)));
                 if (matches) count++;
-                card.style.display = matches && count <= limit ? '' : 'none';
+                card.style.removeProperty('display');
+                card.hidden = !matches || count > limit;
             });
             document.getElementById('clearSearchBtn').style.display = input.value ? 'flex' : 'none';
             document.getElementById('searchEmpty').style.display = count ? 'none' : 'block';

@@ -10,6 +10,8 @@
 <script>if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'</script>
 <link rel="stylesheet" href="assets/journal.css">
 <script defer src="assets/journal.js"></script>
+<link rel="stylesheet" href="assets/releases.css">
+<script defer src="assets/releases.js"></script>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -18,6 +20,8 @@
   "dateModified": "2026-12-17",
   "inLanguage": "zh-CN"
 }</script>
+<link rel="stylesheet" href="assets/site-nav.css">
+<script defer src="assets/site-nav.js"></script>
 </head><body>
 <script src="assets/notice.js"></script>
 <header class="mast"><nav aria-label="站点导航">
@@ -26,11 +30,16 @@
 <a class="active" href="news.html">新闻与指南</a><button id="theme" aria-label="切换明暗主题">深色</button>
 </nav></header>
 <main>
-<div class="wrap rail"><h1>AI API 中转站新闻与指南</h1><span>2026 年 12 月刊</span></div>
+<div class="wrap rail"><h1>AI API 中转站新闻与指南</h1><span>官方动态与原创指南</span></div>
 <section class="lead"><div class="wrap"><div>
 <b>本站收录观察　 /　 12 月 1 日至 16 日</b>
 <a href="news/api-relay-december-2026.html"><h2>12 月新增 21 家 API 中转站，哪些模型最常一起出现？</h2><p>17 家同时标注 GPT、Claude 和 Gemini。再加一项 DeepSeek，候选还剩多少？从一张客服工单看多模型选站。</p><strong>阅读分析 →</strong></a>
 </div><figure><figcaption>新增站点的模型标签覆盖数 · 单位为家</figcaption><div class="bar">GPT<i style="--n:20"></i>20</div><div class="bar">Claude<i style="--n:19"></i>19</div><div class="bar">Gemini<i style="--n:17"></i>17</div><div class="bar">DeepSeek<i style="--n:14"></i>14</div><div class="bar">图像生成<i style="--n:12"></i>12</div><div class="bar">视频生成<i style="--n:7"></i>7</div></figure></div></section>
+<section class="wrap releases" id="releases" aria-labelledby="release-heading" hidden>
+    <header><h2 id="release-heading">官方 SDK 动态</h2><span id="release-date"></span></header>
+    <div id="release-list"></div>
+    <button type="button" aria-controls="release-list" aria-expanded="false" hidden>展开更多动态</button>
+</section>
 <div class="wrap archive" id="archive" tabindex="-1"><section aria-label="文章列表">
 <div class="tools" hidden><input type="search" placeholder="搜索标题、摘要或标签" aria-label="搜索文章"><select aria-label="文章分类"><option value="">全部分类</option></select><button id="clear">重置</button></div>
 <div class="count" role="status">共 52 篇文章</div>

@@ -63,13 +63,23 @@
 #ranking .filter-tab:not(.active):hover { background: var(--bg-hover); color: var(--accent); }
 #searchResultInfo { overflow-wrap: anywhere; color: var(--text-secondary); }
 #ranking .last-update { color: var(--text-muted); margin: 0 0 10px; }
-#rankingList { display: block; border-top: 2px solid var(--text-primary); }
-#rankingList .rank-card {
-    display: grid;
-    grid-template-columns: 52px minmax(0, 1fr) 128px;
-    align-items: center;
-    gap: 18px;
-    padding: 18px 16px;
+#rankingList {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 16px;
+    border-top: 2px solid var(--text-primary);
+}
+@media (min-width: 800px) {
+    #rankingList { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+#rankingList .rank-card:not([hidden]):not(.dead) {
+    display: grid !important;
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    align-items: start;
+    min-width: 0;
+    gap: 12px 8px;
+    padding: 16px 12px;
     border: 0;
     border-bottom: 1px solid var(--border);
     border-radius: 0;
@@ -80,7 +90,7 @@
     transition: background-color .15s;
 }
 #rankingList .rank-card:is(:hover, :focus-within) { background: var(--bg-hover); }
-#rankingList .rank-card.dead { display: none; }
+#rankingList .rank-card[hidden], #rankingList .rank-card.dead { display: none !important; }
 #rankingList .rank-number {
     position: static;
     align-self: start;
@@ -93,7 +103,9 @@
     transform: none;
 }
 #rankingList :is(.top-1, .top-2, .top-3) .rank-number { background: #164bc8; color: white; border-radius: 4px; }
-#rankingList .rank-info { min-width: 0; gap: 6px; overflow-wrap: anywhere; }
+#rankingList .rank-info { grid-area: 1 / 2; width: 100%; min-width: 0; gap: 6px; overflow-wrap: anywhere; }
+#rankingList .rank-number { grid-area: 1 / 1; position: static !important; }
+#rankingList .rank-action { grid-row: 2; }
 #rankingList .rank-info-top { flex-wrap: wrap; gap: 6px; }
 #rankingList .rank-name { white-space: normal; color: var(--text-primary); font-size: 18px; }
 #rankingList .like-btn { opacity: 1; min-height: 28px; }
@@ -104,7 +116,37 @@
 #rankingList .metric { flex-direction: row; align-items: baseline; gap: 6px; }
 #rankingList .metric-label { font-size: 12px; }
 #rankingList .metric-value { color: var(--text-primary); font-size: 13px; }
-#rankingList .rank-action { flex-direction: column; align-items: flex-end; gap: 10px; margin: 0; padding: 0; border: 0; }
+#rankingList .rank-action {
+    grid-column: 1 / -1; align-self: end; flex-flow: row wrap;
+    align-items: center; gap: 6px; margin: 0; padding: 8px 0 0;
+    border: 0; border-top: 1px solid var(--border);
+}
+#rankingList .rank-action .rank-score { margin-right: auto; }
+#rankingList .rank-metrics { flex-wrap: wrap; }
+#rankingList .metric, #rankingList .rank-name, #rankingList .tag { max-width: 100%; white-space: normal; }
+#rankingList.compact .rank-desc, #rankingList.compact .rank-metrics { display: none !important; }
+.rank-tools, .rank-tools div, .rank-choices, .rank-choices label, .rank-dialog header {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+.rank-tools, .rank-dialog header { justify-content: space-between; margin: 12px 0; }
+.rank-tools button, .rank-choices :is(a, button, label), .rank-dialog button {
+    background: var(--bg-card); color: var(--text-secondary); font-family: inherit; line-height: 1.5;
+    font-size: 14px; padding: 6px 9px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+}
+.rank-choices input { accent-color: var(--accent); width: 16px; height: 16px; }
+.rank-choices a, .rank-dialog a, .rank-tools button:is(:hover, [aria-pressed=true]),
+.rank-choices :is(button:hover, [aria-pressed=true], label:has(:checked)) { color: var(--accent); border-color: currentColor; }
+.rank-tools .compare-open { background: var(--accent); color: white; }
+.rank-tools button:disabled, .rank-choices label:has(:disabled) { opacity: .55; cursor: not-allowed; }
+.rank-dialog {
+    margin: auto; width: min(960px, 96vw); padding: 0 16px 16px; max-height: 88dvh;
+    background: var(--bg-card); color: var(--text-primary); border: 0; border-radius: 12px;
+}
+.rank-dialog::backdrop { background: rgb(12 23 46 / 55%); }
+.rank-dialog .table-scroll { overflow-x: auto; }
+.rank-dialog table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.rank-dialog :is(th, td) { padding: 12px 8px; border-bottom: 1px solid var(--border); min-width: 132px; overflow-wrap: anywhere; }
+.rank-dialog tr > :first-child { min-width: 52px; position: sticky; left: 0; background: var(--bg-card); color: var(--text-secondary); }
 #rankingList .rank-score { color: var(--accent); font-size: 25px; font-variant-numeric: tabular-nums; }
 #rankingList .rank-score small { color: var(--text-muted); font-size: 12px; }
 #rankingList .btn-primary { padding: 9px 14px; font-size: 14px; min-height: 40px; }
@@ -135,7 +177,7 @@
     #rankingList .rank-tags { margin: 0; width: 100%; }
     #rankingList .rank-desc { font-size: 13px; }
     #rankingList .rank-metrics { display: flex; flex-wrap: wrap; gap: 4px 12px; }
-    #rankingList .rank-action { grid-column: 2; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    #rankingList .rank-action { justify-content: space-between; }
     #rankingList .rank-action .btn { width: auto; flex: none; min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
