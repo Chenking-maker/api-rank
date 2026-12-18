@@ -1,0 +1,5 @@
+{
+  "name": "sailapi",
+  "url": "https://sub.sailapi.top",
+  "description": "sailapi 提供 GPT / Codex 与 Claude 的按量 API 接入，支持 OpenAI Responses 和 Anthropic Messages，按分组与实际 Token 用量计费。"
+}
