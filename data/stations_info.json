@@ -51,7 +51,7 @@
     "url": "https://www.packyapi.ai/register?aff=zrXb",
     "domain": "packyapi.ai",
     "name": "派客代码 (PackyCode)",
-    "description": "企业级AI控制台平台，统一LLM API网关。支持30+模型、7个全球区域PoP、99.9% SLA。国内最早针对Claude Code优化，已是多家中转站上游。支持阿里百炼/MiniMax/GLM/豆包/DeepSeek/千问等国产模型，注册送$1。",
+    "description": "派客代码通过统一网关接入多种模型，提供 Chat Completions、Responses 和 Messages 接口，也支持图片生成和编辑。",
     "models": [
       "claude",
       "gpt",
@@ -64,35 +64,38 @@
       "multi"
     ],
     "price": "low",
-    "free_amount": "注册送$1",
+    "free_amount": "",
     "score": 9.92,
     "response_time": 0.45,
     "alive": true,
     "last_check": "2026-10-31",
     "check_count": 3,
     "display_tags": [
-      "最热",
-      "超低价",
-      "上游供应商"
+      "统一网关",
+      "多模型",
+      "图像编辑"
     ],
     "display_metrics": [
       {
-        "label": "专业",
-        "value": "Claude Code优化",
+        "label": "对话",
+        "value": "Chat Completions",
         "cls": "green"
       },
       {
-        "label": "价格",
-        "value": "超低价",
+        "label": "调用",
+        "value": "Responses",
         "cls": "accent"
       },
       {
-        "label": "口碑",
-        "value": "多站上游",
+        "label": "图像",
+        "value": "生成与编辑",
         "cls": ""
       }
     ],
-    "likes": 0
+    "likes": 0,
+    "source_url": "https://www.packyapi.ai/",
+    "source_excerpt": "The unified LLM API gateway /v1/responses /v1/images/edits",
+    "verified_at": "2026-12-19"
   },
   {
     "url": "https://sui-xiang.com/register?aff=5J3USAV9LQEB",
@@ -1511,7 +1514,7 @@
     "url": "https://www.cscxigua.com/?invite=FRD07354CC8761CED9#register",
     "domain": "cscxigua.com",
     "name": "水果 API",
-    "description": "水果 API 是面向个人与团队的多模型中转站，一个密钥接入 Claude、GPT、Gemini、DeepSeek 等主流模型，OpenAI 兼容地址为 https://api.cscxigua.com/v1，站内提供 Claude Code、Cursor 等工具接入教程。注册送 ¥1 体验额度，DeepSeek 超省版可免费使用；按量付费，模型价格按每百万 token 公开对比；邀请好友充值可获 5% 返利，退款按原比例扣回。",
+    "description": "水果 API 用一个密钥接入 Claude、GPT、Gemini 和 DeepSeek，按实际用量付费，注册不赠额。价格表按每百万 Token 列出输入、缓存读取和输出费用，部分 Claude 模型仅限 Claude Code 使用。",
     "models": [
       "claude",
       "gpt",
@@ -1519,41 +1522,42 @@
       "deepseek"
     ],
     "features": [
-      "multi",
-      "cheap",
-      "docs"
+      "multi"
     ],
-    "price": "low",
-    "free_amount": "注册送¥1",
+    "price": "unknown",
+    "free_amount": "",
     "score": 9.58,
     "response_time": 0.0,
     "alive": true,
     "last_check": "2026-12-14",
     "check_count": 0,
     "display_tags": [
-      "注册送¥1",
-      "邀请返5%",
-      "免费DeepSeek"
+      "按量付费",
+      "多模型",
+      "注册不赠额"
     ],
     "display_metrics": [
       {
-        "label": "福利",
-        "value": "送¥1",
+        "label": "计费",
+        "value": "按用量",
         "cls": "green"
       },
       {
-        "label": "返利",
-        "value": "5%",
+        "label": "报价",
+        "value": "每百万 Token",
         "cls": "accent"
       },
       {
         "label": "接入",
-        "value": "Claude Code",
+        "value": "单密钥",
         "cls": ""
       }
     ],
     "likes": 0,
-    "added": "2026-12-14"
+    "added": "2026-12-14",
+    "source_url": "https://www.cscxigua.com/",
+    "source_excerpt": "一个密钥接入多种模型，按实际用量付费。注册不赠额，每个公网 IP 限注册一个商城账号",
+    "verified_at": "2026-12-19"
   },
   {
     "url": "https://coderplan.ai/register?aff=9liD",
@@ -3624,6 +3628,50 @@
     "added": "2026-12-09"
   },
   {
+    "url": "https://sub.sailapi.top/register?aff=E4EMFT2UEPHQ",
+    "domain": "sub.sailapi.top",
+    "name": "sailapi",
+    "models": [],
+    "features": [
+      "docs"
+    ],
+    "price": "unknown",
+    "score": 9.29,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-19",
+    "check_count": 0,
+    "likes": 0,
+    "added": "2026-12-19",
+    "description": "sailapi 提供统一的模型调用入口。团队可按项目配置访问凭证、隔离权限并跟踪用量。迁移现有应用时，可按文档设置 Base URL、模型名称和请求参数。",
+    "display_tags": [
+      "SDK 兼容",
+      "权限隔离",
+      "用量统计"
+    ],
+    "free_amount": "",
+    "display_metrics": [
+      {
+        "label": "接入",
+        "value": "统一入口",
+        "cls": "green"
+      },
+      {
+        "label": "凭证",
+        "value": "按项目",
+        "cls": "accent"
+      },
+      {
+        "label": "支持",
+        "value": "迁移",
+        "cls": ""
+      }
+    ],
+    "source_url": "https://sub.sailapi.top/",
+    "source_excerpt": "SAIL API 提供模型调用、接入管理、用量统计与迁移支持",
+    "verified_at": "2026-12-19"
+  },
+  {
     "url": "https://gptsapi.net",
     "domain": "gptsapi.net",
     "name": "GptsAPI",
@@ -5302,7 +5350,7 @@
     "url": "https://openrouter.ai",
     "domain": "openrouter.ai",
     "name": "OpenRouter",
-    "description": "全球最知名LLM API聚合商，70+供应商、400+模型、10M+用户、100T月Token。a16z/Stripe背书，新增Claude Fable 5、GPT-5.5、Gemini 3.1 Pro Preview。生态成熟可靠。",
+    "description": "OpenRouter 提供免费模型和按量付费方案。个人开发者可先用免费模型验证应用，再按模型需求和平台手续费选择标准版或商业版。",
     "models": [
       "claude",
       "gpt",
@@ -5313,35 +5361,38 @@
       "enterprise"
     ],
     "price": "medium",
-    "free_amount": "新用户$1免费",
+    "free_amount": "",
     "score": 9.08,
     "response_time": 0.9,
     "alive": true,
     "last_check": "2026-07-06",
     "check_count": 3,
     "display_tags": [
-      "海外原生",
-      "250k+应用",
-      "60+Provider"
+      "免费模型",
+      "按量付费",
+      "企业方案"
     ],
     "display_metrics": [
       {
-        "label": "应用",
-        "value": "全球聚合",
+        "label": "试用",
+        "value": "免费模型",
         "cls": "green"
       },
       {
-        "label": "价格",
+        "label": "标准版",
         "value": "按量付费",
         "cls": "accent"
       },
       {
-        "label": "口碑",
-        "value": "a16z引用",
+        "label": "团队",
+        "value": "商业版",
         "cls": ""
       }
     ],
-    "likes": 0
+    "likes": 0,
+    "source_url": "https://openrouter.ai/pricing",
+    "source_excerpt": "25+ free models / Standard Pay-as-you-go / Business Pay-as-you-go",
+    "verified_at": "2026-12-19"
   },
   {
     "url": "https://zaotu.vip/?invite=yuyTxd3t",

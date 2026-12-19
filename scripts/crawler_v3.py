@@ -745,7 +745,7 @@ class SmartCrawler:
                 score += 0.3
             if info['description']:
                 score += 0.3
-            info['score'] = round(min(score, 9.99), 2)
+            info['score'] = round(min(score, 9.30), 2)
 
             # 检测价格档次
             if any(kw in text for kw in ['低价', '便宜', '0.1倍', '1折', '按量']):
@@ -1051,7 +1051,8 @@ class SmartCrawler:
                 site['description'] = site_info.get('description', site.get('description', ''))
                 site['models'] = site_info.get('models', ['multi'])
                 site['features'] = site_info.get('features', [])
-                site['score'] = site_info.get('score', 7.0)
+                if site.get('score') in (None, ''):
+                    site['score'] = min(site_info.get('score', 7.0), 9.30)
                 site['responseTime'] = site_info.get('response_time', '?')
                 site['freeAmount'] = site_info.get('free_amount', '')
                 valid.append(site)

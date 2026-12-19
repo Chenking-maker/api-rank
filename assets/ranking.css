@@ -210,7 +210,8 @@ body :is(.hero, #ranking, .section-modal, .rank-dialog, .modal) {
 #rankingList .rank-ready .like-btn { flex: none; padding: 6px 8px; border-radius: 9px; }
 #rankingList .rank-ready .rank-tags { margin: 0; display: flex; align-items: center; gap: 6px; width: 100%; }
 #rankingList .rank-ready .tag { padding: 3px 7px; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--ui-link); background: var(--ui-tint); }
-#rankingList .rank-ready:not(.show-description) .tag:nth-child(n+3):not(.tag-official) { display: none; }
+#rankingList .rank-tags { flex-wrap: wrap; height: auto; max-height: none; overflow: visible; }
+#rankingList .rank-tags .tag { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
 #rankingList .rank-more { margin-left: auto; border: 0; background: none; color: var(--ui-link); font-size: 12px; padding: 4px 0 4px 6px; cursor: pointer; }
 #rankingList .rank-more[aria-expanded=true] svg { transform: rotate(180deg); }
 #rankingList .rank-ready .rank-desc { font-size: 13px; line-height: 1.6; white-space: normal; overflow-wrap: anywhere; }
@@ -322,6 +323,15 @@ body :is(.rank-dialog, .section-modal, .modal) { border-radius: 18px; background
     display: flex; align-items: center; gap: 7px; writing-mode: vertical-rl; width: 32px; padding: 12px 0;
     font: 600 13px/1.2 var(--ui-font); letter-spacing: 2px; color: var(--ui-link); background: var(--ui-panel);
     border: 1px solid var(--ui-line); border-left: 0; border-radius: 0 12px 12px 0; box-shadow: var(--ui-shadow); cursor: pointer;
+}
+@media (max-width: 768px) {
+    #rankingList.ranking-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+    #rankingList .rank-card.rank-ready:not([hidden]):not(.dead) { padding: 10px 7px; min-width: 0; }
+    #rankingList .rank-ready :is(.rank-info-top,.rank-action) { flex-wrap: wrap; gap: 5px; }
+    #rankingList .rank-ready .rank-name { order: 1; flex-basis: 100%; overflow-wrap: anywhere; }
+    #rankingList .rank-ready .rank-metrics { grid-template-columns: minmax(0,1fr); gap: 5px; }
+    #rankingList .rank-ready .metric { flex-direction: row; flex-wrap: wrap; overflow-wrap: anywhere; }
+    #rankingList .rank-ready .rank-action .btn { width: 100%; padding-inline: 3px; }
 }
 .rank-guide-toggle:hover { background: var(--ui-tint); }
 .rank-dialog.rank-guide { width: min(400px,94vw); padding: 8px 22px 24px; font-size: 14px; }
