@@ -303,6 +303,8 @@
             text-decoration: none;
         }
 
+        #local-tools .tool-card > p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
+        #local-tools .tool-card > strong { margin-top: auto; color: var(--accent); font-size: 14px; }
         .tool-top {
             display: flex;
             align-items: center;
@@ -669,43 +671,8 @@
                 <a href="status.html" class="tool-card"><h3>测速状态地图</h3><p>测量 API 响应时间，查看各站历史表现。</p><strong>查看测速 →</strong></a>
                 <a href="ai-team.html" class="tool-card"><h3>AI 团队</h3><p>分配任务，让不同模型依次协作。</p><strong>创建任务 →</strong></a>
 
-                <a href="img-prompt.html" class="tool-card">
-                    <div class="tool-top">
-                        <div class="tool-icon"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l5-5 4 4 4-5 5 6M9 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></div>
-                        <div class="tool-title">
-                            <h3>图片反推提示词</h3>
-                            <span class="tool-cat">提示词工程</span>
-                        </div>
-                    </div>
-                    <p class="tool-desc">上传任意图片，AI 从九大维度智能拆解，一键反推高质量绘图提示词；支持 GPT 生图 / Midjourney / Stable Diffusion / Flux 多格式输出，可直接复制使用。</p>
-                    <div class="tool-foot">
-                        <div class="tool-tags">
-                            <span class="tool-tag">图片理解</span>
-                            <span class="tool-tag">多格式</span>
-                            <span class="tool-tag">流式输出</span>
-                        </div>
-                        <span class="tool-go">立即使用 <svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
-                    </div>
-                </a>
-
-                <a href="creative-tools.html" class="tool-card">
-                    <div class="tool-top">
-                        <div class="tool-icon"><svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4l6 6M6 12L16 2l6 6-10 10-9 3zM6 12l6 6"/></svg></div>
-                        <div class="tool-title">
-                            <h3>在线绘图 / 视频专区</h3>
-                            <span class="tool-cat">AI 生成</span>
-                        </div>
-                    </div>
-                    <p class="tool-desc">输入 API Key 即可在线生成 AI 图片与视频，支持 GPT-Image-2、Nano Banana 2、Midjourney V7、Sora 2、可灵 3.0 等最新模型，Key 仅保存在本地浏览器。</p>
-                    <div class="tool-foot">
-                        <div class="tool-tags">
-                            <span class="tool-tag">AI绘图</span>
-                            <span class="tool-tag">AI视频</span>
-                            <span class="tool-tag">在线生成</span>
-                        </div>
-                        <span class="tool-go">立即使用 <svg class="tool-svg" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
-                    </div>
-                </a>
+                <a href="img-prompt.html" class="tool-card"><h3>图片反推提示词</h3><p>上传参考图片，提取绘图提示词。</p><strong>上传图片 →</strong></a>
+                <a href="creative-tools.html" class="tool-card"><h3>在线绘图与视频</h3><p>输入提示词，生成图片或视频。</p><strong>开始创作 →</strong></a>
 
                 <a href="https://chenking-maker.github.io/xingzuo-zhuangyixia/" target="_blank" rel="noopener noreferrer" class="tool-card">
                     <div class="tool-top">
