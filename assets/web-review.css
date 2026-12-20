@@ -29,8 +29,16 @@ main.web-review {width:min(960px,94%);margin:40px auto 64px}
 #wrRun:hover {background:#104d98}
 .wr-meta {margin:10px 2px;color:var(--wr-muted);font-size:12px}
 #wrProgress {width:100%;height:8px;accent-color:#2477da;margin-bottom:10px}
-#deadListContent {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:9px}
-#deadListContent article {border:1px solid var(--wr-line);border-radius:16px;padding:13px 15px;background:var(--wr-paper);overflow-wrap:anywhere}
+#deadListContent,.wr-archive #wrArchiveContent,.wr-watch #wrWatchContent {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:9px}
+#deadListContent article,.wr-archive article,.wr-watch article {border:1px solid var(--wr-line);border-radius:16px;padding:13px 15px;background:var(--wr-paper);overflow-wrap:anywhere}
+.wr-archive,.wr-watch {margin-top:24px}
+.web-review .wr-archive h2,.web-review .wr-watch h2 {margin:0;font-size:19px}
+.wr-archive-head {display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.wr-archive-head>span {font-size:12px;color:var(--wr-muted)}
+.wr-archive #wrArchiveCount,.wr-watch #wrWatchCount {font-size:14px;color:var(--wr-muted)}
+.wr-archive .wr-record {color:#ac3c35}
+.wr-archive #wrArchiveContent>p,.wr-watch #wrWatchContent>p {padding:13px 15px;border:1px dashed var(--wr-line);border-radius:12px}
+#deadListContent {margin-top:24px}
 #deadListContent article a {color:var(--wr-ink);font-size:15px}
 #deadListContent small,.wr-record,.wr-note {display:block;font-size:12px;color:var(--wr-muted);font-variant-numeric:tabular-nums}
 .wr-record {margin-top:4px}

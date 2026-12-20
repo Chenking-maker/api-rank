@@ -378,5 +378,7 @@
     "alive": false,
     "date": "2026-08-22",
     "msg": "Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://au"
-  }
+  },
+  "key.x-dun.com": {"alive": false, "date": null, "msg": "待首次官网复核"},
+  "api.bikapi.net": {"alive": false, "date": null, "msg": "待首次官网复核"}
 }

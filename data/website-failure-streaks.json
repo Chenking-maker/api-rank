@@ -1,0 +1,16 @@
+{
+  "key.x-dun.com": {
+    "failures": 0,
+    "archived": false,
+    "status": "watch",
+    "url": "https://key.x-dun.com/register?aff=M3PUZHQWMTQE",
+    "name": "x-盾中转站"
+  },
+  "api.bikapi.net": {
+    "failures": 0,
+    "archived": false,
+    "status": "watch",
+    "url": "https://api.bikapi.net/register?aff=TBZ6UHHF5G8T",
+    "name": "比克 API（BIKAPI）"
+  }
+}

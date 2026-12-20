@@ -238,7 +238,6 @@
         "name": "Doro API",
         "reason": "标记为失效(alive=false)"
     },
-
     {
         "url": "https://apimart.ai",
         "domain": "apimart.ai",
@@ -340,5 +339,19 @@
         "domain": "apikey.fun",
         "name": "ApiKey.fun",
         "reason": "标记为失效(alive=false)"
+    },
+    {
+        "url": "https://key.x-dun.com/register?aff=M3PUZHQWMTQE",
+        "name": "x-盾中转站",
+        "domain": "key.x-dun.com",
+        "status": "watch",
+        "official_failures": 0
+    },
+    {
+        "url": "https://api.bikapi.net/register?aff=TBZ6UHHF5G8T",
+        "name": "比克 API（BIKAPI）",
+        "domain": "api.bikapi.net",
+        "status": "watch",
+        "official_failures": 0
     }
 ]

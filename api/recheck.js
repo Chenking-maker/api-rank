@@ -3,11 +3,13 @@ const dns = require('node:dns').promises;
 const { BlockList } = require('node:net');
 const history = require('../data/dead_sites.json');
 const cache = require('../data/daily_check_cache.json');
+let streaks = {};
+try { streaks = require('../data/website-failure-streaks.json'); } catch { /* Deploys preceding the first review have no streak data yet. */ }
 
 const domains = new Map();
-for (const [domain, record] of Object.entries(cache)) if (!record.alive) domains.set(domain, domain);
+for (const [domain, record] of Object.entries(cache)) if (!record.alive && !streaks[domain]?.archived) domains.set(domain, domain);
 for (const site of history) {
-  if (cache[site.domain]?.alive || !site.domain) continue;
+  if (cache[site.domain]?.alive || site.official_failures >= 3 || streaks[site.domain]?.archived || !site.domain) continue;
   const host = new URL(site.url).hostname;
   domains.set(site.domain, host);
   domains.set(host, host);
