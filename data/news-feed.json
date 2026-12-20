@@ -1,19 +1,47 @@
 {
-  "updated_at": "2026-12-17T03:33:45Z",
+  "updated_at": "2026-12-20T05:07:42Z",
   "items": [
+    {
+      "title": "OpenAI Python SDK v3.74.1 发布：性能改进",
+      "summary": "官方发布说明摘录：“avoid copying growing text while draining Responses streams”",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.74.1",
+      "date": "2026-12-18T21:48:54Z",
+      "source": "OpenAI"
+    },
+    {
+      "title": "Anthropic Python SDK v2.23.0 发布：新增功能",
+      "summary": "官方发布说明摘录：“add Claude Science to the product filter of the usage and cost reports”",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
+      "date": "2026-12-18T18:43:12Z",
+      "source": "Anthropic"
+    },
+    {
+      "title": "OpenAI Python SDK v3.74.0 发布：新增功能",
+      "summary": "官方发布说明摘录：“add Live speech eagerness, audio delegation and WebRTC video”",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.74.0",
+      "date": "2026-12-18T17:09:18Z",
+      "source": "OpenAI"
+    },
+    {
+      "title": "Google Gen AI Python SDK v3.12.0 发布：新增功能",
+      "summary": "官方发布说明摘录：“Update sdk model enum”",
+      "url": "https://github.com/googleapis/python-genai/releases/tag/v3.12.0",
+      "date": "2026-12-18T16:29:31Z",
+      "source": "Google Gen AI"
+    },
+    {
+      "title": "OpenAI Python SDK v3.73.0 发布：新增功能",
+      "summary": "官方发布说明摘录：“support audio in Responses tool results”",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.73.0",
+      "date": "2026-12-18T03:37:56Z",
+      "source": "OpenAI"
+    },
     {
       "title": "Google Gen AI Python SDK v3.11.1 发布：问题修复",
       "summary": "从生成的 GenAI SDK 中移除了未使用的 Live Interactions 字段。",
       "url": "https://github.com/googleapis/python-genai/releases/tag/v3.11.1",
       "date": "2026-12-16T23:25:51Z",
       "source": "Google Gen AI"
-    },
-    {
-      "title": "OpenAI Python SDK v3.72.0 发布：新增功能",
-      "summary": "可读取智能体会话的结果状态。",
-      "url": "https://github.com/openai/openai-python/releases/tag/v3.72.0",
-      "date": "2026-12-16T22:29:46Z",
-      "source": "OpenAI"
     },
     {
       "title": "Google Gen AI Python SDK v3.11.0 发布：新增功能",
@@ -30,38 +58,10 @@
       "source": "Anthropic"
     },
     {
-      "title": "OpenAI Python SDK v3.71.0 发布：新增功能",
-      "summary": "支持管理组织的 Webhook 端点。",
-      "url": "https://github.com/openai/openai-python/releases/tag/v3.71.0",
-      "date": "2026-12-16T06:52:09Z",
-      "source": "OpenAI"
-    },
-    {
-      "title": "OpenAI Python SDK v3.70.0 发布：新增功能",
-      "summary": "新增智能体会话预算预警事件。",
-      "url": "https://github.com/openai/openai-python/releases/tag/v3.70.0",
-      "date": "2026-12-16T01:52:35Z",
-      "source": "OpenAI"
-    },
-    {
-      "title": "Google Gen AI Python SDK v3.10.0 发布：新增功能",
-      "summary": "视频处理新增 MediaProcessing.AUTO 枚举值。",
-      "url": "https://github.com/googleapis/python-genai/releases/tag/v3.10.0",
-      "date": "2026-12-15T20:16:26Z",
-      "source": "Google Gen AI"
-    },
-    {
       "title": "Anthropic Python SDK v2.21.0 发布：新增功能",
       "summary": "删除操作的响应新增 skill_id、message_batch_id 等字段，原 id 字段标记为弃用。",
       "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
       "date": "2026-12-14T20:12:18Z",
-      "source": "Anthropic"
-    },
-    {
-      "title": "Anthropic Python SDK v2.20.0 发布：新增功能",
-      "summary": "用量和费用报告支持按 claude.ai 项目筛选和分组。",
-      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.20.0",
-      "date": "2026-12-10T18:10:09Z",
       "source": "Anthropic"
     }
   ]
