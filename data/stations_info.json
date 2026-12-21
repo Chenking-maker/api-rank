@@ -7076,12 +7076,13 @@
     "url": "https://api.linktoagi.com/sign-up?aff=ydHk",
     "domain": "linktoagi.com",
     "name": "LinkAGI",
-    "description": "LinkAGI 是 GPT/Codex 一手号源池，同时提供 Claude、Gemini 等模型，支持 OpenAI 兼容接口、Responses API、流式输出、工具调用与图片生成，可直连 Codex、Claude Code、Gemini CLI。分组倍率按需选择并公开：Codex Sale 0.08x、Plus 0.15x、Pro 0.25x、Pro+ 0.35x，从轻量试跑到高强度编程都有对应预算档；按量计费，人民币最低充值 1 元，支持支付宝/微信。站内福利为活动性质的 5 元 API 额度——注册后加群并留言由人工发放，并非注册自动到账，参与前建议先确认活动是否仍在进行。",
+    "description": "LinkAGI 是面向 Codex、Claude Code 与 Gemini CLI 的多模型 API 中转站，提供 OpenAI 兼容、Anthropic 与 Gemini 原生接口，支持流式输出、工具调用和图片生成。分组按量计费，12 月 19 日起 Codex Sale / Plus 分组倍率为 0.10x / 0.16x，Pro+ 为 0.35x，最低充值 5 元；官方线路标注国内三网直连。新用户赠送体验额度需按官网公告进群联系客服人工领取，并非注册自动到账，具体金额与资格以页面及客服说明为准。",
     "models": [
       "claude",
       "gpt",
       "gemini",
-      "deepseek"
+      "deepseek",
+      "codex"
     ],
     "features": [
       "一手号源",
@@ -7095,31 +7096,34 @@
     "score": 8.5,
     "response_time": 0.38,
     "check_count": 3,
-    "last_check": "2026-07-29",
+    "last_check": "2026-12-21",
     "last_response_time": 0.38,
     "display_tags": [
-      "Codex 0.08x",
-      "一手号源",
-      "1元起充"
+      "Codex 0.10x",
+      "5元起充",
+      "国内三网直连"
     ],
     "display_metrics": [
       {
         "label": "Codex",
-        "value": "Sale 0.08x",
+        "value": "Sale 0.10x",
         "cls": "green"
       },
       {
-        "label": "Plus/Pro",
-        "value": "0.15x/0.25x",
+        "label": "Plus/Pro+",
+        "value": "0.16x/0.35x",
         "cls": "accent"
       },
       {
-        "label": "福利",
-        "value": "加群领5元",
+        "label": "线路",
+        "value": "国内三网直连",
         "cls": ""
       }
     ],
-    "free_amount": "加群留言领 5 元 API 活动额度（人工发放）"
+    "free_amount": "新用户赠送体验额度（需进群联系客服人工领取，非注册自动到账）",
+    "source_url": "https://api.linktoagi.com/api/status",
+    "source_excerpt": "倍率调整（2026-12-19）：Codex | Sale 0.10，Codex | Plus 0.16；公告：新用户赠送体验额度，进群联系客服领取；线路：国内三网直连。",
+    "verified_at": "2026-12-21"
   },
   {
     "url": "https://chain888.vip/register?aff=2VWU8D79ZSF4",
@@ -9443,5 +9447,227 @@
     "display_metrics": [],
     "likes": 0,
     "dead_reason": "域名无法解析 (net::ERR_NAME_NOT_RESOLVED)"
+  },
+  {
+    "url": "https://yuantouapi.com/sign-up?aff=M8sf",
+    "domain": "yuantouapi.com",
+    "name": "源头 API",
+    "description": "源头 API 是面向 Claude Code、Codex、Cursor 等工具的统一大模型 API 中转网关，原生支持 OpenAI/Codex、Anthropic Claude（适配 Prompt Cache）与 Gemini，提供双主域名直连和 1:1 按量透明计费。官方标注新用户注册送 $0.20 体验额度、每日签到可领额度，最低 1 元起充；具体模型、分组倍率与活动以站内页面为准。",
+    "models": [
+      "claude",
+      "gpt",
+      "gemini",
+      "deepseek",
+      "codex",
+      "grok",
+      "qwen",
+      "kimi",
+      "glm"
+    ],
+    "features": [
+      "multi",
+      "cheap",
+      "docs",
+      "fast"
+    ],
+    "price": "low",
+    "free_amount": "注册送 $0.20 体验额度，每日签到可领额度",
+    "score": 9.28,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-21",
+    "check_count": 0,
+    "display_tags": [
+      "注册送$0.20",
+      "1元起充",
+      "多协议网关"
+    ],
+    "display_metrics": [
+      {
+        "label": "注册",
+        "value": "$0.20额度",
+        "cls": "green"
+      },
+      {
+        "label": "起充",
+        "value": "¥1",
+        "cls": "accent"
+      },
+      {
+        "label": "线路",
+        "value": "双主域名直连",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-21",
+    "source_url": "https://yuantouapi.com/api/about",
+    "source_excerpt": "统一大模型接口网关；原生支持 Claude Code、Codex 与 Gemini；新用户注册即送 $0.20 体验额度；最低 1 元起充；双主域名直连。",
+    "verified_at": "2026-12-21"
+  },
+  {
+    "url": "https://api.yqiai.ai/g/AE25RHKAGEQM",
+    "domain": "api.yqiai.ai",
+    "name": "元启AI（YQI AI）",
+    "description": "元启 AI 是 AI 大模型 API 聚合平台，用一个 Base URL 接入 Claude、GPT、Gemini、DeepSeek、Grok、GLM、Kimi 等 62 个模型，兼容 OpenAI 与 Anthropic 原生协议，支持按量或套餐计费。按量最低充值 ¥10、实付 ¥1 到账 $1；新号可领 $10 测试额度，需注册后加售前 QQ 群私聊客服发送「注册邮箱 领额度」人工领取，每号限领一次。",
+    "models": [
+      "claude",
+      "gpt",
+      "gemini",
+      "deepseek",
+      "grok",
+      "glm",
+      "kimi",
+      "qwen",
+      "minimax"
+    ],
+    "features": [
+      "multi",
+      "docs",
+      "cheap"
+    ],
+    "price": "medium",
+    "free_amount": "新号可领 $10 测试额度（需加售前 QQ 群私聊客服发送「注册邮箱 领额度」人工领取，每号限 1 次）",
+    "score": 9.29,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-21",
+    "check_count": 0,
+    "display_tags": [
+      "62个模型",
+      "新号送$10",
+      "人工领额度"
+    ],
+    "display_metrics": [
+      {
+        "label": "模型",
+        "value": "62个",
+        "cls": "green"
+      },
+      {
+        "label": "起充",
+        "value": "¥10",
+        "cls": "accent"
+      },
+      {
+        "label": "测试额",
+        "value": "$10人工领",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-21",
+    "source_url": "https://api.yqiai.ai/coupon",
+    "source_excerpt": "一个 Base URL 接入 Claude、GPT、Gemini 等 62 个模型，兼容 OpenAI 与 Anthropic 协议；按量最低充值 ¥10；新号可领 $10 测试额度，注册后加售前 QQ 群私聊客服发送「注册邮箱 领额度」。",
+    "verified_at": "2026-12-21"
+  },
+  {
+    "url": "https://xiu.ai/zh/?ref=7KFVZ8KW",
+    "domain": "xiu.ai",
+    "name": "XiuAI",
+    "description": "XiuAI 提供 Claude、GPT、Gemini、DeepSeek、GLM、Qwen、Kimi 等 44 个主流模型的统一 API 服务，支持 OpenAI、Anthropic 与 Gemini 原生协议，按量付费并兼容现有工具。官网公开各模型输入、输出、缓存与图片等计费单价，并声明默认不保留普通对话正文、不使用请求或回复训练模型；具体价格与数据范围以官网为准。",
+    "models": [
+      "claude",
+      "gpt",
+      "gemini",
+      "deepseek",
+      "glm",
+      "qwen",
+      "kimi",
+      "image"
+    ],
+    "features": [
+      "multi",
+      "cheap",
+      "docs",
+      "enterprise"
+    ],
+    "price": "low",
+    "free_amount": "",
+    "score": 9.49,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-21",
+    "check_count": 0,
+    "display_tags": [
+      "原生协议",
+      "公开折扣价",
+      "零数据保留"
+    ],
+    "display_metrics": [
+      {
+        "label": "模型",
+        "value": "44个",
+        "cls": "green"
+      },
+      {
+        "label": "协议",
+        "value": "三大原生协议",
+        "cls": "accent"
+      },
+      {
+        "label": "数据",
+        "value": "零数据保留",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-21",
+    "source_url": "https://xiu.ai/zh/pricing",
+    "source_excerpt": "支持 OpenAI、Anthropic 与 Gemini 原生协议，44 个模型按量付费；公开输入、输出、缓存与图片等单价；普通文本对话正文默认不留存，不使用请求或回复训练模型。",
+    "verified_at": "2026-12-21"
+  },
+  {
+    "url": "https://thinkapi.ai/auth/register?invite=2EDXFJ",
+    "domain": "thinkapi.ai",
+    "name": "ThinkAPI",
+    "description": "ThinkAPI 是面向 Claude 与 GPT 等主流模型的 AI API 接入平台，支持 Anthropic Messages、OpenAI Chat Completions/Responses，可用于 Claude Code 与 Codex。提供独立 API 密钥、服务分组、额度上限与有效期管理，支持按 Token 用量与请求核对费用，并公开各服务分组最近 24 小时健康状态；具体模型与资费以工作台为准。",
+    "models": [
+      "claude",
+      "gpt",
+      "gemini",
+      "deepseek",
+      "glm",
+      "kimi"
+    ],
+    "features": [
+      "multi",
+      "docs",
+      "stable"
+    ],
+    "price": "medium",
+    "free_amount": "",
+    "score": 9.42,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-21",
+    "check_count": 0,
+    "display_tags": [
+      "Claude/GPT",
+      "公开服务状态",
+      "独立密钥限额"
+    ],
+    "display_metrics": [
+      {
+        "label": "协议",
+        "value": "Anthropic/OpenAI",
+        "cls": "green"
+      },
+      {
+        "label": "管理",
+        "value": "分组/限额",
+        "cls": "accent"
+      },
+      {
+        "label": "监控",
+        "value": "24h状态",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-21",
+    "source_url": "https://thinkapi.ai/zh",
+    "source_excerpt": "一个平台连接主流 AI 模型；支持 Anthropic Messages 与 OpenAI Chat Completions/Responses，服务 Claude Code 与 Codex；独立密钥、服务分组、额度与有效期；公开 24 小时服务状态。",
+    "verified_at": "2026-12-21"
   }
 ]
