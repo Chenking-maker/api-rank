@@ -1,0 +1,5 @@
+{
+  "name": "源头 API",
+  "url": "https://yuantouapi.com",
+  "description": "多协议大模型 API 中转网关，原生支持 OpenAI/Codex、Anthropic Claude（适配 Claude Code 及 Prompt Cache）与 Gemini，1:1 按量透明计费，最低 1 元起充。"
+}
