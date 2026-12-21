@@ -7076,7 +7076,7 @@
     "url": "https://api.linktoagi.com/sign-up?aff=ydHk",
     "domain": "linktoagi.com",
     "name": "LinkAGI",
-    "description": "LinkAGI 是 GPT/Codex 一手号源池，同时提供 Claude、Gemini 等模型，支持 OpenAI 兼容接口、Responses API、流式输出、工具调用与图片生成，可直连 Codex、Claude Code、Gemini CLI。分组倍率按需选择并公开：Codex Sale 0.08x、Plus 0.15x、Pro 0.25x、Pro+ 0.35x，从轻量试跑到高强度编程都有对应预算档；按量计费，人民币最低充值 1 元，支持支付宝/微信。站内福利为活动性质的 5 元 API 额度——注册后加群并留言由人工发放，并非注册自动到账，参与前建议先确认活动是否仍在进行。",
+    "description": "LinkAGI 提供 GPT、Claude、Gemini 等模型 API，不对中国大陆用户开放。Codex 分组倍率为 Sale 0.10、Plus 0.16、Pro 0.25、Pro+ 0.35。按量计费，5 元起充。",
     "models": [
       "claude",
       "gpt",
@@ -7098,28 +7098,28 @@
     "last_check": "2026-07-29",
     "last_response_time": 0.38,
     "display_tags": [
-      "Codex 0.08x",
-      "一手号源",
-      "1元起充"
+      "Codex 0.10x",
+      "中国大陆以外",
+      "5元起充"
     ],
     "display_metrics": [
       {
         "label": "Codex",
-        "value": "Sale 0.08x",
+        "value": "Sale 0.10x",
         "cls": "green"
       },
       {
         "label": "Plus/Pro",
-        "value": "0.15x/0.25x",
+        "value": "0.16x/0.25x",
         "cls": "accent"
       },
       {
         "label": "福利",
-        "value": "加群领5元",
+        "value": "申请领5元",
         "cls": ""
       }
     ],
-    "free_amount": "加群留言领 5 元 API 活动额度（人工发放）"
+    "free_amount": "新用户加群并在活动帖留言，联系客服核对后发放 5 元 API 体验额度"
   },
   {
     "url": "https://chain888.vip/register?aff=2VWU8D79ZSF4",
