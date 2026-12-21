@@ -1,0 +1,5 @@
+{
+  "name": "XiuAI",
+  "url": "https://xiu.ai",
+  "description": "按量使用 Claude、GPT、Gemini 等模型，支持 OpenAI、Anthropic 与 Gemini 原生协议。各模型输入、输出、缓存与图片计价以官网公开价格页为准。"
+}
