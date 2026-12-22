@@ -9669,5 +9669,57 @@
     "source_url": "https://thinkapi.ai/zh",
     "source_excerpt": "一个平台连接主流 AI 模型；支持 Anthropic Messages 与 OpenAI Chat Completions/Responses，服务 Claude Code 与 Codex；独立密钥、服务分组、额度与有效期；公开 24 小时服务状态。",
     "verified_at": "2026-12-21"
+  },
+  {
+    "url": "https://sub2api.wishtoapp.com/register?aff=Y5FWSYGP26JX",
+    "domain": "sub2api.wishtoapp.com",
+    "name": "码愿 WishToApp",
+    "description": "码愿 WishToApp 提供 GPT、Claude、Grok、DeepSeek、Kimi 和 MiniMax 等模型的 API 接入，也支持图像生成。开发者可按任务选择模型分组，在控制台查看计费倍率、管理 API Key 并核对用量。平台以人民币标示额度，实际支付仅支持 USDT。官网条款明确不向中国大陆及香港地区用户提供服务。",
+    "models": ["gpt", "claude", "grok", "deepseek", "kimi", "minimax", "image"],
+    "features": ["multi"],
+    "price": "unknown",
+    "free_amount": "",
+    "score": 9.28,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-22",
+    "check_count": 0,
+    "display_tags": ["分组计费", "图像生成", "仅限USDT支付"],
+    "display_metrics": [
+      {"label": "模型", "value": "GPT / Claude 等", "cls": "green"},
+      {"label": "计价", "value": "人民币额度", "cls": "accent"},
+      {"label": "地域", "value": "大陆及香港不可用", "cls": ""}
+    ],
+    "likes": 0,
+    "added": "2026-12-22",
+    "source_url": "https://sub2api.wishtoapp.com/",
+    "source_excerpt": "多模型 API 中转：GPT、Claude、Grok、DeepSeek、Kimi、MiniMax与图像生成，分组计费，自助接入。服务条款限制中国大陆及香港地区用户，充值协议列明仅支持 USDT。",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "url": "https://opengate.stream/?aff=qxR7",
+    "domain": "opengate.stream",
+    "name": "OpenGate",
+    "description": "OpenGate 用一把 API Key 接入 GPT、Claude、Gemini、Grok、DeepSeek、GLM 和 Kimi 等模型，支持 Codex、Claude Code 和 Cursor。处理长文档或多轮对话时，Claude 可通过 Anthropic 原生接口使用 1M 上下文，命中提示词缓存的部分按普通输入价的 10% 计费。官网公告显示，人民币直充 10 元起，按 1:1 计入额度，余额长期有效。",
+    "models": ["gpt", "claude", "gemini", "grok", "deepseek", "glm", "kimi", "codex", "image"],
+    "features": ["multi", "docs"],
+    "price": "unknown",
+    "free_amount": "",
+    "score": 9.29,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-22",
+    "check_count": 0,
+    "display_tags": ["1:1人民币直充", "Claude 1M", "缓存读取0.1×"],
+    "display_metrics": [
+      {"label": "直充", "value": "10元起", "cls": "green"},
+      {"label": "余额", "value": "永久有效", "cls": "accent"},
+      {"label": "接口", "value": "Anthropic 原生", "cls": ""}
+    ],
+    "likes": 0,
+    "added": "2026-12-22",
+    "source_url": "https://opengate.stream/api/status",
+    "source_excerpt": "全站支持 ¥10–¥5,000 任意金额 1:1 人民币实价直充，永不过期。Claude 原生 /v1/messages 通道支持 90% Prompt Cache 缓读与 1M 长窗。",
+    "verified_at": "2026-12-22"
   }
 ]
