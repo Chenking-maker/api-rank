@@ -1,8 +1,47 @@
-# API Rank · AI API 中转站排行榜
+# AI API 中转站排行榜｜GPT、Claude、Gemini API 中转推荐
 
-**[打开主站](https://api-rank-lake.vercel.app/)** · [快速选站](https://api-rank-lake.vercel.app/#finderModal) · [全部站点](https://api-rank-lake.vercel.app/all-stations.html) · [API 测速](https://api-rank-lake.vercel.app/status.html) · [模型竞技场](https://api-rank-lake.vercel.app/arena.html) · [提交收录](https://api-rank-lake.vercel.app/submit.html)
+**[打开 API Rank 排行榜网站](https://api-rank-lake.vercel.app/)** · [查看全部 215 家 AI API 中转站](https://api-rank-lake.vercel.app/all-stations.html) · [快速选站](https://api-rank-lake.vercel.app/#finderModal) · [测速状态地图](https://api-rank-lake.vercel.app/status.html) · [模型竞技场](https://api-rank-lake.vercel.app/arena.html) · [提交收录](https://api-rank-lake.vercel.app/submit.html)
 
-API Rank 帮助开发者比较 Claude、GPT、Gemini、DeepSeek 等模型的第三方 API 中转站和聚合网关。先按用途与预算缩小范围，再用自己的请求验证速度、回答质量和实际扣费。
+API Rank 是 AI API 中转站排行榜与多模型 API 网关对比网站，帮助开发者查找 GPT API 中转、Claude API 中转、Gemini API 中转、Codex API、Claude Code API、DeepSeek 与 Grok 等服务。榜单按综合评分排序，提供模型覆盖、计费方式、公开倍率、注册入口和独立站点详情；价格、活动与可用性以服务商官网实时说明为准。
+
+## AI API 中转站排行榜 Top 30
+
+以下为当前综合评分前 30 名。点击站点名称查看模型、计费与使用说明，点击「注册」进入服务商页面。第 30 名之后的更多 AI 中转站，请访问[官网全部排行榜](https://api-rank-lake.vercel.app/all-stations.html)。
+
+| 排名 | AI API 中转站 | 评分 | 主要模型 / 特点 | 注册 |
+|---:|---|---:|---|---|
+| 1 | [TeamoRouter](https://api-rank-lake.vercel.app/stations/teamorouter-com.html) | 9.94 | claude、gpt、gemini、deepseek | [注册](https://teamorouter.com/?i=ad992e768a) |
+| 2 | [派客代码 (PackyCode)](https://api-rank-lake.vercel.app/stations/packyapi-ai.html) | 9.92 | claude、gpt、gemini、domestic | [注册](https://www.packyapi.ai/register?aff=zrXb) |
+| 3 | [随想](https://api-rank-lake.vercel.app/stations/sui-xiang-com.html) | 9.86 | claude、gpt、gemini、grok | [注册](https://sui-xiang.com/register?aff=5J3USAV9LQEB) |
+| 4 | [Right Code](https://api-rank-lake.vercel.app/stations/rightapi-ai.html) | 9.84 | claude、gpt、gemini、cheap | [注册](https://rightapi.ai/register?aff=56503380) |
+| 5 | [OpenOx](https://api-rank-lake.vercel.app/stations/openox-tech.html) | 9.80 | claude、gpt、gemini | [注册](https://openox.tech/r/46525) |
+| 6 | [QCode.cc](https://api-rank-lake.vercel.app/stations/qcode-cc.html) | 9.78 | claude、gpt、glm、kimi | [注册](https://qcode.cc/?ref=QC68240BN5MS) |
+| 7 | [aruhub API](https://api-rank-lake.vercel.app/stations/aruhub-com.html) | 9.77 | claude、gpt、gemini、grok | [注册](https://aruhub.com/sign-up?aff=kJbM) |
+| 8 | [a6api](https://api-rank-lake.vercel.app/stations/a6api-com.html) | 9.75 | claude、gpt、gemini、deepseek | [注册](https://a6api.com/?auth=register&aff=AUyB) |
+| 9 | [apinebula](https://api-rank-lake.vercel.app/stations/api-yhlxj-ai.html) | 9.71 | claude、gpt、gemini | [注册](https://api.yhlxj.ai/0gDuPn) |
+| 10 | [无限星河AI](https://api-rank-lake.vercel.app/stations/infistar-ai.html) | 9.69 | claude、gpt、gemini、deepseek | [注册](https://infistar.ai/register?aff=E5A9B3X8&ref_source=link) |
+| 11 | [云舟API](https://api-rank-lake.vercel.app/stations/yzapi-dev.html) | 9.69 | claude、gpt、gemini、deepseek | [注册](https://yzapi.dev/register?aff=APIRANK) |
+| 12 | [七牛云](https://api-rank-lake.vercel.app/stations/qiniu-com.html) | 9.68 | claude、gpt、gemini | [注册](https://www.qiniu.com/ai-partner?contact-ways=iKuDOE-YiZM8FBEeakfnO9Q) |
+| 13 | [肖恩AI (SeanAI)](https://api-rank-lake.vercel.app/stations/supxh-xin.html) | 9.65 | claude、gpt、gemini | [注册](https://free.supxh.xin/register?code=XVGW49) |
+| 14 | [草莓 API (Caomei API)](https://api-rank-lake.vercel.app/stations/caomei-api-com.html) | 9.65 | claude、gpt、gemini、deepseek | [注册](https://caomei-api.com/register?aff=APIRANK) |
+| 15 | [HardysAPI](https://api-rank-lake.vercel.app/stations/hardysapi-com.html) | 9.64 | claude、gpt、gemini、grok | [注册](https://hardysapi.com/register?aff=2HLG7KF995SP) |
+| 16 | [MartLLM](https://api-rank-lake.vercel.app/stations/martllm-com.html) | 9.64 | gpt、claude、gemini、deepseek | [注册](https://martllm.com/?ref=zdxsqxi) |
+| 17 | [iAgent](https://api-rank-lake.vercel.app/stations/ai-iagent-dev.html) | 9.64 | claude、gpt、gemini、grok | [注册](https://ai.iagent.dev/register?aff=7LANGRHRL7FC) |
+| 18 | [优创OPC-AI](https://api-rank-lake.vercel.app/stations/np-token6688-com.html) | 9.63 | image、gpt、claude、gemini | [注册](https://np.token6688.com/signup?ref=K73BVWS45FQ77ZQ2) |
+| 19 | [AI Mover](https://api-rank-lake.vercel.app/stations/aimover-cc.html) | 9.62 | gpt、claude、gemini、grok | [注册](https://aimover.cc/register?aff=4MBD6JFQHZCT) |
+| 20 | [synterolink](https://api-rank-lake.vercel.app/stations/synterolink-com.html) | 9.62 | claude、gpt、gemini、grok | [注册](https://synterolink.com/register?aff=SMKPQR5Y57Q3) |
+| 21 | [硅基流动](https://api-rank-lake.vercel.app/stations/siliconflow-cn.html) | 9.62 | domestic、cheap、free | [注册](https://cloud.siliconflow.cn/i/E5yUpjCP) |
+| 22 | [Twinkle Model](https://api-rank-lake.vercel.app/stations/big-model-smart-agi-com.html) | 9.62 | claude、gpt、gemini | [注册](https://big-model.smart-agi.com/register?aff=HC3EJHHKKCMG) |
+| 23 | [STA1N API](https://api-rank-lake.vercel.app/stations/cdn-sta1n-cn.html) | 9.61 | claude、gpt、gemini | [注册](https://cdn.sta1n.cn/sign-up?aff=qaLL) |
+| 24 | [api.foo](https://api-rank-lake.vercel.app/stations/api-foo.html) | 9.60 | claude、gpt、gemini、grok | [注册](https://api.foo/sign-up?aff=GG7D) |
+| 25 | [米尔戈 Mirgo](https://api-rank-lake.vercel.app/stations/mirgo-top.html) | 9.60 | claude、deepseek、glm、kimi | [注册](https://mirgo.top/sign-up?aff=RJVT) |
+| 26 | [老张API (LaoZhang API)](https://api-rank-lake.vercel.app/stations/api2-laozhang-ai.html) | 9.59 | claude、gpt、gemini、grok | [注册](https://api2.laozhang.ai/register/?aff_code=NkYN) |
+| 27 | [gptzzz.ai](https://api-rank-lake.vercel.app/stations/gptzzz-ai.html) | 9.59 | claude、gpt、grok、deepseek | [注册](https://gptzzz.ai/register?aff=CF5WGX2MULRK) |
+| 28 | [楠科南科API](https://api-rank-lake.vercel.app/stations/nanke-pro.html) | 9.59 | claude、gpt、gemini、deepseek | [注册](https://nanke.pro/sign-up?aff=rUKT) |
+| 29 | [XueDingToken (雪顶Token)](https://api-rank-lake.vercel.app/stations/shop-xuedingtoken-com.html) | 9.58 | gpt、claude、gemini | [注册](https://shop.xuedingtoken.com/?invite=2DPLSD7Z) |
+| 30 | [夸父社API](https://api-rank-lake.vercel.app/stations/kuafushe-cc.html) | 9.58 | claude、gpt、gemini、domestic | [注册](https://kuafushe.cc/register?aff=PJ5JGLLZGCVQ) |
+
+> 综合评分用于榜单排序，不代表模型来源或服务稳定性认证。新接入站点的延迟和实测次数未核验时会标为未测；站点活动与资费可能变化。
 
 **English** · Compare LLM API gateways, test OpenAI-compatible endpoints with your own key, and review two anonymous answers side by side. The quick finder only covers recognized referral links. Providers may charge for requests. To suggest a listing, use the submission form and open a public pull request against `master`.
 

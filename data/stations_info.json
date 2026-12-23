@@ -9675,8 +9675,18 @@
     "domain": "sub2api.wishtoapp.com",
     "name": "码愿 WishToApp",
     "description": "码愿 WishToApp 提供 GPT、Claude、Grok、DeepSeek、Kimi 和 MiniMax 等模型的 API 接入，也支持图像生成。开发者可按任务选择模型分组，在控制台查看计费倍率、管理 API Key 并核对用量。平台以人民币标示额度，实际支付仅支持 USDT。官网条款明确不向中国大陆及香港地区用户提供服务。",
-    "models": ["gpt", "claude", "grok", "deepseek", "kimi", "minimax", "image"],
-    "features": ["multi"],
+    "models": [
+      "gpt",
+      "claude",
+      "grok",
+      "deepseek",
+      "kimi",
+      "minimax",
+      "image"
+    ],
+    "features": [
+      "multi"
+    ],
     "price": "unknown",
     "free_amount": "",
     "score": 9.28,
@@ -9684,11 +9694,27 @@
     "alive": true,
     "last_check": "2026-12-22",
     "check_count": 0,
-    "display_tags": ["分组计费", "图像生成", "仅限USDT支付"],
+    "display_tags": [
+      "分组计费",
+      "图像生成",
+      "仅限USDT支付"
+    ],
     "display_metrics": [
-      {"label": "模型", "value": "GPT / Claude 等", "cls": "green"},
-      {"label": "计价", "value": "人民币额度", "cls": "accent"},
-      {"label": "地域", "value": "大陆及香港不可用", "cls": ""}
+      {
+        "label": "模型",
+        "value": "GPT / Claude 等",
+        "cls": "green"
+      },
+      {
+        "label": "计价",
+        "value": "人民币额度",
+        "cls": "accent"
+      },
+      {
+        "label": "地域",
+        "value": "大陆及香港不可用",
+        "cls": ""
+      }
     ],
     "likes": 0,
     "added": "2026-12-22",
@@ -9701,8 +9727,21 @@
     "domain": "opengate.stream",
     "name": "OpenGate",
     "description": "OpenGate 用一把 API Key 接入 GPT、Claude、Gemini、Grok、DeepSeek、GLM 和 Kimi 等模型，支持 Codex、Claude Code 和 Cursor。处理长文档或多轮对话时，Claude 可通过 Anthropic 原生接口使用 1M 上下文，命中提示词缓存的部分按普通输入价的 10% 计费。官网公告显示，人民币直充 10 元起，按 1:1 计入额度，余额长期有效。",
-    "models": ["gpt", "claude", "gemini", "grok", "deepseek", "glm", "kimi", "codex", "image"],
-    "features": ["multi", "docs"],
+    "models": [
+      "gpt",
+      "claude",
+      "gemini",
+      "grok",
+      "deepseek",
+      "glm",
+      "kimi",
+      "codex",
+      "image"
+    ],
+    "features": [
+      "multi",
+      "docs"
+    ],
     "price": "unknown",
     "free_amount": "",
     "score": 9.29,
@@ -9710,16 +9749,284 @@
     "alive": true,
     "last_check": "2026-12-22",
     "check_count": 0,
-    "display_tags": ["1:1人民币直充", "Claude 1M", "缓存读取0.1×"],
+    "display_tags": [
+      "1:1人民币直充",
+      "Claude 1M",
+      "缓存读取0.1×"
+    ],
     "display_metrics": [
-      {"label": "直充", "value": "10元起", "cls": "green"},
-      {"label": "余额", "value": "永久有效", "cls": "accent"},
-      {"label": "接口", "value": "Anthropic 原生", "cls": ""}
+      {
+        "label": "直充",
+        "value": "10元起",
+        "cls": "green"
+      },
+      {
+        "label": "余额",
+        "value": "永久有效",
+        "cls": "accent"
+      },
+      {
+        "label": "接口",
+        "value": "Anthropic 原生",
+        "cls": ""
+      }
     ],
     "likes": 0,
     "added": "2026-12-22",
     "source_url": "https://opengate.stream/api/status",
     "source_excerpt": "全站支持 ¥10–¥5,000 任意金额 1:1 人民币实价直充，永不过期。Claude 原生 /v1/messages 通道支持 90% Prompt Cache 缓读与 1M 长窗。",
     "verified_at": "2026-12-22"
+  },
+  {
+    "url": "https://yumetalk.cloud/sign-up?aff=2Twn",
+    "domain": "yumetalk.cloud",
+    "name": "YumeTalk·梦语",
+    "description": "YumeTalk·梦语是面向 SillyTavern 角色扮演与智能体工作流的 AI API 网关，官网介绍覆盖 Gemini、Claude、GPT、DeepSeek、Grok 等 96 个模型，支持按量与按次计费。平台将额度称为星语，公开说明 1 元可直充 1 星语；当前页面还标注注册赠送 0.5 星语，具体到账条件以控制台活动为准。",
+    "models": [
+      "gemini",
+      "claude",
+      "gpt",
+      "deepseek",
+      "grok"
+    ],
+    "features": [
+      "multi",
+      "docs"
+    ],
+    "price": "unknown",
+    "free_amount": "注册送0.5星语",
+    "score": 9.27,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-23",
+    "check_count": 0,
+    "display_tags": [
+      "96个模型",
+      "SillyTavern",
+      "1元=1星语"
+    ],
+    "display_metrics": [
+      {
+        "label": "模型",
+        "value": "96个",
+        "cls": "green"
+      },
+      {
+        "label": "场景",
+        "value": "酒馆/智能体",
+        "cls": "accent"
+      },
+      {
+        "label": "计费",
+        "value": "按量+按次",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-23",
+    "source_url": "https://yumetalk.cloud/",
+    "source_excerpt": "面向酒馆 SillyTavern 角色扮演与智能体工作流的 AI API 网关，覆盖 Gemini、Claude、GPT、DeepSeek、Grok 等模型；按量与按次计费，1 元=1 星语，注册赠送 0.5 星语。",
+    "verified_at": "2026-12-23"
+  },
+  {
+    "url": "https://pickleportapi.com/register?aff=M5WLAAHUEKKU",
+    "domain": "pickleportapi.com",
+    "name": "川行 PicklePort",
+    "description": "川行 PicklePort 面向成年用户的学习与工作场景，提供 GPT、Claude 和 Gemini 接口，支持 OpenAI 兼容与 Anthropic Messages 协议。模型按系列分组，注册并充值后创建 API 密钥调用；官网公开人民币价目，分别列出输入、输出和缓存单价，费用按实际用量结算。",
+    "models": [
+      "gpt",
+      "claude",
+      "gemini"
+    ],
+    "features": [
+      "multi",
+      "docs"
+    ],
+    "price": "medium",
+    "free_amount": "需注册并充值",
+    "score": 9.26,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-23",
+    "check_count": 0,
+    "display_tags": [
+      "公开人民币价",
+      "输入输出缓存",
+      "支付宝购码"
+    ],
+    "display_metrics": [
+      {
+        "label": "模型",
+        "value": "GPT/Claude/Gemini",
+        "cls": "green"
+      },
+      {
+        "label": "计费",
+        "value": "按Token用量",
+        "cls": "accent"
+      },
+      {
+        "label": "充值",
+        "value": "支付宝购码",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-23",
+    "source_url": "https://pickleportapi.com/pricing",
+    "source_excerpt": "川行公开模型与价格，人民币按百万 Token 列出输入、输出和缓存价格；支持 OpenAI 兼容与 Anthropic Messages，支付宝购码后兑换余额。",
+    "verified_at": "2026-12-23"
+  },
+  {
+    "url": "https://lwylink.xyz/register?aff=HBFLSUVFMCZX",
+    "domain": "lwylink.xyz",
+    "name": "LwyLink",
+    "description": "LwyLink 是多模型聚合 API 网关，统一接入 GPT、Claude、Gemini、DeepSeek 和 Grok。官网提供支付宝人民币充值比例、公开分组倍率及实时价格页面，可按模型对照双币价格；当前公开页面显示分组倍率从 0.10× 起，实际价格以实时价目和账户分组为准。",
+    "models": [
+      "gpt",
+      "claude",
+      "gemini",
+      "deepseek",
+      "grok"
+    ],
+    "features": [
+      "multi",
+      "cheap"
+    ],
+    "price": "low",
+    "free_amount": "",
+    "score": 9.25,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-23",
+    "check_count": 0,
+    "display_tags": [
+      "0.10x起",
+      "支付宝充值",
+      "实时双币价"
+    ],
+    "display_metrics": [
+      {
+        "label": "模型",
+        "value": "GPT/Claude/Gemini",
+        "cls": "green"
+      },
+      {
+        "label": "倍率",
+        "value": "0.10×起",
+        "cls": "accent"
+      },
+      {
+        "label": "价格",
+        "value": "/pricing实时比价",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-23",
+    "source_url": "https://lwylink.xyz/pricing",
+    "source_excerpt": "LwyLink 公开价格页显示分组倍率 0.10× 起，提供充值比例、输入输出与缓存价格等实时字段。",
+    "verified_at": "2026-12-23"
+  },
+  {
+    "url": "https://api.nexrel.top/sign-up?aff=bss5",
+    "domain": "api.nexrel.top",
+    "name": "Nexrel",
+    "description": "Nexrel 通过统一 API 接入 GPT、Claude、Gemini、DeepSeek 等模型，并提供主备线路和统一 API Key，适合在 Codex、Claude Code 与自建应用之间切换。官网展示按模型与分组选择渠道，充值按 1:1 计入余额；使用 GPT 时可在控制台选择价格不同的渠道，具体倍率和可用模型以账户页面为准。",
+    "models": [
+      "gpt",
+      "claude",
+      "gemini",
+      "deepseek"
+    ],
+    "features": [
+      "multi",
+      "docs"
+    ],
+    "price": "unknown",
+    "free_amount": "",
+    "score": 9.24,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-23",
+    "check_count": 0,
+    "display_tags": [
+      "统一API Key",
+      "主备线路",
+      "GPT分组"
+    ],
+    "display_metrics": [
+      {
+        "label": "接口",
+        "value": "OpenAI兼容",
+        "cls": "green"
+      },
+      {
+        "label": "线路",
+        "value": "主备可切换",
+        "cls": "accent"
+      },
+      {
+        "label": "计费",
+        "value": "1:1充值",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-23",
+    "source_url": "https://api.nexrel.top/",
+    "source_excerpt": "Nexrel 官网提供统一 API Key、主备线路与模型广场，支持 GPT、Gemini 等模型，可在 Codex、Claude Code 和自建应用中切换。",
+    "verified_at": "2026-12-23"
+  },
+  {
+    "url": "https://kejicode.com/register?aff=R4C2YQ8JBFVM",
+    "domain": "kejicode.com",
+    "name": "KejiCode",
+    "description": "KejiCode 面向 Claude、GPT、Kimi 与 DeepSeek 等模型提供多线路 API 接入，官网公开 Claude 与 GPT 低倍率分组，并单列 Kimi 官方转发验真、DeepSeek 满血和 GPT 专线。支持 OpenAI 与 Claude 兼容端点、支付宝支付及多线路备用；充值和邀请返利以当前活动规则为准。",
+    "models": [
+      "claude",
+      "gpt",
+      "kimi",
+      "deepseek"
+    ],
+    "features": [
+      "multi",
+      "cheap",
+      "docs"
+    ],
+    "price": "low",
+    "free_amount": "充值满¥500赠5%，邀请返利3%",
+    "score": 9.23,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-23",
+    "check_count": 0,
+    "display_tags": [
+      "Claude 0.12x起",
+      "GPT 0.12x起",
+      "多线路备用"
+    ],
+    "display_metrics": [
+      {
+        "label": "倍率",
+        "value": "Claude/GPT 0.12×起",
+        "cls": "green"
+      },
+      {
+        "label": "支付",
+        "value": "支付宝",
+        "cls": "accent"
+      },
+      {
+        "label": "接口",
+        "value": "OpenAI+Claude",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-23",
+    "source_url": "https://kejicode.com/",
+    "source_excerpt": "KejiCode 公开 OpenAI 兼容与 Claude 兼容 API 端点，提供多模型与分组接入；用户提供的活动信息包括低倍率、支付宝支付、充值赠送与邀请返利，实际以官网当前规则为准。",
+    "verified_at": "2026-12-23"
   }
 ]
