@@ -47,6 +47,9 @@ li::marker {font-weight:bold; color:var(--blue)}
 b,strong {color:var(--ink)}
 aside a {display:inline-block; padding:10px 0 0}
 aside a:hover,#copy:hover:enabled {text-decoration:underline}
+.star-note {margin:16px 0 18px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:var(--paper)}
+.star-note p {margin:4px 0 0; font-size:13px}
+.star-note .star-link {padding-top:6px}
 @media(max-width:780px) {
     main {padding-top:16px; width:92%}
     header p {font-size:14px}

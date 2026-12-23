@@ -4,6 +4,8 @@
 
 API Rank 是 AI API 中转站排行榜与多模型 API 网关对比网站，帮助开发者查找 GPT API 中转、Claude API 中转、Gemini API 中转、Codex API、Claude Code API、DeepSeek 与 Grok 等服务。榜单按综合评分排序，提供模型覆盖、计费方式、公开倍率、注册入口和独立站点详情；价格、活动与可用性以服务商官网实时说明为准。
 
+<p align="center"><sub>关键词：AI中转 · API 中转 · GPT 中转 · 大模型API排行 · 中转站排行榜 · AI中转站排行榜 · 最好用的AI中转站 · 国内AI中转站排行榜 · 全网最全AI中转站 · AI中转站推荐 · 真实AI中转 · AI中转站 · AI中转站攻略 · 满血AI中转站 · 国内用户使用GPT · 国内AI中转站 · OpenAI API代理排行 · Claude API 中转 · Claude Code 中转 · Codex 中转 · Codex API 中转 · 国内无法支付 OpenAI API 怎么办 · 找 ChatGPT API 优惠 · GPT API 便宜用法 · 全球AI中转站排行榜 · 海外AI中转站推荐 · 国内好用的AI中转平台推荐 · AI中转哪站好 · AI中转哪站怎么选 · AI中转站目前行 · AI中转站价格对比 · AI中转站倍率对比 · AI中转站折扣对比 · AI中转站实测 · AI中转站口碑对比 · AI中转站真实性价格对比 · AI中转站记录命中率对比 · 低价AI API推荐 · 多模型API聚合平台 · 大模型API价格对比 · OpenAI兼容API中转 · OpenAI API国内接入 · ChatGPT API中转站推荐 · GPT API中转站排行榜 · GPT API价格对比 · GPT API每百万Token · GPT 6.2 Sol API价格 · GPT 6.3 Astra API价格 · GPT和Claude API价格对比 · Claude中转站排行榜 · Claude API国内接入 · Claude API价格对比 · Claude API折扣 · Claude opus 5.6 API价格 · Claude Code API中转站推荐 · Claude Code API价格对比 · Codex API中转站推荐 · Codex API价格站对比 · AI编程API推荐 · API输入输出Token · 中转站与官方API价格对比</sub></p>
+
 ## AI API 中转站排行榜 Top 30
 
 以下为当前综合评分前 30 名。点击站点名称查看模型、计费与使用说明，点击「注册」进入服务商页面。第 30 名之后的更多 AI 中转站，请访问[官网全部排行榜](https://api-rank-lake.vercel.app/all-stations.html)。
