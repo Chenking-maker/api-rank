@@ -1,12 +1,40 @@
 {
-  "updated_at": "2026-12-20T05:07:42Z",
+  "updated_at": "2026-12-23T06:05:53Z",
   "items": [
     {
-      "title": "OpenAI Python SDK v3.74.1 发布：性能改进",
-      "summary": "官方发布说明摘录：“avoid copying growing text while draining Responses streams”",
-      "url": "https://github.com/openai/openai-python/releases/tag/v3.74.1",
-      "date": "2026-12-18T21:48:54Z",
+      "title": "OpenAI Python SDK v3.76.1 发布：问题修复",
+      "summary": "官方发布说明摘录：“remove source fields from project rate limits”",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.76.1",
+      "date": "2026-12-23T03:12:19Z",
       "source": "OpenAI"
+    },
+    {
+      "title": "OpenAI Python SDK v3.76.0 发布：新增功能",
+      "summary": "官方发布说明摘录：“show which project rate limits inherit organization defaults”",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.76.0",
+      "date": "2026-12-23T00:37:11Z",
+      "source": "OpenAI"
+    },
+    {
+      "title": "OpenAI Python SDK v3.75.0 发布：新增功能",
+      "summary": "官方发布说明摘录：“add model family and API source cost filters”",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.75.0",
+      "date": "2026-12-22T19:29:29Z",
+      "source": "OpenAI"
+    },
+    {
+      "title": "Anthropic Python SDK v2.25.0 发布：新增功能",
+      "summary": "官方发布说明摘录：“add schema_enforcement_failed to the beta stop_details types”",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.25.0",
+      "date": "2026-12-22T18:33:11Z",
+      "source": "Anthropic"
+    },
+    {
+      "title": "Anthropic Python SDK v2.24.0 发布：新增功能",
+      "summary": "官方发布说明摘录：“add claude-opus-5-6, claude-sonnet-5-6, the schema_enforcement_failed stop reason, and thinking titles (beta)”",
+      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.24.0",
+      "date": "2026-12-21T19:31:37Z",
+      "source": "Anthropic"
     },
     {
       "title": "Anthropic Python SDK v2.23.0 发布：新增功能",
@@ -16,25 +44,11 @@
       "source": "Anthropic"
     },
     {
-      "title": "OpenAI Python SDK v3.74.0 发布：新增功能",
-      "summary": "官方发布说明摘录：“add Live speech eagerness, audio delegation and WebRTC video”",
-      "url": "https://github.com/openai/openai-python/releases/tag/v3.74.0",
-      "date": "2026-12-18T17:09:18Z",
-      "source": "OpenAI"
-    },
-    {
       "title": "Google Gen AI Python SDK v3.12.0 发布：新增功能",
       "summary": "官方发布说明摘录：“Update sdk model enum”",
       "url": "https://github.com/googleapis/python-genai/releases/tag/v3.12.0",
       "date": "2026-12-18T16:29:31Z",
       "source": "Google Gen AI"
-    },
-    {
-      "title": "OpenAI Python SDK v3.73.0 发布：新增功能",
-      "summary": "官方发布说明摘录：“support audio in Responses tool results”",
-      "url": "https://github.com/openai/openai-python/releases/tag/v3.73.0",
-      "date": "2026-12-18T03:37:56Z",
-      "source": "OpenAI"
     },
     {
       "title": "Google Gen AI Python SDK v3.11.1 发布：问题修复",
@@ -49,20 +63,6 @@
       "url": "https://github.com/googleapis/python-genai/releases/tag/v3.11.0",
       "date": "2026-12-16T17:06:52Z",
       "source": "Google Gen AI"
-    },
-    {
-      "title": "Anthropic Python SDK v2.22.0 发布：新增功能",
-      "summary": "Amazon Bedrock 新增 IAM 用户和根用户两种调用者类型。",
-      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.22.0",
-      "date": "2026-12-16T16:42:17Z",
-      "source": "Anthropic"
-    },
-    {
-      "title": "Anthropic Python SDK v2.21.0 发布：新增功能",
-      "summary": "删除操作的响应新增 skill_id、message_batch_id 等字段，原 id 字段标记为弃用。",
-      "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.21.0",
-      "date": "2026-12-14T20:12:18Z",
-      "source": "Anthropic"
     }
   ]
 }
