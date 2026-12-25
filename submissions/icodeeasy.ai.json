@@ -1,0 +1,5 @@
+{
+  "name": "I Code Easy",
+  "url": "https://icodeeasy.ai",
+  "description": "面向开发者的多模型 API 网关，支持 OpenAI 兼容接口、Anthropic Messages 和 Gemini API，按模型与用量以人民币计费。"
+}
