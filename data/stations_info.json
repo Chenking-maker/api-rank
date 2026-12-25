@@ -260,7 +260,7 @@
     ],
     "price": "medium",
     "free_amount": "体验版 ¥63/月",
-    "score": 9.78,
+    "score": 9.62,
     "response_time": 0.0,
     "alive": true,
     "last_check": "2026-11-26",
@@ -3145,24 +3145,53 @@
     "verified_at": "2026-12-25"
   },
   {
-    "url": "https://icodeeasy.ai/",
+    "url": "https://icodeeasy.ai/register?code=INV_7LGBHX",
     "domain": "icodeeasy.ai",
     "name": "I Code Easy",
     "description": "I Code Easy 是面向开发者的多模型 API 网关，官网展示 OpenAI 兼容接口、Anthropic Messages 与 Gemini API 接入方式，并提供公开模型广场和价格表。支持按模型与实际用量以人民币结算，日志可查看输入、输出和缓存等用量；具体模型、客户端端点与单价以官网当前价目为准。",
-    "models": ["gpt", "claude", "gemini", "deepseek", "grok", "glm", "kimi", "qwen", "image"],
-    "features": ["multi", "docs"],
+    "models": [
+      "gpt",
+      "claude",
+      "gemini",
+      "deepseek",
+      "grok",
+      "glm",
+      "kimi",
+      "qwen",
+      "image"
+    ],
+    "features": [
+      "multi",
+      "docs"
+    ],
     "price": "medium",
     "free_amount": "",
-    "score": 9.28,
+    "score": 9.7,
     "response_time": 0.0,
     "alive": true,
     "last_check": "2026-12-25",
     "check_count": 0,
-    "display_tags": ["OpenAI/Anthropic/Gemini", "人民币按量", "公开模型价目"],
+    "display_tags": [
+      "OpenAI/Anthropic/Gemini",
+      "人民币按量",
+      "公开模型价目"
+    ],
     "display_metrics": [
-      {"label": "协议", "value": "OpenAI+Anthropic+Gemini", "cls": "green"},
-      {"label": "计费", "value": "人民币按量", "cls": "accent"},
-      {"label": "目录", "value": "官网模型广场/价格表", "cls": ""}
+      {
+        "label": "协议",
+        "value": "OpenAI+Anthropic+Gemini",
+        "cls": "green"
+      },
+      {
+        "label": "计费",
+        "value": "人民币按量",
+        "cls": "accent"
+      },
+      {
+        "label": "目录",
+        "value": "官网模型广场/价格表",
+        "cls": ""
+      }
     ],
     "likes": 0,
     "added": "2026-12-25",
@@ -3175,8 +3204,16 @@
     "domain": "antirefusal.com",
     "name": "Anti-Refusal",
     "description": "Anti-Refusal 面向成年个人开发者，提供 OpenAI 兼容的预付费 API。官网当前列出 DeepSeek V4.1 Flash 1214、Qwen4 35B、GLM 5.3 Flash 和 Kimi K3.1 Pro；Qwen4 35B 普通版暂停接入，非审查版仍可用。公开美元计价按百万 Token 展示输入与输出价格，最低充值 $5，余额自入账起 150 天有效；注册及充值可能因测试安排暂时关闭，使用前请查看官网。",
-    "models": ["deepseek", "qwen", "glm", "kimi"],
-    "features": ["multi", "docs"],
+    "models": [
+      "deepseek",
+      "qwen",
+      "glm",
+      "kimi"
+    ],
+    "features": [
+      "multi",
+      "docs"
+    ],
     "price": "medium",
     "free_amount": "$5起充；余额有效期150天",
     "score": 9.27,
@@ -3184,11 +3221,27 @@
     "alive": true,
     "last_check": "2026-12-25",
     "check_count": 0,
-    "display_tags": ["OpenAI兼容", "$5起充", "余额150天有效"],
+    "display_tags": [
+      "OpenAI兼容",
+      "$5起充",
+      "余额150天有效"
+    ],
     "display_metrics": [
-      {"label": "模型", "value": "4系模型", "cls": "green"},
-      {"label": "价格", "value": "美元/百万Token", "cls": "accent"},
-      {"label": "适用", "value": "成年个人开发者", "cls": ""}
+      {
+        "label": "模型",
+        "value": "4系模型",
+        "cls": "green"
+      },
+      {
+        "label": "价格",
+        "value": "美元/百万Token",
+        "cls": "accent"
+      },
+      {
+        "label": "适用",
+        "value": "成年个人开发者",
+        "cls": ""
+      }
     ],
     "likes": 0,
     "added": "2026-12-25",
@@ -3201,8 +3254,14 @@
     "domain": "vola.buzz",
     "name": "vola",
     "description": "vola 使用 Sub2API 网关，提供 GPT 系列 API 接入。站点运营方提供的信息为 GPT-6.3A 0.05×、¥1=$1 站内额度，并支持支付宝 1 元起充。官网首页目前只返回 Sub2API 网关默认页，具体模型、倍率与充值条件暂时无法从公开页面独立核实，使用前请在注册后的控制台确认。",
-    "models": ["gpt", "codex"],
-    "features": ["cheap", "docs"],
+    "models": [
+      "gpt",
+      "codex"
+    ],
+    "features": [
+      "cheap",
+      "docs"
+    ],
     "price": "low",
     "free_amount": "支付宝1元起充（运营方提供）",
     "score": 9.26,
@@ -3210,11 +3269,27 @@
     "alive": true,
     "last_check": "2026-12-25",
     "check_count": 0,
-    "display_tags": ["GPT-6.3A 0.05×*", "¥1=$1*", "支付宝1元起充*"],
+    "display_tags": [
+      "GPT-6.3A 0.05×*",
+      "¥1=$1*",
+      "支付宝1元起充*"
+    ],
     "display_metrics": [
-      {"label": "模型", "value": "GPT系列（待官网核实）", "cls": "green"},
-      {"label": "倍率", "value": "运营方提供 0.05×", "cls": "accent"},
-      {"label": "充值", "value": "公开页暂无法核对", "cls": ""}
+      {
+        "label": "模型",
+        "value": "GPT系列（待官网核实）",
+        "cls": "green"
+      },
+      {
+        "label": "倍率",
+        "value": "运营方提供 0.05×",
+        "cls": "accent"
+      },
+      {
+        "label": "充值",
+        "value": "公开页暂无法核对",
+        "cls": ""
+      }
     ],
     "likes": 0,
     "added": "2026-12-25",
