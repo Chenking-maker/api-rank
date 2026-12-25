@@ -3096,7 +3096,7 @@
     "url": "https://huanvel.com/register?aff=KPGR5UD7N78P",
     "domain": "huanvel.com",
     "name": "huanvel",
-    "description": "huanvel 是面向 AI 编程的双协议中转：原生 Anthropic Messages，同时兼容 OpenAI Responses / Chat Completions，Claude Code、Codex CLI、Gemini CLI、Cursor、Cline 及官方 VelCode 客户端（Windows / Android）均可接入。按量余额 ¥1 充值兑 $1 额度，倍率公开：Claude 0.7×（邀请可降至 0.6×）、GPT / Codex 0.2×（0.15×）、Gemini 0.5× 限时（0.4×）、Grok 0.1×，无隐形加价。另有免押金周 / 月拼车：Claude 体验车 ¥110/7 天起，Gemini 轻量车 Lite ¥35/7 天 · ¥90/30 天（约 0.22×），GPT 体验车 ¥50/7 天起；支持支付宝 / 微信，非违规可按剩余天数退款。",
+    "description": "huanvel 提供按量 API 与独立席位拼车，支持 Claude、GPT、Gemini、Codex 和 Grok。按量余额 ¥1=$1。Gemini 外部工具充值/邀请倍率为 0.45×/0.40×，官方 VelCode 为 0.40×/0.38×；GPT 外部工具为 0.20×/0.15×，VelCode 为 0.15×/0.14×，另有符合条件的账户与客户端分组价。轻量拼车 Lite ¥35/7天、¥90/30天起，官网标示 30 天用满折合约 0.23×–0.34×；另有 ¥10/2天 Gemini 体验卡（$22额度）。支持 5% 存储读取计价，公开近 7 日 Gemini 缓存命中率约 89.1%、服务可用率 99.65%。官方免费客户端 VelCode 支持 macOS（Apple Silicon/Intel）、Windows x64 与 Android arm64，免配 Key；官网支持国内电子普通发票及合规使用下按剩余天数退款。各模型与套餐价格、资格以官网实时页面为准。",
     "models": [
       "claude",
       "gpt",
@@ -3110,36 +3110,117 @@
       "docs"
     ],
     "price": "low",
-    "free_amount": "",
+    "free_amount": "¥10/2天体验卡（$22额度）",
     "score": 9.34,
     "response_time": 0.0,
     "alive": true,
-    "last_check": "2026-12-07",
+    "last_check": "2026-12-25",
     "check_count": 0,
     "display_tags": [
-      "Claude 0.7×",
-      "免押金拼车",
-      "Grok 0.1×"
+      "Gemini 0.25×起",
+      "GPT 0.11×起",
+      "免押金可开票"
     ],
     "display_metrics": [
       {
-        "label": "协议",
-        "value": "Anthropic+OpenAI",
+        "label": "按量",
+        "value": "¥1=$1 · 0.11×起",
         "cls": "green"
       },
       {
-        "label": "倍率",
-        "value": "0.1×起",
+        "label": "Gemini",
+        "value": "0.25×起",
         "cls": "accent"
       },
       {
-        "label": "拼车",
-        "value": "¥35/7天起",
+        "label": "VelCode",
+        "value": "三端免配 Key",
         "cls": ""
       }
     ],
     "likes": 0,
-    "added": "2026-12-07"
+    "added": "2026-12-07",
+    "source_url": "https://huanvel.com/pricing",
+    "source_excerpt": "官网价格页与机器可读快照：余额 ¥1=$1；Gemini 外部工具 0.45×/0.40×、VelCode 0.40×/0.38×；GPT 外部工具 0.20×/0.15×、VelCode 0.15×/0.14×。Gemini Lite ¥35/7天、¥90/30天，30天用满折合 0.2267×–0.3383×，另有 ¥10/2天、总额$22体验卡。VelCode 支持 macOS arm64/x64、Windows x64、Android arm64；支持电子普票。公开 7 日 Gemini 缓存命中率约 89.1%、可用率 99.65%。",
+    "verified_at": "2026-12-25"
+  },
+  {
+    "url": "https://icodeeasy.ai/",
+    "domain": "icodeeasy.ai",
+    "name": "I Code Easy",
+    "description": "I Code Easy 是面向开发者的多模型 API 网关，官网展示 OpenAI 兼容接口、Anthropic Messages 与 Gemini API 接入方式，并提供公开模型广场和价格表。支持按模型与实际用量以人民币结算，日志可查看输入、输出和缓存等用量；具体模型、客户端端点与单价以官网当前价目为准。",
+    "models": ["gpt", "claude", "gemini", "deepseek", "grok", "glm", "kimi", "qwen", "image"],
+    "features": ["multi", "docs"],
+    "price": "medium",
+    "free_amount": "",
+    "score": 9.28,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-25",
+    "check_count": 0,
+    "display_tags": ["OpenAI/Anthropic/Gemini", "人民币按量", "公开模型价目"],
+    "display_metrics": [
+      {"label": "协议", "value": "OpenAI+Anthropic+Gemini", "cls": "green"},
+      {"label": "计费", "value": "人民币按量", "cls": "accent"},
+      {"label": "目录", "value": "官网模型广场/价格表", "cls": ""}
+    ],
+    "likes": 0,
+    "added": "2026-12-25",
+    "source_url": "https://icodeeasy.ai/",
+    "source_excerpt": "官网主页展示 OpenAI 兼容、Anthropic Messages、Gemini API；127 个公开模型，公开人民币按量价目并提供请求用量日志。",
+    "verified_at": "2026-12-25"
+  },
+  {
+    "url": "https://antirefusal.com/",
+    "domain": "antirefusal.com",
+    "name": "Anti-Refusal",
+    "description": "Anti-Refusal 面向成年个人开发者，提供 OpenAI 兼容的预付费 API。官网当前列出 DeepSeek V4.1 Flash 1214、Qwen4 35B、GLM 5.3 Flash 和 Kimi K3.1 Pro；Qwen4 35B 普通版暂停接入，非审查版仍可用。公开美元计价按百万 Token 展示输入与输出价格，最低充值 $5，余额自入账起 150 天有效；注册及充值可能因测试安排暂时关闭，使用前请查看官网。",
+    "models": ["deepseek", "qwen", "glm", "kimi"],
+    "features": ["multi", "docs"],
+    "price": "medium",
+    "free_amount": "$5起充；余额有效期150天",
+    "score": 9.27,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-25",
+    "check_count": 0,
+    "display_tags": ["OpenAI兼容", "$5起充", "余额150天有效"],
+    "display_metrics": [
+      {"label": "模型", "value": "4系模型", "cls": "green"},
+      {"label": "价格", "value": "美元/百万Token", "cls": "accent"},
+      {"label": "适用", "value": "成年个人开发者", "cls": ""}
+    ],
+    "likes": 0,
+    "added": "2026-12-25",
+    "source_url": "https://antirefusal.com/pricing",
+    "source_excerpt": "官网公开四个模型家族与美元/百万 Token 价格，最低充值 $5，充值余额从入账起有效 150 天；官网提示测试期间新注册与充值可能暂停。Qwen4 35B 普通版暂停，uncensored 版本可用。",
+    "verified_at": "2026-12-25"
+  },
+  {
+    "url": "https://vola.buzz/",
+    "domain": "vola.buzz",
+    "name": "vola",
+    "description": "vola 使用 Sub2API 网关，提供 GPT 系列 API 接入。站点运营方提供的信息为 GPT-6.3A 0.05×、¥1=$1 站内额度，并支持支付宝 1 元起充。官网首页目前只返回 Sub2API 网关默认页，具体模型、倍率与充值条件暂时无法从公开页面独立核实，使用前请在注册后的控制台确认。",
+    "models": ["gpt", "codex"],
+    "features": ["cheap", "docs"],
+    "price": "low",
+    "free_amount": "支付宝1元起充（运营方提供）",
+    "score": 9.26,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-25",
+    "check_count": 0,
+    "display_tags": ["GPT-6.3A 0.05×*", "¥1=$1*", "支付宝1元起充*"],
+    "display_metrics": [
+      {"label": "模型", "value": "GPT系列（待官网核实）", "cls": "green"},
+      {"label": "倍率", "value": "运营方提供 0.05×", "cls": "accent"},
+      {"label": "充值", "value": "公开页暂无法核对", "cls": ""}
+    ],
+    "likes": 0,
+    "added": "2026-12-25",
+    "source_url": "https://vola.buzz/",
+    "source_excerpt": "网站目前返回 Sub2API 默认网关页，未展示该站专属价目。GPT-6.3A 0.05×、¥1=$1、支付宝 1 元起充由站点运营方提供，尚未通过官网公开页面独立核实。",
+    "verified_at": "2026-12-25"
   },
   {
     "url": "https://moacode.org/register?ref=king308",

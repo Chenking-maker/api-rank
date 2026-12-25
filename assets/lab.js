@@ -56,7 +56,7 @@
     async function chat(page) {
         const arena = page === 'arena';
         const config = i => `<section class="config"><b>连接 ${i}</b><label><input type="url" placeholder="HTTPS Base URL，如 https://example.com/v1" autocomplete="off"></label><input type="password" autocomplete="off" placeholder="API Key"><input placeholder="模型 ID"></section>`;
-        root.innerHTML = `<p>仅限支持 CORS 的 OpenAI 兼容接口。密钥不保存，问题和密钥直接发送至所填地址，可能产生费用。只使用可信端点。</p>
+        root.innerHTML = `<p>覆盖 GPT、Claude、Gemini、DeepSeek 等模型。仅限支持 CORS 的 OpenAI 兼容接口；密钥不保存，问题和密钥直接发送至所填地址，可能产生费用。只使用可信端点。</p>
             <div class="duo">${config(1)}${arena ? config(2) : '<section><b>场景示例</b><p id="sample"></p><button id="use">填入示例</button></section>'}</div>
             <section><textarea rows="4" placeholder="输入问题"></textarea><button class="primary" id="send">${arena?'开始盲评':'发送'}</button><button hidden id="stop">取消</button><button id="reset">清空</button> <span role="status"></span></section>
             <div id="result"></div><section id="vote" hidden>仅本轮本地投票，不上传。<button>A 更好</button><button>B 更好</button><button>平局</button></section>${arena?'':'<section id="matches">站库匹配 · 邀请链接（请自行确认型号与费用）<br></section>'}`;
@@ -146,7 +146,10 @@
         if (!arena) {
             $('#sample').textContent = {gpt:'请整理成任务表：周五前小林提交报价，小李负责审核，期限未定。',claude:'找出以下条款的歧义并改写：随时可退，付款七天后不接受退款。',gemini:'为杭州两日游设计步行和公交两套方案，每人预算 500 元。',deepseek:'用 Python 实现二分查找，解释空数组和重复值的处理。'}[page];
             $('#use').onclick = () => question.value = $('#sample').textContent;
-            const matches = (await stations()).filter(s=>s.models?.some(m=>m.toLowerCase().includes(page))).slice(0,8);
+            const matchedSites = (await stations()).filter(s=>s.models?.some(m=>m.toLowerCase().includes(page)))
+                .sort((a,b)=>b.score-a.score);
+            const spotlight = new Set(['huanvel.com','icodeeasy.ai','antirefusal.com','vola.buzz']);
+            const matches = [...matchedSites.slice(0,8), ...matchedSites.slice(8).filter(site=>spotlight.has(site.domain))];
             if (!result.isConnected) return;
             for (const site of matches) {
                 const a = document.createElement('a');
