@@ -10184,5 +10184,63 @@
     "source_url": "https://kejicode.com/",
     "source_excerpt": "KejiCode 公开 OpenAI 兼容与 Claude 兼容 API 端点，提供多模型与分组接入；用户提供的活动信息包括低倍率、支付宝支付、充值赠送与邀请返利，实际以官网当前规则为准。",
     "verified_at": "2026-12-23"
+  },
+  {
+    "url": "https://api.wopally.cn/register?aff=72EXNPDSL4UW",
+    "domain": "api.wopally.cn",
+    "name": "Wopally",
+    "description": "Wopally 提供面向开发者的多模型 API 网关，公开模型广场无需登录即可查看 15 个分组、112 个模型，并区分经济分组与稳定/满血分组。支持 OpenAI 兼容与 Anthropic Messages 双协议，覆盖 Claude、GPT、Gemini 4、Grok、DeepSeek 和 AI 生图。按实际用量计费，支持查询逐笔用量与费用明细；具体倍率和充值门槛以公开模型广场及账户说明为准。站点另提供 Veridrop 第三方协议验真报告链接；该报告页面自述于 2026-12-25 对 OpenAI gpt-6.3-astra 测得 97/100 通过，本榜单未能独立读取报告内容。",
+    "models": [
+      "claude",
+      "gpt",
+      "gemini",
+      "grok",
+      "deepseek",
+      "image"
+    ],
+    "features": [
+      "multi",
+      "docs"
+    ],
+    "price": "unknown",
+    "free_amount": "",
+    "score": 9.29,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-26",
+    "check_count": 0,
+    "display_tags": [
+      "15组112模型",
+      "OpenAI+Anthropic",
+      "逐笔用量明细"
+    ],
+    "display_metrics": [
+      {
+        "label": "目录",
+        "value": "15组/112模型",
+        "cls": "green"
+      },
+      {
+        "label": "协议",
+        "value": "OpenAI+Messages",
+        "cls": "accent"
+      },
+      {
+        "label": "计费",
+        "value": "按量/费用可查",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-26",
+    "source_url": "https://api.wopally.cn/api/v1/model-plaza",
+    "source_excerpt": "公开模型广场 API 返回 15 个分组、合计 112 个模型；可见经济、稳定、满血分组和倍率差异。Veridrop 报告链接由站点提交方提供，页面访问返回 403，报告分数未独立复核。",
+    "verified_at": "2026-12-26",
+    "verification_report": {
+      "name": "Veridrop",
+      "url": "https://veridrop.app/r/PxS81ZmN",
+      "claim": "OpenAI gpt-6.3-astra：97 / 100 通过（2026-12-25）",
+      "verification_status": "报告页面访问返回 HTTP 403，未独立核验"
+    }
   }
 ]
