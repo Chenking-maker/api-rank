@@ -10242,5 +10242,217 @@
       "claim": "OpenAI gpt-6.3-astra：97 / 100 通过（2026-12-25）",
       "verification_status": "报告页面访问返回 HTTP 403，未独立核验"
     }
+  },
+  {
+    "url": "https://orvado.dev",
+    "domain": "orvado.dev",
+    "name": "奥尔瓦多 Orvado",
+    "description": "Orvado 是支持多模态模型的 API 网关，OpenAI 兼容基础地址为 https://orvado.dev/v1，提供 Chat Completions、Responses、Anthropic Messages、图像生成与异步/同步视频生成接口。官网提供动态更新的美元定价 JSON，目前公开 41 个模型，含文本、图像和视频计费；可直接对照模型及分辨率单价，接入前以实时价目为准。",
+    "models": [
+      "gpt",
+      "claude",
+      "gemini",
+      "deepseek",
+      "grok",
+      "image",
+      "video"
+    ],
+    "features": [
+      "multi",
+      "docs"
+    ],
+    "price": "unknown",
+    "free_amount": "",
+    "score": 9.2,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-28",
+    "check_count": 0,
+    "display_tags": [
+      "41个公开模型",
+      "动态美元价目",
+      "文本/图像/视频"
+    ],
+    "display_metrics": [
+      {
+        "label": "协议",
+        "value": "OpenAI+Anthropic",
+        "cls": "green"
+      },
+      {
+        "label": "接口",
+        "value": "Responses/图像/视频",
+        "cls": "accent"
+      },
+      {
+        "label": "定价",
+        "value": "USD JSON实时更新",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-28",
+    "source_url": "https://orvado.dev/v1/pricing",
+    "source_excerpt": "公开 JSON 返回 41 个模型，币种 USD，带 updated_at 时间戳；接口覆盖 /v1/chat/completions、/v1/responses、/v1/messages、/v1/images/generations、/v1/async/videos、/v1/videos/generations。",
+    "verified_at": "2026-12-28"
+  },
+  {
+    "url": "https://dodocode.top",
+    "domain": "dodocode.top",
+    "name": "DODO Code",
+    "description": "DODO Code 提供模型 API 接入与用量核对服务。评估国产模型的实际成本时，建议将重试产生的费用纳入总支出，再按通过验收的任务数量计算单次成本；官网或服务方可咨询接入排障、备用线路与预算方案。当前官网公开访问会跳转登录，模型目录、价格及相关服务细节需进入账户后核对。",
+    "models": [
+      "gpt",
+      "claude",
+      "deepseek",
+      "qwen",
+      "gemini"
+    ],
+    "features": [
+      "multi",
+      "docs"
+    ],
+    "price": "unknown",
+    "free_amount": "",
+    "score": 9.18,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-28",
+    "check_count": 0,
+    "display_tags": [
+      "API用量核对",
+      "任务成本评估",
+      "支持接入排障"
+    ],
+    "display_metrics": [
+      {
+        "label": "用途",
+        "value": "模型 API 接入",
+        "cls": "green"
+      },
+      {
+        "label": "核算",
+        "value": "计入重试费用",
+        "cls": "accent"
+      },
+      {
+        "label": "支持",
+        "value": "线路/预算咨询",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-28",
+    "source_url": "https://dodocode.top/",
+    "source_excerpt": "官网访问跳转至登录页；站点描述中的用量核对、重试成本核算、备用线路及预算咨询由提交方提供，公开未登录页面未显示模型和价格目录。",
+    "verified_at": "2026-12-28"
+  },
+  {
+    "url": "https://www.azyun.com/sign-up?aff=bUOG",
+    "domain": "www.azyun.com",
+    "name": "AzYun",
+    "description": "AzYun（AzYun.Com · AI Models API）提供统一 API 接入，公开价目 API 当前列出 596 个模型，覆盖 OpenAI、Anthropic、Gemini、DeepSeek、Grok、Kimi、GLM 及图像/视频等服务商，并支持 OpenAI Chat Completions、Responses、Anthropic Messages 等端点。官网标注用量计费，模型价目与账户分组倍率分别展示；账户结算倍率及美元计价以实时价目和控制台为准。",
+    "models": [
+      "gpt",
+      "claude",
+      "gemini",
+      "deepseek",
+      "grok",
+      "kimi",
+      "glm",
+      "image",
+      "video"
+    ],
+    "features": [
+      "multi",
+      "enterprise",
+      "docs"
+    ],
+    "price": "unknown",
+    "free_amount": "按量计费",
+    "score": 9.19,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-28",
+    "check_count": 0,
+    "display_tags": [
+      "596个公开模型",
+      "OpenAI/Anthropic",
+      "按量计费"
+    ],
+    "display_metrics": [
+      {
+        "label": "模型",
+        "value": "596 个公开价目",
+        "cls": "green"
+      },
+      {
+        "label": "协议",
+        "value": "OpenAI+Messages",
+        "cls": "accent"
+      },
+      {
+        "label": "接入",
+        "value": "统一 API",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-28",
+    "source_url": "https://www.azyun.com/api/pricing",
+    "source_excerpt": "官网公开价目 API 返回 596 条模型记录、OpenAI/Responses/Anthropic 等端点与 default/vip/svip 分组倍率 1/0.99/0.98；模型标价与账户分组倍率为不同字段。统一官方价 1.5 倍为提交方提供，未由公开状态/价目接口确认，故未写入对外描述。",
+    "verified_at": "2026-12-28"
+  },
+  {
+    "url": "https://api.chixiaotao.cn/sign-up?aff=Uwak",
+    "domain": "api.chixiaotao.cn",
+    "name": "恶小梦API",
+    "description": "恶小梦 API 是多模型 API 网关，官网公开 OpenAI 兼容 Chat Completions 与 Responses、Anthropic Messages、图像生成等接口；模型价目页列出 GPT、DeepSeek V4.1 Flash 与 Gemini 4 系列，并公开不同分组倍率及输入/输出单价。官网状态接口还列出多个接入线路，包括中国大陆节点与洛杉矶、亚太线路。具体模型版本、额度与分组价格可能变动，请以官网当前价目为准。",
+    "models": [
+      "gpt",
+      "gemini",
+      "deepseek",
+      "image",
+      "video"
+    ],
+    "features": [
+      "multi",
+      "cheap",
+      "docs"
+    ],
+    "price": "low",
+    "free_amount": "",
+    "score": 9.17,
+    "response_time": 0.0,
+    "alive": true,
+    "last_check": "2026-12-28",
+    "check_count": 0,
+    "display_tags": [
+      "GPT/DeepSeek/Gemini",
+      "公开分组倍率",
+      "多线路接入"
+    ],
+    "display_metrics": [
+      {
+        "label": "模型",
+        "value": "OpenAI/DeepSeek/Gemini",
+        "cls": "green"
+      },
+      {
+        "label": "价格",
+        "value": "分组倍率公开",
+        "cls": "accent"
+      },
+      {
+        "label": "线路",
+        "value": "大陆/洛杉矶/亚太",
+        "cls": ""
+      }
+    ],
+    "likes": 0,
+    "added": "2026-12-28",
+    "source_url": "https://api.chixiaotao.cn/api/pricing",
+    "source_excerpt": "公开价目 API 返回 21 个模型、OpenAI/Anthropic/图像端点，列出 0.04×、0.1×、0.5×、0.6×、0.8× 等分组倍率及实际输入/输出参考价；状态 API 列有大陆、洛杉矶和亚太接入线路。",
+    "verified_at": "2026-12-28"
   }
 ]
