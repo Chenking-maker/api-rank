@@ -1,0 +1,5 @@
+{
+  "name": "SuperToken",
+  "url": "https://supertoken.id",
+  "description": "面向印尼开发者的预付费多模型 AI API，base URL https://api.supertoken.id/v1，兼容 OpenAI 与 Anthropic 协议，当前目录 20 个模型，支持 QRIS 付款"
+}
