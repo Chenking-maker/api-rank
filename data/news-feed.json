@@ -1,6 +1,13 @@
 {
-  "updated_at": "2026-12-29T20:00:18Z",
+  "updated_at": "2027-01-02T06:28:29Z",
   "items": [
+    {
+      "title": "OpenAI Python SDK v3.77.0 发布：新增功能",
+      "summary": "官方发布说明摘录：“**Models.** List models with cursor pagination and automatic iteration. Use after, limit, and order to control…”",
+      "url": "https://github.com/openai/openai-python/releases/tag/v3.77.0",
+      "date": "2026-12-30T20:52:45Z",
+      "source": "OpenAI"
+    },
     {
       "title": "OpenAI Python SDK v3.76.1 发布：问题修复",
       "summary": "官方发布说明摘录：“remove source fields from project rate limits”",
@@ -13,13 +20,6 @@
       "summary": "官方发布说明摘录：“show which project rate limits inherit organization defaults”",
       "url": "https://github.com/openai/openai-python/releases/tag/v3.76.0",
       "date": "2026-12-23T00:37:11Z",
-      "source": "OpenAI"
-    },
-    {
-      "title": "OpenAI Python SDK v3.75.0 发布：新增功能",
-      "summary": "官方发布说明摘录：“add model family and API source cost filters”",
-      "url": "https://github.com/openai/openai-python/releases/tag/v3.75.0",
-      "date": "2026-12-22T19:29:29Z",
       "source": "OpenAI"
     },
     {
