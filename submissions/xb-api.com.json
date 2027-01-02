@@ -1,0 +1,5 @@
+{
+  "name": "XB",
+  "url": "https://xb-api.com",
+  "description": "面向开发者的多模型 API 中转站，支持 GPT、Claude、Gemini、DeepSeek 等。按模型选择接口格式，以美元余额按量计费，提供公开模型价格和预算计算器。"
+}
